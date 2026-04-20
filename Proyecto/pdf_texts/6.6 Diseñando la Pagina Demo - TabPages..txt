@@ -1,0 +1,429 @@
+6.6 Diseñando la Pagina Demo -
+TabPages.
+Crear el componente de "NavTab" para el catalogo de Institutos.1.
+en la carpeta de "security/institutes/components/tabs"
+crear el archivo "InstitutesNavTab.jsx" en el cual vamos a insertar un componente
+que nos permita navegar entre los diferentes "Tabs" (pestañas) que tendra este
+catalogo de Institutos.
+•
+importamos los componentes de "Box", "Tabs" y "Tab" de Material UI.•
+importamos "useEffect" y "useState" de React.•
+importamos "useHistory" de React Router DOM.•
+definimos la función principal del componente que vamos a exportar la cual
+llamaremos "InstitutesNavTab".
+•
+agregamos el "export default" de la función principal.•
+definimos el arreglo que contendrá los nombres de los "tabs" que tendra
+Institutos.
+•
+Tab 1: Institutos, para la información de la colección principal de
+"cat_institutos".
+◦
+Tab 2: Negocios, para la información principal del subdocumento de
+"cat_negocios".
+◦
+agregamos el return dentro del export y empezamos con el anidamiento de
+componentes para el frontend.
+•
+primero agregamos un componente "<Box>" de Material UI que es como un "
+<div>" pero con mas propiedades.
+◦
+agregamos algunas propiedades "CSS" a través de la propiedad "sx" del "
+<Box>".
+▪
+dentro del "<Box>" agregamos el componente "<Tabs>" de Material UI.◦
+agregamos las propiedades▪
+"value",  deberá contener el indice del "Tab" actual.•
+"variant",  para indicar la forma en que se despliega el contenido dentro
+del "Tab".
+•
+"onChange", aqui habilitamos este evento para que cada que cambie el
+usuario de "Tab" podamos ejecutar otras acciones como el despliegue de
+otros componentes dentro del "Tab".
+•
+"aria-label" , definimos si los "Tab" mostraran iconos.•
+"textColor", definimos el color del texto de los "Tabs".•
+I nstitut esNavT ab.jsx 
+import { Box, Tabs, Tab } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Link, useHistory } from "react-router-dom";
+const InstitutesTabs = ["Institutes", "Negocios"];
+const InstitutesNavTab = ({}) => {
+return (
+<Box sx={{ border: (theme) => `2px solid ${theme.palette.divider}`, mx: 1,
+padding: 0.5 }}>
+<Tabs
+value={currenTabIndex}
+variant={"fullWidth"}
+onChange={handleChange}
+aria-label="icon tabs example"
+textColor="primary"
+>
+{InstitutesTabs.map((tab) => {
+return <Tab key={tab} label={tab} />;
+})}
+</Tabs>
+</Box>
+);
+}
+export default InstitutesNavTab;
+const [currenTabIndex, setCurrentTabIndex] = useState(0);
+para definir los "<Tab >"que tendra el componente "<Tabs>" hacemos un
+"map" del arreglo "institutesTabs[ ]".
+▪
+dentro de los  "<Tab>" dinámicos es importante definirle la propiedad "key"
+y la propiedad "label".
+▪
+Controlar el estado del "Tab" actual.3.
+importamos "useState" de "react" en caso no haberlo importado antes.•
+creamos dentro del export pero antes del return un "useState", para controlar el
+estado/valor de "currentTabIndex".
+•
+el estado inicial del "Tab" seleccionado sera "0".•
+Creamos el "handleChange" para el evento "onChange".4.
+const handleChange = (e) => {
+console.log("entro al handleChange", e.target.innerText.toUpperCase());
+//FIC: actualizar el nombre de la pestaña seleccionada.
+setCurrentNameTabInPrincipalTab(e.target.innerText.toUpperCase());
+//FIC: cada que realice un click en algun tap page
+//reiniciamos el valor del tap pase de business a false.
+//setBusinessTabInPrincipalTabIsSelected(false);
+//FIC: opciones (subdocumentos de la coleccion principal de institutos).
+switch (e.target.innerText.toUpperCase()) {
+case "INSTITUTOS":
+setCurrentTabIndex(0);
+break;
+case "NEGOCIOS":
+setCurrentTabIndex(1);
+break;
+}
+//FIC: cambiamos el estado de la tap de business a un true para indicar
+//que el usuario ya hizo click en esta pestaña y entonces se despliegue el
+//BusinessNavTap con los tab pages de este nivel (subdocumento) que contiene
+//mas subdocumentos como: negocio, info adicional, archivos, telefonos, etc.
+//if (e.target.innerText.toUpperCase() == "NEGOCIOS")
+setBusinessTabInPrincipalTabIsSelected(true);
+};
+Aqui se termino de definir los tabs "InstitutesNavTab" que llevara la pagina principal de
+INSTITUTOS.
+despues del "useState" pero antes del "return" creamos un el método
+"handleChange" para controlar el indice del "Tab" que selecciona el usuario.
+•
+aqui controlamos el tab actual seleccionado.•
+agregamos un switch con los nombres de las pestañas que pueden seleccionar en
+este caso: INSTITUTOS y NEGOCIOS.
+•
+definimos por default que el Tab de "INSTITUTOS" sea el seleccionado y el que
+muestre su contenido.
+•
+como parte del código vienen dos métodos:•
+"currentRowInInstitutesTab",  para guardar el registro seleccionado en la tabla
+(grid) de "INSTITUTOS" que se desarrollara mas adelante.
+◦
+"setCurrentNameTabInPrincipalTab", para actualizar el valor con el nombre la
+pestaña (tab) que actualmente tiene el foco en los tabs page del "NavTab"
+principal es decir el tab de "INSTITUTOS" o el tab de "NEGOCIOS".
+◦
+El codigo completo queda como sigue:
+"I nstitut esNavT ab.jsx" 
+import { Box, Tabs, Tab } from "@mui/material";
+import React, { useState } from "react";
+const InstitutesTabs = ["Institutos", "Negocios"];
+//const InstitutesNavTab = ({currentRowInInstitutesTab,
+setCurrentNameTabInPrincipalTab, setBusinessTabInPrincipalTabIsSelected}) =>
+{
+const InstitutesNavTab = ({currentRowInInstitutesTab,
+setCurrentNameTabInPrincipalTab}) => {
+//FIC: para saber cual es el numero de Tab seleccionado.
+const [currenTabIndex, setCurrentTabIndex] = useState(0);
+const handleChange = (e) => {
+console.log("entro al handleChange", e.target.innerText.toUpperCase());
+//FIC: actualizar el nombre de la pestaña seleccionada.
+setCurrentNameTabInPrincipalTab(e.target.innerText.toUpperCase());
+//FIC: cada que realice un click en algun tap page
+//reiniciamos el valor del tap pase de business a false.
+//setBusinessTabInPrincipalTabIsSelected(false);
+//FIC: opciones (subdocumentos de la coleccion principal de institutos).
+switch (e.target.innerText.toUpperCase()) {
+case "INSTITUTOS":
+setCurrentTabIndex(0);
+break;
+case "NEGOCIOS":
+setCurrentTabIndex(1);
+break;
+}
+//FIC: cambiamos el estado de la tap de business a un true para indicar
+//que el usuario ya hizo click en esta pestaña y entonces se despliegue el
+//BusinessNavTap con los tab pages de este nivel (subdocumento) que contiene
+//mas subdocumentos como: negocio, info adicional, archivos, telefonos, etc.
+//if (e.target.innerText.toUpperCase() == "NEGOCIOS")
+setBusinessTabInPrincipalTabIsSelected(true);
+};
+return (
+<Box sx={{ border: (theme) => `2px solid ${theme.palette.divider}`, mx: 1,
+padding: 0.5 }}>
+<Tabs
+value={currenTabIndex}
+variant={"fullWidth"}
+onChange={handleChange}
+aria-label="icon tabs example"
+textColor="primary"
+>
+{InstitutesTabs.map((tab) => {
+return <Tab key={tab} label={tab} disabled ={currentRowInInstitutesTab ===
+null}/>;
+})}
+</Tabs>
+</Box>
+);
+};
+export default InstitutesNavTab;
+import { Box } from "@mui/material";
+import InstitutesNavTab from "../components/tabs/InstitutesNavTab";
+const Institutes = () => {
+return (
+<Box>
+{/* FIC: llamada intrinsica (props) */}
+<InstitutesNavTab
+setCurrentRowInInstitutesTab={setCurrentRowInInstitutesTab}
+Agregar a la pagina de Institutos el componente de "InstitutesNavTab".5.
+Abrir código de la pagina  de Institutos que creamos dentro de
+"/security/institutes/pages/Institutes.jsx ".
+•
+importamos los componentes de Material UI que necesitaremos.•
+importamos el componente de "InstitutesNavTab.jsx"•
+creamos el método y el export que desplegara el frontend de la pagina de
+Institutos.
+•
+dentro del método agregamos un componente de "<Box>".•
+dentro de <"Box>" agregamos la llamada al componente que creamos con los
+Tabs "InstitutesNavTab" con las propiedades  ("props") de
+"currentRowInInstitutesTap", "currentTabInPrincipalTap" y
+"businessTabInPrincipalTabIsSelected".
+•
+setCurrentTabInPrincipalTab={setCurrentTabInPrincipalTab}
+//setBusinessTabInPrincipalTabIsSelected=
+{setBusinessTabInPrincipalTabIsSelected}
+/>
+</Box>
+);
+};
+export default Institutes;
+const InstitutesNavTab = ({currentRowInInstitutesTab,
+setCurrentNameTabInPrincipalTab}) => {
+...
+{/* FIC: si en el tap principal esta seleccionado es el tab de INSTITUTOS
+manda llamar la pagina que va dentro del tab de Institutos. */}
+{currentNameTabInPrincipalTab == "INSTITUTOS" && <InstitutesTab />}
+{/* FIC: si en el tap principal esta seleccionado el tab de NEGOCIOS
+manda llamar la pagina que va dentro del tab de Business. */}
+{currentNameTabInPrincipalTab == "NEGOCIOS" && <BusinessTab />}
+</Box>
+import { Box } from "@mui/material";
+import InstitutesNavTab from "../components/tabs/InstitutesNavTab";
+import { useState } from "react";
+//FIC: indicamos que al iniciar no hay ningun Instituto seleccionado.
+Aqui en este punto es muy importante hacer lo siguiente:•
+Ir al archivo de "InstitutesNavTab.jsx" y en el método principal agregar estos
+parámetros:
+◦
+REGRESAMOS al código del archivo "/security/institutes/pages/Institutes.jsx " y
+definimos la lógica para que solo muestre el contenido del tab seleccionado, es
+decir la tabla (grid) de Institutos o la tabla (grid) de Negocios.
+•
+agregamos el import de "useState" .•
+creamos dentro del método export y antes del return los  siguientes "useState":•
+"currentRowInInstitutesTab", para controlar mas adelante el instituto
+seleccionado por el usuario en la tabla (listado) de Institutos.
+◦
+"currentNameTabInPrincipalTab", para controlar cual es el nombre del tab actual
+(ultimo) seleccionado por el usuario.
+◦
+const [currentRowInInstitutesTab, setCurrentRowInInstitutesTab] =
+useState(0);
+//FIC: indicamos que el estado inicial del tab page principal por default
+sera INSTITUTOS.
+const [currentNameTabInPrincipalTab, setCurrentTabInPrincipalTab] =
+useState("INSTITUTOS");
+Hasta este momento el código completo de Institutes.jsx deberías tenerlo como sigue:
+I nstitut es.jsx 
+import { Box } from "@mui/material";
+import { useState } from "react";
+import InstitutesNavTab from "../components/tabs/InstitutesNavTab";
+import InstitutesTab from "../components/tabs/InstitutesTab";
+const Institutes = () => {
+//FIC: indicamos que al iniciar no hay ningun Instituto seleccionado.
+const [currentRowInInstitutesTab, setCurrentRowInInstitutesTab] =
+useState(0);
+//FIC: indicamos que el estado inicial del tab page principal por default
+sera INSTITUTOS.
+const [currentTabInPrincipalTab, setCurrentTabInPrincipalTab] =
+useState("INSTITUTOS");
+//const InstitutosAllData = useSelector((state) => state.institutesReducer);
+return (
+<Box>
+{/* FIC: llamada intrinsica (props) */}
+<InstitutesNavTab
+setCurrentRowInInstitutesTab={setCurrentRowInInstitutesTab}
+setCurrentTabInPrincipalTab={setCurrentTabInPrincipalTab}
+setBusinessTabInPrincipalTabIsSelected=
+{setBusinessTabInPrincipalTabIsSelected}
+/>
+{/* FIC: si en el tap principal esta seleccionado es el tab de INSTITUTOS
+manda llamar la pagina que va dentro del tab de Institutos. */}
+{currentTabInPrincipalTab == "INSTITUTOS" && <InstitutesTab />}
+{/* FIC: si en el tap principal esta seleccionado el tab de NEGOCIOS
+manda llamar la pagina que va dentro del tab de Business. */}
+{currentTabInPrincipalTab == "NEGOCIOS" && <BusinessTab />}
+</Box>
+);
+};
+export default Institutes;
+export default function InstitutesTab() {
+return (
+<Box>
+<h2>Tab con la tabla de la coleccion de Institutos</h2>
+</Box>
+);
+}
+Crear "InstitutesTab", este tab contendrá el componente tabla (grid) con las columnas
+de los atributos (propiedades) raiz de la colección de "cat_institutos". Pero
+inicialmente solo mostraremos un titulo y mas adelante se desarrollara la tabla con
+las columnas que muestren estos atributos. Este componente se debe crear en
+"../institutes/components/tabs/".
+6.
+Crear "BusinessNavTab" el contenedor de pestañas (tabs) de la pestaña de
+"NEGOCIOS" del "NavTab" principal.
+7.
+en la carpeta de "security/institutes/components/tabs" crear el archivo
+"BusinessNavTab.jsx" en el cual vamos a insertar un componente que nos permita
+navegar entre los diferentes "Tabs" (pestañas) que tendra este tab de "NEGOCIOS".
+•
+importamos los componentes que ya sabemos que necesitamos de Material UI.•
+importamos las clases de React que ya sabemos que necesitaremos.•
+definimos el arreglo que contendrá los nombres de los "tabs" que tendra el tab de
+"NEGOCIOS":
+•
+Tab 1: Negocios, para la información del subdocumento de "cat_negocios".◦
+Tab 2: Info Adicional, para la información adicional que se requiera gestionar
+con relación a un CEDI, sucursal, campus o negocio como tal.
+◦
+Tab 3: Archivos, para gestionar las imagenes o fotos o videos de las
+instalaciones de los negocios del instituto, audios o archivos.
+◦
+"B usinessNavT ab.jsx" 
+import { Box, Tab, Tabs, Stack } from "@mui/material";
+import React, { useState } from "react";
+const BusinessTabs = ["Negocios", "Info Adicional", "Archivos", "Telefonos",
+"Dir Webs", "Domicilios"];
+const BusinessNavTab = ({ currentRowInBusinessTab,
+setCurrentNameTabInBusinessTab }) => {
+const [currenTabIndex, setCurrentTabIndex] = useState(0);
+//FIC: Evento Change
+const handleChange = (e) => {
+setCurrentNameTabInBusinessTab(e.target.innerText.toUpperCase());
+switch (e.target.innerText.toUpperCase()) {
+case "NEGOCIOS":
+setCurrentTabIndex(0);
+break;
+case "INFO ADICIONAL":
+setCurrentTabIndex(1);
+break;
+case "ARCHIVOS":
+setCurrentTabIndex(2);
+break;
+case "TELEFONOS":
+setCurrentTabIndex(3);
+break;
+case "DIR WEBS":
+setCurrentTabIndex(4);
+break;
+case "DOMICILIOS":
+Tab 4: Teléfonos, para gestionar los diferentes teléfonos de los negocios del
+instituto.
+◦
+Tab 5: Direcciones Webs,  para gestionar los diferentes direcciones web (cuentas
+de correo, blogs, paginas web, redes sociales, etc.) de los negocios del instituto.
+◦
+Tab 6: Domicilios,  para gestionar los diferentes domicilios de los negocios del
+instituto.
+◦
+desarrollamos todo el código y la lógica que ya sabemos que debe ir en el return
+dentro del export y empezamos con el anidamiento de componentes para el
+frontend.
+•
+setCurrentTabIndex(5);
+break;
+}
+};
+return (
+<Box sx={{ border: (theme) => `1px solid ${theme.palette.divider}`, mx: 1,
+padding: 0.5 }}>
+<Tabs
+value={currenTabIndex}
+variant={"fullWidth"}
+onChange={handleChange}
+aria-label="icon tabs example"
+textColor="primary"
+>
+{BusinessTabs.map((tab) => {
+return <Tab key={tab} label={tab} disabled ={currentRowInBusinessTab ===
+null}/>;
+})}
+</Tabs>
+</Box>
+);
+};
+export default BusinessNavTab;
+"B usinessT ab.jsx" 
+import { Box } from "@mui/material";
+import { useState } from "react";
+Crear "BusinessTab", para mandar llamar el componente "BusinessNavTab" que trae
+los tabs del tab de "NEGOCIOS".
+8.
+Importante crear los siguientes componentes con un encabezado que haga
+referencia a esa a cada pestaña, tal y como crearon el componente de
+"InstitutesTab". Estos componentes se deben crear dentro de
+"../components/tabs/"
+•
+InfoAdTab◦
+FilesTab◦
+PhonesTab◦
+AddressesTab◦
+WebAddressesTab◦
+//FIC:
+import BusinessNavTab from "./BusinessNavTab";
+import InfoAdTab from "./InfoAdTab";
+import FilesTab from "./FilesTab";
+import PhonsTab from "./PhonsTab";
+import AddressesTab from "./AddressesTab";
+import WebAddressesTab from "./WebAddressesTab";
+export default function BusinessTab() {
+//FIC: indicamos que al iniciar no hay ningun Instituto seleccionado.
+const [currentRowInBusinessTab, setCurrentRowInBusinessTab] = useState(1);
+//FIC: indicamos que el estado inicial del tab page principal por default
+sera INSTITUTOS.
+const [currentNameTabInBusinessTab, setCurrentNameTabInBusinessTab] =
+useState("NEGOCIOS");
+return (
+<Box>
+<BusinessNavTab
+currentRowInBusinessTab={currentRowInBusinessTab}
+setCurrentNameTabInBusinessTab={setCurrentNameTabInBusinessTab}
+/>
+{/* <h2>Tab con la tabla del subdocumento de Negocios de la coleccion de
+Institutos</h2>
+<h2>Este debera abrir otro NAVTAB DE NEGOCIOS porque tiene subdocumentos no
+es un objeto final</h2> */}
+{console.log(currentNameTabInBusinessTab)}
+{/* {currentNameTabInBusinessTab == "NEGOCIOS" && <BusinessTab />} */}
+{currentNameTabInBusinessTab == "INFO ADICIONAL" && <InfoAdTab />}
+{currentNameTabInBusinessTab == "ARCHIVOS" && <FilesTab />}
+{currentNameTabInBusinessTab == "TELEFONOS" && <PhonsTab />}
+{currentNameTabInBusinessTab == "DIR WEBS" && <WebAddressesTab />}
+{currentNameTabInBusinessTab == "DOMICILIOS" && <AddressesTab />}
+</Box>
+);
+}
+Ejecute y verifique el funcionamiento de todos los tabs (pestañas).9.
+

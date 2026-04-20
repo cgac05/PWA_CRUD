@@ -1,0 +1,265 @@
+4.9 Formularios
+Crearemos un formulario en React.
+export const Formularios = () =>{
+return (
+<>
+</>
+);
+}
+export const Formularios = () =>{
+return (
+<>
+<h3>
+Formularios
+</h3>
+<input
+type="text"
+className="form-control"
+placeholder="Email"
+></input>
+</>
+);
+}
+Primero creamos el componente en el directorio “componets” y lo llamaremos
+“Formularios.jsx”.
+1.
+Se hace la estructura básica de un componente pero en lugar de usar un div
+usaremos un fragmento (bloque de código) “<> … </>”.
+•
+El uso de fragmento en lugar de <div> ayuda a no añadir nodos extra al DOM
+(Document Object Model). Además con el uso de <div> podría afectar el diseño o
+la estructura, por lo que se recomienda usar fragmentos para introducir solo los
+contenedores necesarios.
+•
+Ahora dentro del fragmento de código se creará un pequeño formulario.2.
+Se agrega un titulo de tipo “<h3>” llamado “Formularios”.•
+Se agrega un “<input>” de tipo “text” y que herede de la clase de bootstrap
+llamada “form-control”, y por último se agregará el atributo “placeholder” el cual
+muestra un texto informativo para el usuario y este dirá “Email”.
+•
+Ahora modifica el archivo “Main.jsx” para mostrar el nuevo componente3.
+// import { Usuarios } from './components/Usuarios'
+import { Formularios } from './components/Formularios'
+createRoot(document.getElementById('root')).render(
+<StrictMode>
+{/* <Usuarios/> */}
+<Formularios/>
+</StrictMode>
+)
+export const Formularios = () =>{
+Deshabilita el import anterior de “Usuarios” y se agregará “import” del
+componente actual de “Formularios”.
+•
+Igual se deshabilita la etiqueta del componente anterior y se pone la del
+componente actual para que renderice al nuevo componente.
+•
+Se guardan los cambios de ambos archivos “Main.jsx” y “Formularios.jsx” y se ejecuta
+la aplicación para ver los cambios.
+4.
+Ahora volvemos al archivo “Formularios.jsx” para agregar otro input.5.
+Se agrega otro input de tipo “text”.•
+A este input se agrega el diseño de la clase de bootstrap llamada "form-control"
+igual que al input anterior y se agrega los diseños de la clase bootstrap “mt-2”y
+"mb-2" para agregar un margin para la separacion superior del control y un margin
+botton para la separacion inferior "mb-2".
+•
+Se agrega el atributo "placeholder" para que el texto informativo del input diga
+"Password".
+•
+return (
+<>
+<h3>
+Formularios
+</h3>
+<input
+type="text"
+className="form-control"
+placeholder="Email"
+></input>
+<input
+type="text"
+className="form-control mt-2 mb-2"
+placeholder="Password"
+></input>
+</>
+);
+}
+La vista en el navegador será la siguiente.
+import { useState } from "react";
+export const Formularios = () =>{
+useState
+return (
+El siguiente paso es declarar un “useState” para almacenar los datos del formulario en
+memoria y actualizarlos conforme el usuario escribe.
+6.
+Para ello lo primero será escribir “useState” antes del “return” del componente.
+Normalmente la importación de “useState” se hace de forma automática, sino es
+así la agregamos de forma manual.
+•
+const [formulario, setFormulario] = useState();
+const [formulario, setFormulario] = useState({
+email: 'test@test.com',
+password: '123456'
+})
+import { useState } from "react";
+export const Formularios = () =>{
+const [formulario, setFormulario] = useState({
+email: 'test@test.com',
+password: '123456'
+})
+return (
+return (
+<>
+<h3>
+Formularios
+</h3>
+<input
+type="text"
+className="form-control"
+placeholder="Email"
+value={formulario.email}
+></input>
+<input
+Lo siguiente es definir el estado del formulario. Vamos al inicio de la línea y
+declaramos un arreglo de dos variables, la primera con el nombre de “formulario”,
+esta será el estado que almacene los valores del formulario, y la segunda
+“setFormulario”, la función que permitirá modificar ese estado.
+•
+Dentro del “useState” creamos un objeto para manejar los valores de “email” y
+“password”, y asignamos valores iniciales.
+•
+Por buenas prácticas se recomienda dejar la primera línea después del “export” en
+blanco. Aunque no genera un error como tal.
+•
+Ahora, para guardar los valores de “email” y “password”, vamos a cada uno de los
+“input” en el “return” y agregamos el atributo “value”. En ambos le asignamos la
+variable “formulario” con el respectivo atributo del objeto que creamos en el
+“useState”, “email” y “password”. Esta asignación va entre llaves, pues es código JS.
+7.
+type="text"
+className="form-control mt-2 mb-2"
+placeholder="Password"
+value={formulario.password}
+></input>
+</>
+);
+const onChange = (value, key) => { }
+const onChange = (value, key) => {
+setFormulario();
+}
+const onChange = (value, key) => {
+setformulario({
+...formulario,
+[key]: value
+});
+Guardamos los cambios, vamos a nuestro navegador y veremos que ambos campos
+están llenos con los valores iniciales que definimos en el useState.
+8.
+Lo siguiente es programar que el useState tome valores dinámicos a través de su
+función “setFormulario”.
+9.
+Para ello, lo primero será crear la función onChange, que recibirá los parámetros
+“value” y “campo”.
+•
+Dentro de esta función llamamos la función de nuestro “useState”, “setFormulario”.•
+Como parámetro de “setFormulario” envíamos el objeto que maneja los datos del
+formulario. Para ello, entre llaves porque es un objeto, escribimos “…formulario”,
+esto para copiar todos los valores actuales del estado, y en una segunda línea,
+modificamos el campo que hemos recibido en los parámetros de la función
+onChange siguiendo la sintaxis “[key]: value”.
+•
+}
+<input
+type="text"
+className="form-control"
+placeholder="Email"
+value={formulario.email}
+onChange={({target})=> onChange(target.value, 'email')}
+></input>
+<input
+type="text"
+className="form-control mt-2 mb-2"
+placeholder="Password"
+value={formulario.password}
+onChange={({target})=> onChange(target.value, 'password')}
+></input>
+Esto lo que hará será únicamente modificar el dato que sea modificado en los
+“inputs” de nuestro formulario.
+•
+Ahora lo que haremos será llamar la función “onChange” desde el evento “onChange”
+de cada “input”. Para ello desestructuramos el target del control “input” a través de la
+siguiente sintaxis.
+1.
+Primero agregamos el evento “onChange” al “input” de “email”. Al evento le
+asignamos una función arrow en JS que recibe como parámetro el evento “target”
+del “input” y después manda llamar la función que creamos en el paso anterior.
+•
+La llamada a la función “onChange” envía como primer parámetro el valor del
+“input” cada vez que es modificado, y como segundo parámetro la clave del
+campo que debe actualizar en el objeto que almacena los datos en el useState. En
+este caso la clave es “email”.
+•
+Repetimos lo mismo para el “input” de “password”, con la diferencia de que ahora la
+clave que se envía es “password” para modificar este atributo.
+•
+Finalmente, después del “input” de “password” agregamos un bloque de código con
+la etiqueta “<code>”.
+11.
+Dentro de este bloque irá un bloque “"<pre>”, el cual muestra el texto tal como está.
+En este bloque irá el código de JS para mostrar el objeto del “useState” y de esta
+forma verificar si los valores están cambiando.
+•
+<code>
+<pre>
+{JSON.stringify(formulario, null, 2)}
+</pre>
+</code>
+El código completo del programa es el siguiente:
+import { useState } from "react"
+export const Formularios = () => {
+const [formulario, setFormulario] = useState({
+email: 'test@test.com',
+password: '123456'
+})
+const onChange = (value, campo) => {
+setFormulario({
+...formulario,
+[campo]: value
+});
+}
+return (
+<>
+<h3>
+Formulario
+Sin embargo, como “formulario” no se puede imprimir directamente hacemos uso del
+método "stringify" de JSON. Como primer parámetro envíamos la variable
+“formulario”, como segundo parámetro “null”, porque no estamos reemplazando
+valores, y como tercer parámetro un “2”, los cuales serán la cantidad de espacios que
+equivalen a la indentación.
+•
+Guardamos los cambios, vamos a nuestro navegador y observamos que el objeto del
+“useState” cambia cuando modificamos el valor de los “inputs”.
+12.
+</h3>
+<input
+type="text"
+className="form-control"
+placeholder="Email"
+value={formulario.email}
+onChange={({target})=> onChange(target.value, 'email')}
+></input>
+<input
+type="text"
+className="form-control mt-2 mb-2"
+placeholder="Password"
+value={formulario.password}
+onChange={({target})=> onChange(target.value, 'password')}
+></input>
+<code>
+<pre>
+{JSON.stringify(formulario, null, 2)}
+</pre>
+</code>
+</>
+)
+}

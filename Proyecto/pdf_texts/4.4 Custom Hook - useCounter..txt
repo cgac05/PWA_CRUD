@@ -1,0 +1,131 @@
+4.4 Custom Hook - useCounter
+import {useState} from 'react';
+export const ContadorHook = () => {
+const [valor, setValor] = useState(0);
+const acumular = (numero) => {
+setValor(valor + numero);
+};
+return (
+<div>
+<h3>Contador Hook: <small>{valor}</small></h3>
+<button className="FicButton1"
+onClick={() => acumular(1)}
+>
+Sumar (+1)
+</button>
+<button className="FicButton2"
+onClick={() => acumular(-1)}
+>
+Restar (-1)
+</button>
+</div>
+)
+}
+Hacemos una copia del componente "Contador.jsx" haciendo click derecho sobre
+este mismo y opción copiar, luego click derecho sobre la carpeta "components"
+opción "pegar". Posteriormente renombramos el archivo haciendo click derecho
+sobre "Contador copy.jsx" opción "rename" y cambian el nombre por
+"ContadorHook.jsx".
+1.
+Ahora en el código de "ContadorHook.jsx" cambiaremos el nombre a la función del
+componente a "ContadorHook", para que se llame igual al archivo. Tambien
+cambiamos el nombre de la etiqueta "<h3>" que dice "Contador:" por "Contador
+Hook:".
+2.
+Vayan al código de la "App.jsx" y deben comentar los "imports" anteriores y
+agregamos un nuevo import de "ContadorHook", también se debe comentar el
+retorno del componente actual y se agrega una nueva linea para retornar el nuevo
+componente "ContadorHook".
+3.
+import {ContadorHook} from './components/ContadorHook';
+const App = () => {
+return (
+<div>
+<h1>Introducción a Type Script with React</h1>
+<hr/>
+{/*<TiposBasicos ></TiposBasicos>*/}
+{/*<ObjetosLiterales/>*/}
+{<ContadorHook/>}
+</div>
+)
+}
+export const useCounter = () => {
+};
+import { useState } from "react";
+Ahora dentro del directorio de "components" creamos una nueva carpeta llamada
+"hooks" y dentro de esta agregamos un nuevo archivo llamado "useCounter.jsx" y
+generamos el código básico de una función.
+4.
+Ahora nos vamos al archivo "ContadorHook.jsx" y vamos a mover toda la lógica que 
+maneja el control del contador, tanto el useState como la función "acumular" que
+modifica el estado. Entonces esto lo deberán mover al archivo "useCounter.tsx".
+5.
+Como podrán darse cuenta, esta marcando un error en el "useState" y esto es debido
+a que requiere que se importe la librería a la que pertenece la cual es:
+6.
+export const useCounter = () => {
+const [valor, setValor] = useState(0);
+const acumular = (numero:number) => {
+setValor(valor + numero);
+Ahora es importante regresar al archivo del componente "ContadorHook.jsx" para
+corregir los errores que se producen al quitar la lógica del contador que movimos al
+archivo "useCounter". Primero observen que se requiere retornar el componente
+"valor" y el resultado de la función "acumular" y es precisamente donde esta
+marcando error.
+7.
+Ahora entonces debemos irnos al archivo "useCounter.tsx" y lograr que "exponga", es
+decir que retorne esa función precisamente estos valores de "valor" y "acumular" que
+requiere el componente "ContadorHook". Por lo tanto agregamos al final de la
+función hook el return con el siguiente código y no olvide guardar los cambios.
+8.
+}
+return {
+valor,
+acumular
+}
+}
+//import {useState} from 'react';
+import { useCounter } from './hooks/useCounter';
+const {valor, acumular} = useCounter();
+Ahora volvemos a regresamos nuevamente al archivo del componente
+"ContadorHook" y tendremos que importar lo que nuestro "useCounter" ya esta
+retornando (valor y acumular).
+9.
+Primero, agregamos el "import" del "useCounter" y debe comentar o eliminar el
+"import" de "useState" debido a que ya no se requiere en este archivo pues ya lo
+contiene el "useCounter".
+•
+Segundo dentro del componente "ContadorHook" debemos desestructurar la
+funcion de "useCounter" para obtener el "valor" y el resultado de la función
+"acumular". Esto se logra de la siguiente manera.
+•
+Si todo se realizo como se indico podrá observar que los errores que había ya se
+solucionaron y todo debería volver a funcionar tal y como estaba antes, pero esta
+vez ya implementando de una forma mas adecuada el código con la utilización de
+"hooks". No olvide guardar todos los cambios, ejecutar y verificar la salida y
+funcionamiento.
+•
+Ahora supongamos que el valor inicial del contador que se especifica en el
+"useCounter(0)" queremos que inicie en 10 y no en 0. Entonces lo que tenemos que
+hacer es en el "export" del "useCounter" le indicaremos que recibirá un parámetro
+con un valor inicial por default y en la función "useState(0)" lo cambiamos por
+"useState(inicial)".
+10.
+export const useCounter = (inicial = 10) => {
+const [valor, setValor] = useState(inicial);
+const acumular = (numero) => {
+setValor(valor + numero);
+}
+return {
+valor,
+acumular
+}
+}
+NOTA IMPORTANTE: Recuerden que es vital que se pongan de acuerdo en el interior del
+grupo para que le traigan un cafe a su maestro Dr.FIC.
+const {valor, acumular} = useCounter(100);
+Por ultimo, regresemos al archivo del componente "ContadorHook.jsx" y en donde
+desestructuramos y mandamos llamar el metodo "useCounter(0)" pongamosle un
+valor por ejemplo de 100. Guarde todos los cambios, ejecute y verifique la salida y
+funcionamiento.
+11.

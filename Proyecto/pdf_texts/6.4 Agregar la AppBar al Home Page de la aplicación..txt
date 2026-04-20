@@ -1,0 +1,836 @@
+6.4 Agregar la AppBar al Home Page
+de la aplicación.
+                     https://mui.com/material-ui/   
+   Enlace de Instalación para React:
+   MUI: The React component library you always wanted
+SecurityAppBar.
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+Instalar suite de componentes de Material UI.1.
+Enlace:•
+Abrir terminal y ejecutar:•
+"npm install @mui/material @emotion/react @emotion/styled"◦
+"npm install @mui/material @mui/styled-engine-sc styled-components"◦
+"npm install @mui/icons-material"◦
+Crear componente para la barra principal de cada modulo de la aplicación.2.
+Crear la carpeta "bars/components" dentro de la carpeta de "share".•
+Dentro de la carpeta de "share/bars/components" crear los siguientes archivos:•
+"SecurityAppBar.jsx".◦
+"EducationAppBar.jsx".◦
+"CommerceAppBar.jsx"◦
+Escribir el siguiente código para el componente "AppBar" de cada Modulo:•
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Menu from '@mui/material/Menu';
+import MenuIcon from '@mui/icons-material/Menu';
+import Container from '@mui/material/Container';
+import Avatar from '@mui/material/Avatar';
+import Button from '@mui/material/Button';
+import Tooltip from '@mui/material/Tooltip';
+import MenuItem from '@mui/material/MenuItem';
+import AdbIcon from '@mui/icons-material/Adb';
+//FIC: Add <--- Get submoduls security tables
+import { useState, useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
+const pages = ['Etiquetas', 'Periodos', 'Institutos', 'Usuarios'];
+const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
+function ResponsiveAppBar() {
+/* const ResponsiveAppBar=() => { */
+const [anchorElNav, setAnchorElNav] = useState(null);
+const [anchorElUser, setAnchorElUser] = useState(null);
+const handleOpenNavMenu = (event) => {
+setAnchorElNav(event.currentTarget);
+};
+const handleOpenUserMenu = (event) => {
+setAnchorElUser(event.currentTarget);
+};
+//+++++++++++++++++++++++++++++++++
+//FIC: le agregamos el objeto e que se
+//envia al hacer click en opcion del menu.
+const handleCloseNavMenu = (e) => {
+console.log(e.target.innerText);
+//FIC: llamar funcion enviando e
+handleClickNavMenu(e);
+setAnchorElNav(null);
+};
+const handleCloseUserMenu = () => {
+setAnchorElUser(null);
+};
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//FIC: Guardar el Estado de la Pagina Actual
+const [myPages, setMyPages]= useState("");
+//FIC: Clonar el objeto de navegacion (history).
+const navigate = useNavigate();
+//FIC: Actualizar el estado del useState de Paginas.
+//cambiamos la opcion clickeada a mayusculas.
+function handleClickNavMenu(e){
+//console.log(e.target.innerText.toUpperCase());
+setMyPages(e.target.innerText.toUpperCase());
+}
+//FIC: useEffect
+useEffect(() => {
+switch (myPages) {
+case "":
+navigate("/");
+//console.log("entro a home");
+break;
+case "ETIQUETAS":
+navigate("/labels");
+break;
+case "PERIODOS":
+navigate("/periods");
+break;
+case "INSTITUTOS":
+navigate("/institutes");
+break;
+}
+}, [myPages]);
+//-----------------------------------------------
+return (
+<AppBar position="static">
+<Container maxWidth="xl">
+<Toolbar disableGutters>
+<AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+<Typography
+variant="h6"
+noWrap
+component="a"
+href="/"
+sx={{
+mr: 2,
+display: { xs: 'none', md: 'flex' },
+fontFamily: 'monospace',
+fontWeight: 700,
+letterSpacing: '.3rem',
+color: 'inherit',
+textDecoration: 'none',
+}}
+>
+LOGO
+</Typography>
+<Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+<IconButton
+size="large"
+aria-label="account of current user"
+aria-controls="menu-appbar"
+aria-haspopup="true"
+onClick={handleOpenNavMenu}
+color="inherit"
+>
+<MenuIcon />
+</IconButton>
+<Menu
+id="menu-appbar"
+anchorEl={anchorElNav}
+anchorOrigin={{
+vertical: 'bottom',
+horizontal: 'left',
+}}
+keepMounted
+transformOrigin={{
+vertical: 'top',
+horizontal: 'left',
+}}
+open={Boolean(anchorElNav)}
+onClose={handleCloseNavMenu}
+sx={{
+display: { xs: 'block', md: 'none' },
+}}
+>
+{pages.map((page) => (
+<MenuItem key={page} onClick={handleCloseNavMenu}>
+<Typography textAlign="center">{page}</Typography>
+</MenuItem>
+))}
+</Menu>
+</Box>
+<AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+<Typography
+variant="h5"
+noWrap
+component="a"
+href=""
+sx={{
+mr: 2,
+display: { xs: 'flex', md: 'none' },
+flexGrow: 1,
+fontFamily: 'monospace',
+fontWeight: 700,
+letterSpacing: '.3rem',
+color: 'inherit',
+textDecoration: 'none',
+}}
+>
+LOGO
+</Typography>
+<Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+{pages.map((page) => (
+<Button
+key={page}
+/* onClick={handleCloseNavMenu} */
+onClick={handleCloseNavMenu}
+sx={{ my: 2, color: 'white', display: 'block' }}
+>
+{page}
+</Button>
+))}
+</Box>
+<Box sx={{ flexGrow: 0 }}>
+<Tooltip title="Open settings">
+<IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+<Avatar alt="Remy Sharp" src="/files/images/userDefault.svg" />
+</IconButton>
+</Tooltip>
+<Menu
+sx={{ mt: '45px' }}
+id="menu-appbar"
+anchorEl={anchorElUser}
+anchorOrigin={{
+vertical: 'top',
+horizontal: 'right',
+}}
+keepMounted
+transformOrigin={{
+vertical: 'top',
+horizontal: 'right',
+}}
+open={Boolean(anchorElUser)}
+onClose={handleCloseUserMenu}
+>
+{settings.map((setting) => (
+<MenuItem key={setting} onClick={handleCloseUserMenu}>
+<Typography textAlign="center">{setting}</Typography>
+</MenuItem>
+))}
+</Menu>
+</Box>
+</Toolbar>
+</Container>
+</AppBar>
+);
+}
+export default ResponsiveAppBar;
+EducationAppBar.
+import * as React from 'react';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Menu from '@mui/material/Menu';
+import MenuIcon from '@mui/icons-material/Menu';
+import Container from '@mui/material/Container';
+import Avatar from '@mui/material/Avatar';
+import Button from '@mui/material/Button';
+import Tooltip from '@mui/material/Tooltip';
+import MenuItem from '@mui/material/MenuItem';
+import AdbIcon from '@mui/icons-material/Adb';
+const pages = ['Carreras', 'Grupos', 'Demo'];
+const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
+function ResponsiveAppBar() {
+const [anchorElNav, setAnchorElNav] = React.useState(null);
+const [anchorElUser, setAnchorElUser] = React.useState(null);
+const handleOpenNavMenu = (event) => {
+setAnchorElNav(event.currentTarget);
+};
+const handleOpenUserMenu = (event) => {
+setAnchorElUser(event.currentTarget);
+};
+const handleCloseNavMenu = () => {
+setAnchorElNav(null);
+};
+const handleCloseUserMenu = () => {
+setAnchorElUser(null);
+};
+return (
+<AppBar position="static">
+<Container maxWidth="xl">
+<Toolbar disableGutters>
+<AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+<Typography
+variant="h6"
+noWrap
+component="a"
+href="/"
+sx={{
+mr: 2,
+display: { xs: 'none', md: 'flex' },
+fontFamily: 'monospace',
+fontWeight: 700,
+letterSpacing: '.3rem',
+color: 'inherit',
+textDecoration: 'none',
+}}
+>
+LOGO
+</Typography>
+<Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+<IconButton
+size="large"
+aria-label="account of current user"
+aria-controls="menu-appbar"
+aria-haspopup="true"
+onClick={handleOpenNavMenu}
+color="inherit"
+>
+<MenuIcon />
+</IconButton>
+<Menu
+id="menu-appbar"
+anchorEl={anchorElNav}
+anchorOrigin={{
+vertical: 'bottom',
+horizontal: 'left',
+}}
+keepMounted
+transformOrigin={{
+vertical: 'top',
+horizontal: 'left',
+}}
+open={Boolean(anchorElNav)}
+onClose={handleCloseNavMenu}
+sx={{
+display: { xs: 'block', md: 'none' },
+}}
+>
+{pages.map((page) => (
+<MenuItem key={page} onClick={handleCloseNavMenu}>
+<Typography textAlign="center">{page}</Typography>
+</MenuItem>
+))}
+</Menu>
+</Box>
+<AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+<Typography
+variant="h5"
+noWrap
+component="a"
+href=""
+sx={{
+mr: 2,
+display: { xs: 'flex', md: 'none' },
+flexGrow: 1,
+fontFamily: 'monospace',
+fontWeight: 700,
+letterSpacing: '.3rem',
+color: 'inherit',
+textDecoration: 'none',
+}}
+>
+LOGO
+</Typography>
+<Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+{pages.map((page) => (
+<Button
+key={page}
+onClick={handleCloseNavMenu}
+sx={{ my: 2, color: 'white', display: 'block' }}
+>
+{page}
+</Button>
+))}
+</Box>
+<Box sx={{ flexGrow: 0 }}>
+<Tooltip title="Open settings">
+<IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+<Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+</IconButton>
+</Tooltip>
+<Menu
+sx={{ mt: '45px' }}
+id="menu-appbar"
+anchorEl={anchorElUser}
+anchorOrigin={{
+vertical: 'top',
+horizontal: 'right',
+}}
+keepMounted
+transformOrigin={{
+vertical: 'top',
+horizontal: 'right',
+}}
+open={Boolean(anchorElUser)}
+onClose={handleCloseUserMenu}
+>
+{settings.map((setting) => (
+<MenuItem key={setting} onClick={handleCloseUserMenu}>
+<Typography textAlign="center">{setting}</Typography>
+</MenuItem>
+))}
+</Menu>
+</Box>
+</Toolbar>
+</Container>
+</AppBar>
+);
+}
+export default ResponsiveAppBar;
+CommerceAppBar.
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Menu from '@mui/material/Menu';
+import MenuIcon from '@mui/icons-material/Menu';
+import Container from '@mui/material/Container';
+import Avatar from '@mui/material/Avatar';
+import Button from '@mui/material/Button';
+import Tooltip from '@mui/material/Tooltip';
+import MenuItem from '@mui/material/MenuItem';
+import AdbIcon from '@mui/icons-material/Adb';
+//FIC: Add
+import { useState, useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
+const pages = ['Productos', 'Precios', 'Ordenes', 'Pagos', 'Envios'];
+const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
+function ResponsiveAppBar() {
+/* const ResponsiveAppBar=() => { */
+const [anchorElNav, setAnchorElNav] = useState(null);
+const [anchorElUser, setAnchorElUser] = useState(null);
+const handleOpenNavMenu = (event) => {
+setAnchorElNav(event.currentTarget);
+};
+const handleOpenUserMenu = (event) => {
+setAnchorElUser(event.currentTarget);
+};
+//+++++++++++++++++++++++++++++++++
+//FIC: le agregamos el objeto e que se
+//envia al hacer click en opcion del menu.
+const handleCloseNavMenu = (e) => {
+console.log(e.target.innerText);
+//FIC: llamar funcion enviando e
+handleClickNavMenu(e);
+setAnchorElNav(null);
+};
+const handleCloseUserMenu = () => {
+setAnchorElUser(null);
+};
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//FIC: Guardar el Estado de la Pagina Actual
+const [myPages, setMyPages]= useState("");
+//FIC: Clonar el objeto de navegacion (history).
+const navigate = useNavigate();
+//FIC: Actualizar el estado del useState de Paginas.
+//cambiamos la opcion clickeada a mayusculas.
+function handleClickNavMenu(e){
+//console.log(e.target.innerText.toUpperCase());
+setMyPages(e.target.innerText.toUpperCase());
+}
+//FIC: useEffect
+useEffect(() => {
+switch (myPages) {
+case "":
+navigate("/");
+//console.log("entro a home");
+break;
+case "PRODUCTOS":
+navigate("/products");
+break;
+case "PRECIOS":
+navigate("/prices");
+break;
+case "ORDENES":
+navigate("/orders");
+break;
+case "PAGOS":
+navigate("/payments");
+break;
+case "ENVIOS":
+navigate("/payments");
+break;
+}
+}, [myPages]);
+//-----------------------------------------------
+return (
+<AppBar position="static">
+<Container maxWidth="xl">
+<Toolbar disableGutters>
+<AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+<Typography
+variant="h6"
+noWrap
+component="a"
+href="/"
+sx={{
+mr: 2,
+display: { xs: 'none', md: 'flex' },
+fontFamily: 'monospace',
+fontWeight: 700,
+letterSpacing: '.3rem',
+color: 'inherit',
+textDecoration: 'none',
+}}
+>
+LOGO
+</Typography>
+<Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+<IconButton
+size="large"
+aria-label="account of current user"
+aria-controls="menu-appbar"
+aria-haspopup="true"
+onClick={handleOpenNavMenu}
+color="inherit"
+>
+<MenuIcon />
+</IconButton>
+<Menu
+id="menu-appbar"
+anchorEl={anchorElNav}
+anchorOrigin={{
+vertical: 'bottom',
+horizontal: 'left',
+}}
+keepMounted
+transformOrigin={{
+vertical: 'top',
+horizontal: 'left',
+}}
+open={Boolean(anchorElNav)}
+onClose={handleCloseNavMenu}
+sx={{
+display: { xs: 'block', md: 'none' },
+}}
+>
+{pages.map((page) => (
+<MenuItem key={page} onClick={handleCloseNavMenu}>
+<Typography textAlign="center">{page}</Typography>
+</MenuItem>
+))}
+</Menu>
+</Box>
+<AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
+<Typography
+variant="h5"
+noWrap
+component="a"
+href=""
+sx={{
+mr: 2,
+display: { xs: 'flex', md: 'none' },
+flexGrow: 1,
+fontFamily: 'monospace',
+fontWeight: 700,
+letterSpacing: '.3rem',
+color: 'inherit',
+textDecoration: 'none',
+}}
+>
+LOGO
+</Typography>
+<Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+{pages.map((page) => (
+<Button
+key={page}
+/* onClick={handleCloseNavMenu} */
+onClick={handleCloseNavMenu}
+sx={{ my: 2, color: 'white', display: 'block' }}
+>
+{page}
+</Button>
+))}
+</Box>
+<Box sx={{ flexGrow: 0 }}>
+<Tooltip title="Open settings">
+<IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+<Avatar alt="Remy Sharp" src="/files/images/userDefault.svg" />
+</IconButton>
+</Tooltip>
+<Menu
+sx={{ mt: '45px' }}
+id="menu-appbar"
+anchorEl={anchorElUser}
+anchorOrigin={{
+vertical: 'top',
+horizontal: 'right',
+}}
+keepMounted
+transformOrigin={{
+vertical: 'top',
+horizontal: 'right',
+}}
+open={Boolean(anchorElUser)}
+onClose={handleCloseUserMenu}
+>
+{settings.map((setting) => (
+<MenuItem key={setting} onClick={handleCloseUserMenu}>
+<Typography textAlign="center">{setting}</Typography>
+</MenuItem>
+))}
+</Menu>
+</Box>
+</Toolbar>
+</Container>
+</AppBar>
+);
+}
+export default ResponsiveAppBar;
+Mostrar la Barra en la Home Page  de la aplicacion principal.3.
+Abrir el archivo "AppAllModules.jsx".•
+Deshabilitar el titulo "<h1>" .•
+Abrimos el archivo "Home.jsx" de cada uno de los modulos.•
+"/security/home/pages/Home.jsx" importar el componente 
+"SecurityAppBar.jsx".
+◦
+import { RouterProvider } from "react-router-dom";
+import SecurityRouter from "./navigation/NaviRoutesSecurity";
+//import EducationRouter from "./navigation/NaviRoutesEducation";
+//import CommerceRouter from "./navigation/NaviRoutesCommerce";
+import Footer from "./share/footer/components/Footer";
+export default function AppAllModules() {
+return (
+<>
+<div id='div-app'>
+{/* <h1>Main App - All Modules</h1> */}
+<RouterProvider router={Router} />
+<div id='div-footer'>
+<Footer />
+</div>
+</div>
+</>
+);
+}
+../security/home/pages/Home.jsx
+import { Outlet} from "react-router-dom";
+//+
+import AppBar from "../../../share/bars/components/SecurityAppBar";
+export default function Home() {
+return (
+"/education/home/pages/Home.jsx" importar el componente 
+"EducationAppBar.jsx".
+◦
+"/ecommerce/home/page/Home.jsx" importar el componente 
+"CommerceAppBar.jsx".
+◦
+Deshabilitar el titulo "<h2> que esta dentro del "return" en cada pagina
+"Home" .
+◦
+Importante agregar un "<div id='div-appbar'>" al mismo nivel del "<div>" de
+footer para que tome el diseño de CSS.
+◦
+Agregar dentro del "<div>" el llamado del componente:◦
+"<SecurityAppBar />" en la pagina home del modulo de Seguridad.▪
+"<EducationAppBar />" en la pagina home del modulo de Educación.▪
+"<CommerceAppBar />" en la pagina home del modulo de Comercio.▪
+AppAllModules.jsx•
+<div id='div-home'>
+{/* <h2>Home Page - Security Project</h2> */}
+<div id='div-appbar'>
+<AppBar />
+</div>
+<div id="detail">
+<Outlet />
+</div>
+</div>
+);
+}
+../education/home/pages/Home.jsx
+import { Outlet} from "react-router-dom";
+import AppBar from "../../../share/bars/components/EducationAppBar";
+export default function Home() {
+return (
+<div id='div-home'>
+{/* <h2>Home Page - Education Project</h2> */}
+<div id='div-appbar'>
+<AppBar />
+</div>
+<div id="detail">
+<Outlet />
+</div>
+</div>
+);
+}
+../ecommerce/home/page/Home.jsx
+import { Outlet} from "react-router-dom";
+import AppBar from "../../../share/bars/components/CommerceAppBar";
+export default function Home() {
+return (
+<div id='div-home'>
+{/* <h2>Home Page - Commerce Project</h2> */}
+<div id='div-appbar'>
+<AppBar />
+</div>
+<div id="detail">
+<Outlet />
+</div>
+</div>
+);
+}
+Modulo de Seguridad.
+AppAllModulles.jsx
+//FIC: En este ejemplo solo estamos habilitando
+//el modulo de Seguridad para su ejecución.
+import SecurityRouter from "./navigation/NaviRoutesSecurity";
+//import EducationRouter from "./navigation/NaviRoutesEducation";
+//import CommerceRouter from "./navigation/NaviRoutesCommerce";
+return (
+<>
+<div id='div-app'>
+<RouterProvider router={SecurityRouter} />
+<div id='div-footer'>
+<Footer />
+</div>
+</div>
+</>
+);
+Ejecutar la aplicacion.4.
+Importante no olvidar cambiar o habilitar manualmente el "<RouterProvider>" del
+modulo que desea ejecutar. Esto se hace en la aplicación "AppModules.jsx". De
+acuerdo al modulo que este habilitado sera la pagina de "Home" que ejecutara y
+esta a su vez llamara la "AppBar" correspondiente al modulo (Seguridad, Educación
+o  Comercio) habilitado.
+•
+ejecutar "npm run dev" desde la terminal.•
+Modulo de Educación.
+AppAllModulles.jsx
+//FIC: En este ejemplo solo estamos habilitando
+//el modulo de Educación para su ejecución.
+//import SecurityRouter from "./navigation/NaviRoutesSecurity";
+import EducationRouter from "./navigation/NaviRoutesEducation";
+//import CommerceRouter from "./navigation/NaviRoutesCommerce";
+return (
+<>
+<div id='div-app'>
+<RouterProvider router={EducationRouter} />
+<div id='div-footer'>
+<Footer />
+</div>
+</div>
+</>
+);
+Modulo de Comercio.
+AppAllModulles.jsx
+//FIC: En este ejemplo solo estamos habilitando
+//el modulo de Comercio para su ejecución.
+//import SecurityRouter from "./navigation/NaviRoutesSecurity";
+//import EducationRouter from "./navigation/NaviRoutesEducation";
+import CommerceRouter from "./navigation/NaviRoutesCommerce";
+return (
+<>
+<div id='div-app'>
+<RouterProvider router={CommerceRouter} />
+<div id='div-footer'>
+<Footer />
+</div>
+</div>
+</>
+);
+   Nota: este código ya fue incluido en pasos anteriores.
+//+++++++++++++++++++++++++++++++++
+//FIC: le agregamos el objeto e que se
+//envia al hacer click en opcion del menu.
+const handleCloseNavMenu = (e) => {
+//console.log(e.target.innerText);
+//FIC: llamar funcion enviando e
+handleClickNavMenu(e);
+setAnchorElNav(null);
+Explicación breve de las partes mas importantes del código con respecto a la
+funcionalidad.
+5.
+En la AppBar correspondiente a cada modulo, se le debe enlazar las opciones del
+menú de la barra al ruteo de navegación de paginas.
+•
+Abrir los archivos "SecurityAppBar.jsx",  "EducationAppBar.jsx" y
+"CommerceAppBar.jsx",  en cada uno crear un "useState" para controlar la pagina
+actual (ultima) seleccionada en el menú correspondiente al modulo en ejecución.
+•
+Cuando se hace click en una opción del menú de la barra se ejecuta el evento
+"onClick" el cual acciona el método "handleCloseNavMenu()". Por lo tanto
+ubicamos este método y lo modificamos para que reciba el objeto "e" el cual se
+envía de forma intrínseca y trae todas las propiedades de la opción del menú a la
+que se le hizo click.
+•
+Le agregamos el llamado de una funcion que vamos a crear mas adelante llamada
+"handleClickNavMenu(e)".
+•
+};
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//FIC: Guardar el Estado de la Pagina Actual
+const [myPages, setMyPages]= useState("");
+//FIC: Clonar el objeto de navegacion (history).
+const navigate = useNavigate();
+//FIC: Actualizar el estado del useState de Paginas.
+//cambiamos la opcion clickeada a mayusculas.
+function handleClickNavMenu(e){
+//console.log(e.target.innerText.toUpperCase());
+setMyPages(e.target.innerText.toUpperCase());
+}
+//FIC: useEffect
+useEffect(() => {
+switch (myPages) {
+case "":
+navigate("/");
+//console.log("entro a home");
+break;
+case "CARRERAS":
+navigate("/carreras");
+break;
+case "GRUPOS":
+navigate("/grupos");
+break;
+case "DEMO":
+navigate("/demo");
+importamos "useState" de "react".•
+Ahora vamos a crear un nuevo "useState()" con el cual guardaremos el estado
+actual de la ultima pagina a la que se le hizo click en el Menú.
+•
+importamos "useNavigate" de "react-router-dom".•
+Clonamos la navegación de Router de nuestra aplicacion a traves del
+"useNavigate()"
+•
+Creamos la función "handleClickNavMenu(e)" la cual modificara el estado de
+paginas (useState) obtiendo la opcion a la que se le dio click a traves del objeto "e"
+y propiedad "e.target.innerText".
+•
+Importamos "useEffect" de "react".•
+Creamos el useEffect con el que vamos a refrescar la navegación para el llamado
+de la pagina a mostrar en el "detail" de la pagina "Home".
+•
+break;
+}
+}, [myPages]);
+//-----------------------------------------------
+Modulo de Seguridad.
+Click en TapPage de Catalogo de Etiquetas.
+Click en TapPage de Catalogo de Periodos.
+Click en TapPage de Catalogo de Institutos.
+Ejecutar la aplicación.6.
+"npm run dev" en la terminal en caso de que no este en ejecución.•
+Para cada modulo que ejecute compruebe que al hacer click en cada una de las
+opciones "TabPage" (pestaña) de la "AppBar" se abre la pagina correspondiente.
+•
+no olviden hacer click en "logo" para verificar que nos regrese a la pagina de
+"Home".
+•
+Click en TapPage de Catalogo de Usuarios.
+Modulo de Educación.
+Click en TapPage de Carreras.
+Click en TapPage de Grupos.
+Modulo de Comercio.
+Click en TapPage de Catalogo de Productos.
+Click en TapPage de Listas de Precios.
+Click en TapPage de Ordenes.
+Click en TapPage de Pagos.
+Click en TapPage de Envíos.
+Click en el Logo.
+   Nota: este código ya fue incluido en pasos anteriores, solo agrega el archivo.
+<Box sx={{ flexGrow: 0 }}>
+Cambiar la imagen de usuario de la barra del Menú.7.
+Agrega la carpeta "/files/images" dentro del folder  "public".•
+Agrega una imagen que se llame "userDefault" de preferencia con extensión ".svg"
+en su defecto ".png".
+•
+dentro del código de Return de  cada archivo "AppBar" ubica el código donde se
+usa el componente "Avatar" para que aqui en la propiedad de la ruta de la imagen
+le cambiemos la ruta e imagen que mandara llamar en su propiedad "src=".
+•
+si no tienes alguna imagen a la mano aqui te dejo una.•
+Untitled Attachment
+<Tooltip title="Open settings">
+<IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+<Avatar alt="Remy Sharp" src="/files/images/userDefault.svg" />
+</IconButton>
+</Tooltip>
+

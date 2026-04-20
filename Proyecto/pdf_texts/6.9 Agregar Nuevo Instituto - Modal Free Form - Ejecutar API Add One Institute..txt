@@ -1,0 +1,870 @@
+6.9 Agregar Nuevo Instituto - Modal
+Free Form - Ejecutar API Add One
+Institute.
+npm install "@mui/lab"
+import React from "react";
+import { Dialog, DialogContent, DialogTitle, Typography, TextField } from
+"@mui/material";
+import { LoadingButton } from "@mui/lab";
+import CloseIcon from "@mui/icons-material/Close";
+import SaveIcon from "@mui/icons-material/Save";
+Crear el componente modal "free form" para la captura de las propiedades del nuevo
+Instituto que se desea agregar.
+1.
+instalar la librería de "mui/lab".•
+crear nuevo folder llamado "modals" dentro del siguiente directorio
+"../src/security/institutes/components".
+•
+dentro del directorio "../institutes/components/modals" agregar nuevo archivo
+llamado "AddInstituteModal.jsx".
+•
+importamos la siguientes librerías:◦
+"react"▪
+varios componentes de  "mui/material".▪
+"LoadingButton" de "mui/lab".▪
+"Close", icono de Cerrar de "icons-material".▪
+"Save", icono de Guardar de "icons-material".▪
+Agregamos el método "AddInstituteModal" el cual al ser llamado deberá recibir
+de manera intrínsica dos propiedades (parámetros):
+•
+"AddInstituteShowModal", esta propiedad recibirá el valor de "true" o
+"false", para que muestre u oculte el "Dialog" principal de la ventana modal.
+◦
+A ddInstitut eModal.jsx 
+import React from "react";
+import { Dialog, DialogContent, DialogTitle, Typography, TextField,
+DialogActions } from "@mui/material";
+import { LoadingButton } from "@mui/lab";
+import CloseIcon from "@mui/icons-material/Close";
+import SaveIcon from "@mui/icons-material/Save";
+const AddInstituteModal = ({AddInstituteShowModal,
+setAddInstituteShowModal}) => {
+return(
+<Dialog
+open={AddInstituteShowModal}
+onClose={() => setAddInstituteShowModal(false)}
+fullWidth
+"setAddInstituteShowModal", esta propiedad es un método que nos
+permitirá dentro de la modal poder cambiar el estado de la propiedad
+AddInstituteShowModal, para indicarle a la ventana modal en que momento
+queremos que se vuelva a "ocultar" o "mostrar" segun lo accione el usuario
+en los dos botones  de "Cerrar" y "Guardar" que tendra la venta modal.
+◦
+dentro del método principal "AddInstitutesModal", agregamos el "return()".•
+dentro del "return", agregamos un "<Dialog>" el cual deberá tener una
+propiedad y evento fundamentales, para que la modal funcione de manera
+correcta.
+•
+"open", aqui el pasaremos como parámetro el estado actual de la propiedad
+"AddInstituteShowModal" que al mandarse llamar desde la "toolbar" su
+valor sera "true".
+◦
+"onClose", en este evento se mandara llamar el método
+"setAddInstituteShowModal" para cambiar el valor a "false" y ocultar la
+modal. Este evento se accionara desde el botón "Cerrar" de la ventana
+modal.
+◦
+dentro de "<dialog>" agregamos un contenedor de tipo "<form>" en el cual ya
+agregaremos los siguientes controles:
+•
+"<DialogTitle>", para mostrar el titulo de la ventana modal el cual dirá
+"Agregar Nuevo Instituto".
+◦
+"<DialogContent>, el cual va a contener varios controles <TextField> uno
+por cada campo  de captura o selección que harán referencia a cada uno de
+los atributos de  Institutos.
+◦
+"<DialogActions>", el cual va a contener dos controles "<LoadingButton>",
+uno para el botón de "Cerrar" y otro para el botón de "Guardar".
+◦
+Por ultimo agregamos el export default del método.•
+>
+<form>
+{/* FIC: Aqui va el Titulo de la Modal */}
+<DialogTitle>
+<Typography component="h6">
+<strong>Agregar Nuevo Instituto</strong>
+</Typography>
+</DialogTitle>
+{/* FIC: Aqui va un tipo de control por cada Propiedad de Institutos */}
+<DialogContent
+sx={{ display: 'flex', flexDirection: 'column' }}
+dividers
+>
+{/* FIC: Campos de captura o selección */}
+<TextField
+id="IdInstitutoOK"
+label="IdInstitutoOK*"
+/>
+<TextField
+id="IdInstitutoBK"
+label="IdInstitutoBK*"
+/>
+<TextField
+id="DesInstituto"
+label="DesInstituto*"
+/>
+<TextField
+id="Matriz"
+label="Matriz*"
+/>
+<TextField
+id="IdTipoGrioOK"
+label="IdTipoGiroOK*"
+/>
+<TextField
+id="IdInstitutoSupOK"
+label="IdInstitutoSupOK*"
+/>
+</DialogContent>
+{/* FIC: Aqui van las acciones del usuario como son las alertas o botones
+*/}
+<DialogActions
+sx={{ display: 'flex', flexDirection: 'row' }}
+>
+{/* FIC: Boton de Cerrar. */}
+<LoadingButton
+color="secondary"
+loadingPosition="start"
+startIcon={<CloseIcon />}
+variant="outlined"
+onClick={() => setAddInstituteShowModal(false)}
+>
+<span>CERRAR</span>
+</LoadingButton>
+{/* FIC: Boton de Guardar. */}
+<LoadingButton
+color="primary"
+loadingPosition="start"
+startIcon={<SaveIcon />}
+variant="contained"
+//onClick={() => setAddInstituteShowModal(false)}
+>
+<span>GUARDAR</span>
+</LoadingButton>
+</DialogActions>
+</form>
+</Dialog>
+);
+};
+export default AddInstituteModal;
+import { Box, Stack, Tooltip, Button, IconButton, Dialog } from
+"@mui/material";
+//FIC: Modals
+import AddInstituteModal from "../modals/AddInstituteModal";
+Abrir el componente que contiene nuestra tabla de Institutos "InstitutesTable.jsx".2.
+Importar "Dialog" de la librería de Material.•
+Importar el componente modal "AddInstituteModal.jsx" el cual creamos pasos
+atras.
+•
+//FIC: controlar el estado que muesta u oculta la modal de nuevo Instituto.
+const [AddInstituteShowModal, setAddInstituteShowModal] = useState(false);
+return (
+<Box>
+<Box>
+...
+</Box>
+{/* M O D A L E S */}
+<Dialog open={AddInstituteShowModal}>
+<AddInstituteModal
+AddInstituteShowModal={AddInstituteShowModal}
+setAddInstituteShowModal={setAddInstituteShowModal}
+onClose={() => setAddInstituteShowModal(false)}
+/>
+</Dialog>
+</Box>
+);
+<Tooltip title="Agregar">
+<IconButton
+onClick={() => setAddInstituteShowModal(true)}>
+<AddCircleIcon />
+</IconButton>
+</Tooltip>
+Necesitamos agregar un "useState" para controlar el estado que muestre y oculte
+la modal, es decir cuando el usuario haga click en el icono de "Nuevo" del
+"ToolBar" se debe mostrar (abrir) la modal para que se capture y seleccione la
+información del nuevo Instituto que se desea agregar y cuando el usuario realice
+un click en el botón de "guardar" o "cerrar" que tendra la ventana modal púes esta
+se deberá ocultar (cerrar).
+•
+Al final del primer que esta dentro del return() agregar el llamado del componente
+modal "AddInstituteModal".
+•
+Agregar el evento "onClick" en el Botón de "Agregar" nuevo Instituto, el cual debe
+llamar la función "setAddInstituteShowModal" que cambia el estado de la ventana
+modal a "true" y provoque que esta se muestre (se abra).
+•
+Ejecutar la aplicación.•
+guardar todos los cambios◦
+El código completo hasta el momento.
+I nstitut esT able.jsx 
+//FIC: React
+import React, { useEffect, useMemo, useState } from "react";
+//FIC: Material UI
+import { MaterialReactTable } from 'material-react-table';
+import { Box, Stack, Tooltip, Button, IconButton, Dialog } from
+"@mui/material";
+import AddCircleIcon from "@mui/icons-material/AddCircle";
+import EditIcon from "@mui/icons-material/Edit";
+import InfoIcon from "@mui/icons-material/Info";
+import DeleteIcon from "@mui/icons-material/Delete";
+//FIC: DB
+//import InstitutesStaticData from
+'../../../../../db/security/json/institutes/InstitutesData';
+import {getAllInstitutes} from '../../services/remote/get/GetAllInstitutes';
+//FIC: Modals
+import AddInstituteModal from "../modals/AddInstituteModal";
+//FIC: Columns Table Definition.
+const InstitutesColumns = [
+ejecutar comando npm run dev.◦
+verificar que el botón de "Agregar" nuevo Instituto muestre/visualice/abra la
+ventana modal.
+◦
+accessorKey: "IdInstitutoOK",
+header: "ID OK",
+size: 30, //small column
+},
+{
+accessorKey: "IdInstitutoBK",
+header: "ID BK",
+size: 30, //small column
+},
+{
+accessorKey: "DesInstituto",
+header: "INSTITUTO",
+size: 150, //small column
+},
+{
+accessorKey: "Alias",
+header: "ALIAS",
+size: 50, //small column
+},
+{
+accessorKey: "Matriz",
+header: "MATRIZ",
+size: 30, //small column
+},
+{
+accessorKey: "IdTipoGiroOK",
+header: "GIRO",
+size: 150, //small column
+},
+{
+accessorKey: "IdInstitutoSupOK",
+header: "ID OK SUP",
+size: 30, //small column
+},
+];
+//FIC: Table - FrontEnd.
+const InstitutesTable = () => {
+//FIC: controlar el estado del indicador (loading).
+const [loadingTable, setLoadingTable] = useState(true);
+//FIC: controlar el estado de la data de Institutos.
+const [InstitutesData, setInstitutesData] = useState([]);
+//FIC: controlar el estado que muesta u oculta la modal de nuevo Instituto.
+const [AddInstituteShowModal, setAddInstituteShowModal] = useState(false);
+useEffect(() => {
+async function fetchData() {
+try {
+const AllInstitutesData = await getAllInstitutes();
+setInstitutesData(AllInstitutesData);
+//setInstitutesData(InstitutesStaticData);
+setLoadingTable(false);
+} catch (error) {
+console.error("Error al obtener los institutos en useEffect de
+InstitutesTable:", error);
+}
+}
+fetchData();
+}, []);
+return (
+<Box>
+<Box>
+<MaterialReactTable
+columns={InstitutesColumns}
+data={InstitutesData}
+state={{isLoading: loadingTable}}
+initialState={{ density: "compact", showGlobalFilter: true }}
+renderTopToolbarCustomActions={({ table }) => (
+<>
+{/* ------- BARRA DE ACCIONES ------ */}
+<Stack direction="row" sx={{ m: 1 }}>
+<Box>
+<Tooltip title="Agregar">
+<IconButton
+onClick={() => setAddInstituteShowModal(true)}
+>
+<AddCircleIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Editar">
+<IconButton>
+<EditIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Eliminar">
+<IconButton>
+<DeleteIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Detalles ">
+<IconButton>
+<InfoIcon />
+</IconButton>
+</Tooltip>
+</Box>
+</Stack>
+{/* ------- BARRA DE ACCIONES FIN ------ */}
+</>
+)}
+/>
+</Box>
+{/* M O D A L E S */}
+<Dialog open={AddInstituteShowModal}>
+<AddInstituteModal
+AddInstituteShowModal={AddInstituteShowModal}
+setAddInstituteShowModal={setAddInstituteShowModal}
+onClose={() => setAddInstituteShowModal(false)}
+/>
+</Dialog>
+</Box>
+);
+};
+export default InstitutesTable;
+npm install formik
+npm install yup
+//FIC: Formik - Yup
+import { useFormik } from "formik";
+import * as Yup from "yup";
+Implementar "Formik" y "Yup", para gestionar, formatear, validar o restringir cada uno
+de los campos de selección o captura de la ventana modal de Institutos.
+3.
+instalar "Formik" y "Yup".•
+Abrir el código de la ventana modal "AddInstitutesModal.jsx".•
+Importar la librería de "Formik" y "Yup".◦
+agregamos la configuración básica de "Formik" y "Yup" dentro de la función
+export, pero antes del return.
+•
+//FIC: Definition Formik y Yup.
+const formik = useFormik({
+initialValues: {
+},
+validationSchema: Yup.object({
+}),
+onSubmit: async (values) => {
+},
+});
+initialValues: {
+IdInstitutoOK: "",
+IdInstitutoBK: "",
+DesInstituto: "",
+Matriz: "",
+IdTipoGiroOK: "",
+IdInstitutoSupOK: "",
+},
+"initialValues",◦
+"validationSchema",◦
+"onSubmit",◦
+agregamos los valores iniciales de Formik.•
+agregamos la validación que le aplica a cada campo/atributo. Por ejemplo:•
+Todos los campos de Institutos son requeridos excepto "IdInstitutoSupOK"◦
+El campo de "Matriz", por lo pronto solo debe aceptar un carácter de tipo
+letra y estas solo pueden ser la N o la S mayúsculas. Recordemos que mas
+adelante este campo se cambiara por una casilla de verificación donde ya no
+necesitaremos esta validación pero para ver las ventajas que ofrece Formik
+en conjunto con Yup es un buen ejemplo.
+◦
+validationSchema: Yup.object({
+IdInstitutoOK: Yup.string().required("Campo requerido"),
+IdInstitutoBK: Yup.string().required("Campo requerido"),
+DesInstituto: Yup.string().required("Campo requerido"),
+Matriz: Yup.string()
+.required("Campo requerido")
+.max(1, 'Solo se permite una letra')
+.matches(/^[NS]+$/, 'Solo se permiten letras'),
+IdTipoGiroOK: Yup.string()
+.required("Campo requerido")
+.matches(/^[a-zA-Z0-9-]+$/, 'Solo se permiten caracteres alfanuméricos y el
+simbolo "-"'),
+IdInstitutoSupOK: Yup.string(),
+}),
+El campo "IdTipoGiroOK", por lo pronto solo debe permitir caracteres
+alfanuméricos y el símbolo especial "-". No debe permitir los demas
+símbolos especiales. Ejemplo de un valor que podremos capturar
+momentáneamente seria "IdTipoGirgoOK-IdComercio". Y cuando menciono
+"momentáneamente" es porque al final en realidad este campo no seria un
+control de caja de texto o de captura sino un control de "selección" o "lista
+desplegable" (combo/listbox) que cuando el usuario seleccione o elija un
+tipo de giro internamente ya le mande el "ID" de la opción elegida.
+◦
+ahora que ya tenemos el esquema de validaciones para cada atributo lo que
+sigue es indicarle dentro del "<form>"  a cada "TextField>" las siguientes
+propiedades:
+•
+"value",  se le debe asignar del esquema de validación el campo
+correspondiente, para que esta pueda ser aplicada cada que el usuario
+interactúe con estos controles.
+◦
+"onchange", para que "formik" detecte cuando el usuario cambia el valor y
+pueda entrar en acción la validación del valor capturado a través del
+esquema.
+◦
+"onBlur", para que "formik" detecte cuando el usuario hace click en el
+control.
+◦
+Hasta aqui, son las propiedades básicas indispensables para que pueda
+integrarse cada control (campo) con "formik", las siguientes propiedades son
+para darle una mejor vista a cada control.
+•
+"fullWitdth", para que el control se expanda en todo lo ancho.◦
+"margin", para que haya un margen o marco entre cada control.◦
+"disabled", para deshabilitar alertas.◦
+const [mensajeErrorAlert, setMensajeErrorAlert] = useState("");
+const [mensajeExitoAlert, setMensajeExitoAlert] = useState("");
+//FIC: props structure for TextField Control.
+const commonTextFieldProps = {
+onChange: formik.handleChange,
+onBlur: formik.handleBlur,
+fullWidth: true,
+margin: "dense",
+disabled: !!mensajeExitoAlert,
+};
+{/* FIC: Aqui va un tipo de control por cada Propiedad de Institutos */}
+<DialogContent
+sx={{ display: 'flex', flexDirection: 'column' }}
+dividers
+>
+{/* FIC: Campos de captura o selección */}
+<TextField
+id="IdInstitutoOK"
+label="IdInstitutoOK*"
+value={formik.values.IdInstitutoOK}
+/* onChange={formik.handleChange} */
+{...commonTextFieldProps}
+/>
+Ahora algo muy importante que debo mencionar es que como todas estos
+atributos/propiedades pertenecen al control "<TextField>" y van en todos los
+controles de nuestro "<form>", entonces lo que haremos es una constante de
+de propiedades, para que dentro de cada "<TextField>" lo incrustemos y asi el
+código quedaría mas optimizado y compacto. En caso contrario tendríamos
+que meter todas estas propiedades en cada control "<TextField>" que tambien
+es valido.
+•
+Agregamos dentro del método, pero antes de la definición de la estructura
+de "formik" dos "useState" que vamos a requerir para actualizar el estado de
+los mensajes que se accionaran al validar cada esquema de cada
+<TextField>.
+◦
+Creamos nuestra estructura constante de propiedades llamada
+"commonTextFieldProps" antes del "return" tal y como sigue:
+•
+Ahora agregamos a cada control <TextField> del <form> la propiedad "value" y
+la estructura "commonTextFieldProps".
+•
+<TextField
+id="IdInstitutoBK"
+label="IdInstitutoBK*"
+value={formik.values.IdInstitutoBK}
+{...commonTextFieldProps}
+/>
+<TextField
+id="DesInstituto"
+label="DesInstituto*"
+value={formik.values.DesInstituto}
+{...commonTextFieldProps}
+/>
+<TextField
+id="Matriz"
+label="Matriz*"
+value={formik.values.Matriz}
+{...commonTextFieldProps}
+/>
+<TextField
+id="IdTipoGrioOK"
+label="IdTipoGiroOK*"
+value={formik.values.IdTipoGiroOK}
+{...commonTextFieldProps}
+/>
+<TextField
+id="IdInstitutoSupOK"
+label="IdInstitutoSupOK*"
+value={formik.values.IdInstitutoSupOK}
+{...commonTextFieldProps}
+/>
+</DialogContent>
+Hasta este punto si todo tu código esta correcto, las validaciones ya se estarían
+accionando (gestionando) por "Formik" y "Yup", sin embargo no se estarían
+visualizando porque faltaría agregar dos propiedades mas a cada <TextField>
+que nos ayudarían precisamente a que estas validaciones se reflejaran en los
+controles que se muestran en la modal.
+•
+"error", esta propiedad es requerida para que los errores que esta
+gestionando "Formik" si tiene que ver con el <TextField> en cuestión
+muestre un recuadro rojo indicando que hay error en la información
+capturada o seleccionada.
+◦
+{/* FIC: Aqui va un tipo de control por cada Propiedad de Institutos */}
+<DialogContent
+sx={{ display: 'flex', flexDirection: 'column' }}
+dividers
+>
+{/* FIC: Campos de captura o selección */}
+<TextField
+id="IdInstitutoOK"
+label="IdInstitutoOK*"
+value={formik.values.IdInstitutoOK}
+/* onChange={formik.handleChange} */
+{...commonTextFieldProps}
+error={ formik.touched.IdInstitutoOK && Boolean(formik.errors.IdInstitutoOK)
+}
+helperText={ formik.touched.IdInstitutoOK && formik.errors.IdInstitutoOK }
+/>
+<TextField
+id="IdInstitutoBK"
+label="IdInstitutoBK*"
+value={formik.values.IdInstitutoBK}
+{...commonTextFieldProps}
+error={ formik.touched.IdInstitutoBK && Boolean(formik.errors.IdInstitutoBK)
+}
+helperText={ formik.touched.IdInstitutoBK && formik.errors.IdInstitutoBK }
+/>
+<TextField
+id="DesInstituto"
+label="DesInstituto*"
+value={formik.values.DesInstituto}
+{...commonTextFieldProps}
+error={ formik.touched.DesInstituto && Boolean(formik.errors.DesInstituto) }
+helperText={ formik.touched.DesInstituto && formik.errors.DesInstituto }
+/>
+<TextField
+id="Matriz"
+label="Matriz*"
+value={formik.values.Matriz}
+{...commonTextFieldProps}
+"helperText",  esta propiedad es requerida para que si hubo algun error
+debajo del <TextField> le agregue un texto con la descripcion del error que
+se detallo en el esquema de "Formik" y "Yup" para cada propiedad de
+Institutos.
+◦
+error={ formik.touched.Matriz && Boolean(formik.errors.Matriz) }
+helperText={ formik.touched.Matriz && formik.errors.Matriz }
+/>
+<TextField
+id="IdTipoGiroOK"
+label="IdTipoGiroOK*"
+value={formik.values.IdTipoGiroOK}
+{...commonTextFieldProps}
+error={ formik.touched.IdTipoGiroOK && Boolean(formik.errors.IdTipoGiroOK) }
+helperText={ formik.touched.IdTipoGiroOK && formik.errors.IdTipoGiroOK }
+/>
+<TextField
+id="IdInstitutoSupOK"
+label="IdInstitutoSupOK*"
+value={formik.values.IdInstitutoSupOK}
+{...commonTextFieldProps}
+error={ formik.touched.IdInstitutoSupOK &&
+Boolean(formik.errors.IdInstitutoSupOK) }
+helperText={ formik.touched.IdInstitutoSupOK &&
+formik.errors.IdInstitutoSupOK }
+/>
+</DialogContent>
+Cuando solo tiene la propiedad "error", para validar los errores la salida se muestra como
+sigue remarcando el <TextField> de color rojo pero sin un texto que indique el motivo.
+Guarde los cambios, ejecute la aplicación y valide cada uno de los "<TextField>"
+que apuntan a cada una de las propiedades de Institutos. Garantice que las
+restricciones estén funcionando como se espera, como se codificaron en el
+esquema de validación de "Formik" y "Yup".
+•
+Cuando se le agrega la propiedad "helperText" la salida ya te muestra el motivo del error .
+
+onSubmit: async (values) => {
+console.log("FIC: entro al onSubmit despues de hacer click en boton
+Guardar");
+//FIC: reiniciamos los estados de las alertas de exito y error.
+setMensajeErrorAlert(null);
+setMensajeExitoAlert(null);
+try {
+setMensajeExitoAlert("Instituto creado y guardado Correctamente");
+} catch (e) {
+setMensajeExitoAlert(null);
+setMensajeErrorAlert("No se pudo crear el Instituto");
+}
+},
+<form onSubmit={formik.handleSubmit}>
+Obtener a través de "Formik", los datos capturados o seleccionados por el usuario de
+cada uno de los <"TextField"> de la ventana modal y formar el "JSON" que se
+mandara en el "body" de la API de "AddOneInstitute".
+4.
+En el evento "onSubmit"  de Formik" agregamos lo siguiente:•
+un "consolo.log" para mandar a la terminal un mensaje que nos garantice que
+al hacer click en el botón "Guardar" si nos  esta mandando llamar este evento.
+◦
+reiniciamos el estado de las alertas de que usamos para gestionar las alertas de
+"Formik".
+◦
+agregamos un "try{ } catch{ }" y dentro del "try" cambiamos el estado de alerta
+de éxito y le asignamos el mensaje "Instituto creado y guardado
+correctamente" y dentro de "catch" cambiamos el estado de la alerta d error a
+"No se pudo crear el Instituto".
+◦
+hasta este momento deberíamos tener el siguiente código del evento
+"onSubmit".
+◦
+Ahora para poder probar que este evento esta funcionando haremos lo siguiente:
+en las propiedades del contenedor de <form>, agregar el evento "onSubmit", para
+que toda acción de tipo "submit" quede enlazada al evento "handleSubmit" de
+"Formik".
+•
+{/* FIC: Boton de Guardar. */}
+<LoadingButton
+color="primary"
+loadingPosition="start"
+startIcon={<SaveIcon />}
+variant="contained"
+type="submit"
+disabled={!!mensajeExitoAlert}
+>
+<span>GUARDAR</span>
+</LoadingButton>
+//FIC: Material
+import { Dialog, DialogContent, DialogTitle, Typography, TextField,
+DialogActions, Box, Alert } from "@mui/material";
+<Box m="auto">
+{console.log("mensajeExitoAlert", mensajeExitoAlert)}
+{console.log("mensajeErrorAlert", mensajeErrorAlert)}
+{mensajeErrorAlert && (
+<Alert severity="error">
+<b>¡ERROR!</b> ─ {mensajeErrorAlert}
+</Alert>
+)}
+{mensajeExitoAlert && (
+<Alert severity="success">
+En el control de "LoadingButton" del botón "Guardar" agregar las siguientes
+propiedades:
+•
+"type", con el valor de "submit", para que accione (llame) el evento "onSubmit"
+de "Formik".
+◦
+"disabled", para que  podamos habilitar las alertas cuando estas sucedan.◦
+Ahora agregaremos los controles de "alertas" que mostraran en al pie de la ventana
+modal el valor  (estado actual) de los "useState" de las alertas de "Exito" y "Error".
+•
+importar "Box"  y "Alert" de Material.◦
+Dentro del "DialogActions" de preferencia arriba del primer "LoadingButton" de
+"Cerrar", agregamos los siguientes "Box" con las siguientes dos alertas:
+•
+Error, para cuando no se pueda guardar el nuevo instituto◦
+Exito, para cuando si se pudo guardar el instituto.◦
+<b>¡ÉXITO!</b> ─ {mensajeExitoAlert}
+</Alert>
+)}
+</Box>
+Nota: recuerda que para mostrar este mensaje en la consola, todos los campos
+obligatorios tienen que estar llenos sino por mas que hagas click en el botón "Guardar"
+Formik no llamara el evento "onSubmit".
+Alerta de Éxito
+Guardamos los cambios y ejecutamos.•
+Validar que se mande llamar el evento "onSubmit" al hacer click en el botón
+"Guardar".
+◦
+Validar que aparezca el mensaje que enviamos a la consola del navegador.◦
+Validar que salen los mensajes de "Éxito" y "Error" en la parte inferior de la
+ventana modal.
+◦
+Alerta de error
+export function InstituteModel() {
+let Institute = {
+Ejecutar API en el botón "Guardar", para que se inserte en la base de datos.5.
+crear carpeta de llamada "models" dentro de la ruta "../src/security/institutes/"•
+crear archivo llamado "InstitutesModel" dentro del directorio "../institutes/models",
+para tener definida la estructura de la colección de Institutos y poderla heredar a
+constantes que reciban los valores de la ventana modal a través del objeto "values"
+que se envía como parámetro al evento "onSubmit" que se ejecuta al accionar el
+"handleSubmit" de "Formik" y por ultimo poder enviar la estructura JSON con estos
+valores en el "body requiere" de la API "addOneInstitute" e inserte el nuevo instituto
+en la base de datos si la ejecución de la API en cuestión es  exitosa.
+•
+IdInstitutoBK: { type: String },
+IdInstitutoSupOK : { type : String },
+DesInstituto: { type: String },
+Alias: { type: String },
+Matriz: { type: String },
+IdTipoGiroOK: { type: String },
+cat_negocios: [],
+detail_row: getDetailRow(),
+};
+return Institute
+};
+//FIC: genera subdocumento detail_row
+//si no se envian los parametros los valores los asigna por default
+export const getDetailRow = (activo="S", borrado="N", usuarioReg="SYSTEM")
+=> {
+return {
+Activo: activo,
+Borrado: borrado,
+detail_row_reg: [ getDetailRowReg(usuarioReg) ],
+};
+};
+//FIC: genera subdocumento array detail_row_reg
+//si no se envia el parametro el valor lo asigna por default
+export const getDetailRowReg = (usuarioReg = "SYSTEM") => {
+return {
+FechaReg: Date.now(),
+UsuarioReg: usuarioReg,
+};
+};
+import { getDetailRow } from "../helpers/Utils";
+Creamos el archivo "Utils.jsx" dentro de la carpeta de "../institutes/helpers/", con
+los métodos: "getDetailRow" y "getDetailRowReg".
+•
+Regresamos al archivo "InstituteModel.jsx" y hacemos el  "import" del archivo
+"Utils.jsx"
+•
+Ahora creamos el archivo llamado "InstituteValues.jsx" dentro de la carpeta de
+"../institutes/helpers".
+•
+import { InstituteModel } from "../models/InstitutesModel";
+//FIC: obtiene los valores capturados en la ventana modal
+//enviados desde el evento onSubmit de Formik
+export const InstituteValues = (values)=>{
+let Institute = InstituteModel()
+Institute.IdInstitutoOK=values.IdInstitutoOK,
+Institute.IdInstitutoBK=values.IdInstitutoBK,
+Institute.DesInstituto=values.DesInstituto,
+Institute.Alias=values.Alias,
+Institute.Matriz=values.Matriz,
+Institute.IdTipoGiroOK=values.IdTipoGiroOK,
+Institute.IdInstitutoSupOK=values.IdInstitutoSupOK
+return Institute
+}
+import axios from "axios";
+export function AddOneInstitute(institute) {
+console.log("<<EJECUTA>> API <<AddOneInstitute>> Requiere:", institute)
+return new Promise((resolve, reject) => {
+//FIC: URL = http://localhost:8080/api/pwa/institutes
+//axios.get("http://localhost:8080/api/pwa/institute")
+axios.post(import.meta.env.VITE_CAT_INSTITUTES_URL, institute)
+.then((response) => {
+console.log("<<RESPONSE>> AddOneInstitute", institute)
+const data = response.data;
+importamos "InstitutesModel.jsx"◦
+creamos un método llamado "InstitutesValues" el cual recibe como parámetro
+"values", que es el objeto que se enviara mas adelante desde el evento
+"onSubmit", el cual contiene los valores que fueron capturados en la ventana
+modal.
+◦
+dentro del método declaramos un objeto llamado "Institute" al cual le
+iniciaremos su estructura con el llamado del método "InstitutesModel", el cual
+estamos importando.
+◦
+A cada una de las propiedades del objeto "Institute" le asignamos su
+correspondiente valor del objeto "values" y de esta manera construir la
+estructura final JSON que mas adelante se enviara en el "requiere" de la API en
+su propiedad "body".
+◦
+Ahora creamos el archivo "AddOneInstitute.jsx" dentro del directorio
+"../src/security/institutes/services/remote/post/"
+•
+//console.log("<<RESPONSE>> DATA:", data);
+if (!data.success) {
+console.error("<<ERROR>> <<NO>> se ejecuto la API <<AddOneInstitute>> de
+forma correcta", data);
+reject(data);
+} else if (data.success) {
+resolve(data);
+}
+})
+.catch((error) => {
+console.error("<<ERROR>> en API <<AddOneInstitute>>", error);
+reject(error);
+});
+});
+}
+//FIC: Helpers
+import { InstituteValues } from "../../helpers/InstituteValues";
+//FIC: Services
+import { AddOneInstitute } from
+"../../../institutes/services/remote/post/AddOneInstitute";
+Regresamos al archivo de la ventana modal "AddInstituteModal.jsx" para
+complementar el código del evento "onSubmit", para el llamado del método que
+ejecutara la API que agregara el nuevo Instituto en la base de datos.
+•
+importamos el método "InstitutesValues", el cual como ya sabemos se encarga
+de extraer los datos de los campos de la ventana modal.
+◦
+dentro del "try{}" declaramos una constante que recibirá el resultado del
+método "InstitutesValues" el cual mandaremos llamar aqui mismo y como ya
+comentamos se encarga de extraer la información capturada por el usuario en
+los campos de la modal.
+•
+mandamos a consola los la información extraída.•
+Realizamos la importación del servicio (método) "AddOneInstitute".•
+Ahora hacemos el llamado del método "AddOneInstitute" que desencadena
+toda la lógica, que ejecuta la API "AddOneInstitute" y que previamente
+construye todo el "JSON" de la colección de Institutos, para que pueda enviarse
+en el "body" de la API y determinar si la inserción fue o no exitosa.
+•
+Enseguida quedaría el mensaje de alerta que ya teníamos en el código y que
+indicaría al usuario que si no hubo error en el método anterior al ejecutar la
+API, entonces la alerta diría que la operación fue exitosa.
+•
+El código completo del evento onSubmit quedaría como sigue:
+onSubmit: async (values) => {
+console.log("FIC: entro al onSubmit despues de hacer click en boton
+Guardar");
+//FIC: reiniciamos los estados de las alertas de exito y error.
+setMensajeErrorAlert(null);
+setMensajeExitoAlert(null);
+try {
+//FIC: si fuera necesario meterle valores compuestos o no compuestos
+//a alguns propiedades de formik por la razon que sea, se muestren o no
+//estas propiedades en la ventana modal a travez de cualquier control.
+//La forma de hacerlo seria:
+//formik.values.IdInstitutoBK =
+`${formik.values.IdInstitutoOK}-${formik.values.IdCEDI}`;
+//formik.values.Matriz = autoChecksSelecteds.join(",");
+//FIC: Extraer los datos de los campos de
+//la ventana modal que ya tiene Formik.
+const Institute = InstituteValues(values);
+//FIC: mandamos a consola los datos extraidos
+console.log("<<Institute>>", Institute);
+//FIC: llamar el metodo que desencadena toda la logica
+//para ejecutar la API "AddOneInstitute" y que previamente
+//construye todo el JSON de la coleccion de Institutos para
+//que pueda enviarse en el "body" de la API y determinar si
+//la inserción fue o no exitosa.
+await AddOneInstitute(Institute);
+//FIC: si no hubo error en el metodo anterior
+//entonces lanzamos la alerta de exito.
+setMensajeExitoAlert("Instituto fue creado y guardado Correctamente");
+//FIC: falta actualizar el estado actual (documentos/data) para que
+//despues de insertar el nuevo instituto se visualice en la tabla,
+//pero esto se hara en la siguiente nota.
+//fetchDataInstitute();
+} catch (e) {
+setMensajeExitoAlert(null);
+setMensajeErrorAlert("No se pudo crear el Instituto");
+}
+},
+});
+La salida en la aplicación posterior a la captura de los campos requeridos en la ventana
+modal y despues de accionar el botón de "Guardar":
+Documento insertado en la colección de "cat_institut os"  en la base de datos de
+MongoDB
+Guardamos todos los cambios y ejecutamos.•
+Validar que todo se ejecute de manera correcta y que el resultado final sea
+insertar el nuevo Instituto en la base de datos a través de la ejecución de la API.
+◦
+Practica extra para Alumnos:
+Pendientes a Realizar en Nota 6.10 Optimizaciones y Mejoras:
+Modificar todo el código de los archivos necesarios, para que se tome en cuenta la
+propiedad "Alias" del Instituto y esta pueda ser capturada por el usuario desde la
+ventana modal.
+•
+Actualizar la data de la tabla despues de insertar un nuevo instituto.•
+Mostrar un loading antes  y durante la ejecución de la API y ocultar el loading al
+terminar de ejecutar la API haya sido exitosa o no la operación.
+•
+Cambiar algunos controles por otros mas adecuados en algunos campos:•
+IdTipoGiroOK, cambiar "TextField" por un "Select" (listbox).◦
+Matriz, cambiar "TextField" por un "CheckBox"◦

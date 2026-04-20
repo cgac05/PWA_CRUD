@@ -1,0 +1,101 @@
+5.2 Configurar conexión a base de
+datos.
+#FIC: Variables de entorno del Proyecto.
+HOST='localhost'
+PORT=3020
+API_URL=/api/v1
+#FIC: Conexion por IP fisica o publica
+CONNECTION_STRING=mongodb://UserAdmin:patitofeo@190.200.2##.##:27017/?,
+serverSelectionTimeoutMS=5000&connectTimeoutMS=10000&authSource=db_ecommerce
+&authMechanism=SCRAM-SHA-256
+DB_USER='UserAdmin'
+DB_PASSWORD='patitofeo'
+DATABASE='db_ecommerce'
+import dotenv from 'dotenv';
+dotenv.config();
+export default {
+HOST: process.env.HOST || 'NO ENCONTRE VARIABE DE ENTORNO',
+PORT: process.env.PORT || 'NO ENCONTRE PORT',
+API_URL: process.env.API_URL || '/api/v1',
+CONNECTION_STRING: process.env.CONNECTION_STRING ||
+'mongodb://localhost:27017/?
+serverSelectionTimeoutMS=5000&connectTimeoutMS=10000',
+DATABASE: process.env.DATABASE || 'db_default_xxx',
+DB_USER: process.env.DB_PASSWORD || 'admin_xxx',
+DB_PASSWORD: process.env.DB_USER || 'admin_xxx',
+Nuevamente vamos al archivo ".env" y agregamos las siguientes variables de
+entorno: "CONNECTION_STRING", "DB_USER", "DB_PASSWORD" y "DATABASE" las
+cuales nos van a permitir configurar la conexión a la base de datos "db_ecommerce"
+o "db_eeducation" de MongoDB que mas adelante vamos a crear. Recuerda que estas
+variables ya las teníamos agregadas solo es cuestión de quitarles el comentario "#".
+1.
+Nuevamente vamos al archivo "config.js" que se encuentra en el directorio
+"src/config" y habilitamos (quitamos comentarios) las variables "DATABASE",
+"DB_USER", "DB_PASSWORD" y "CONNECTION_STRING" con los siguientes valores.
+En notas anteriores estas variables de entorno las especificamos y las dejamos en
+calidad de comentarios, pero en caso de no tenerlas es cuestión de agregarlas.
+2.
+}
+import mongoose from 'mongoose';
+import config from './config';
+(async () => {
+try {
+const db = await mongoose.connect(config.CONNECTION_STRING, {
+//useNewUrlParser: true,
+//useUnifiedTopology: true,
+dbName: config.DATABASE
+});
+console.log('Database is connected to: ', db.connection.name);
+} catch (error) {
+console.log('Error: ', error);
+}
+})();
+//FIC: Declaramos la variable app igualandola a express
+const app = express();
+//FIC: Establece la conexion a la BD
+import { mongoose } from './config/database.config';
+Archivo config/database.config.js3.
+Dentro del directorio "src/config" vamos a crear un archivo llamado
+database.config.js, el cual hará la conexión a la base de datos "db_ecommerce",
+mediante una función que se auto llama. En este caso sólo importamos
+"mongoose" para hacer la conexión a MongoDB, a través del archivo de "config.js",
+que tiene las variables de entorno, con la cadena de conexión y el nombre de la
+base de datos a la cual se debe de conectar. Si la conexión fue exitosa, se envía un
+mensaje a consola que indica a cuál base de datos estamos conectados.
+•
+Ahora nos vamos al archivo "app.js" y después del import de "app = express();"
+agregamos el import del archivo "database.config.js", para que cuando se ejecute se
+llame la función de conexión a la base de datos y se le asigne a la aplicación.
+4.
+Por ejemplo en este caso estaban comentadas las variables de entorno en el archivo
+"config.js" que se encuentra en el directorio "src/config".
+Guardamos todos los cambios y verificamos en nuestra terminal si no hubo errores.
+En caso de que no este en ejecución el servidor RESTful, recuerda que necesitas
+ejecutar el siguiente comando "npm run dev" y de igual manera verificamos en la
+terminal si hay errores. Entonces los casos que pueden ocurrir son los siguientes:
+5.
+No hay error: si en efecto no hubo ningún error con las lineas de código que
+agregamos para establecer la conexión con la base de datos entonces en consola
+hacemos "ctrl + click" sobre el enlace y aqui mismo en consola si la conexión fue
+exitosa debemos ver un mensaje con el nombre de la base de datos a la que se
+conecto.
+•
+Si hay error: uno de los errores mas comunes es precisamente el no haber podido
+establecer la conexión con la base de datos. Y suponiendo que tanto el gestor de
+base de datos de MongoDB y la base de datos "db_ecommerce" estan
+debidamente configurados ya sea en nuestro local o en algun servidor con los
+roles y permisos de usuarios activos y puertos habilitados, entonces lo mas
+probable es que en alguna parte de nuestro código no definimos correctamente
+alguna de las variables de entorno que especificamos anteriormente como fue el
+"CONNECTION_STRING", "DB_USER", "DB_PASSWORD". Verifiquemos estas
+variables de entorno corrijamos y volvamos a guardar los cambios. La siguiente
+imagen mostramos los errores que pudiera desplegar al no poder establecer la
+conexión con la base de datos configurada en nuestras variables de entorno.
+•
+Por ejemplo aquí el usuario especificado en las variables de entorno no tenia derechos en
+la base de datos de "db_ecommerce" de MongoDB y por esta razón provoca un error de
+autenticación fallida.
+Si ya todo funciono como se espera, entonces ya estamos listos para la siguiente nota
+podemos iniciar a configurar nuestras rutas, controladores y servicios para la creación de
+API's con las mejores practicas y que estas se conecten a la base de datos para realizar las
+operaciones especificadas.

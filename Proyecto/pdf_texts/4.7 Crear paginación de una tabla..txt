@@ -1,0 +1,229 @@
+4.7 Crear paginación de una tabla
+Hacemos clic en el botón "Send" ▶  y esperamos la respuesta. Verificamos que la API nos
+devuelve únicamente los usuarios correspondientes a la página 2 🔍👨‍💻 .
+Abrimos Postman y accedemos a la URL de la API GET de "usuarios" 🌐 :
+(https://reqres.in/api/users?page=2). Luego, seguimos estos pasos:
+1.
+En la pestaña "Params" 🛠 , agregamos el parámetro "page" y le asignamos el valor
+"2" 🔢 . Esto nos permite obtener los registros específicos de la página 2 en la
+respuesta JSON 📄 .
+•
+Ahora, cambiamos el valor del parámetro "page" a "3" 🔢 .
+🛠 La API de ejemplo que estamos consumiendo no contiene registros en la página 3
+❌ , por lo que la respuesta no debe incluir ningún usuario 👤🚫 , tal como se muestra a
+continuación 📄 .
+✨ What is Postman? 🧐
+Postman is a tool 💻  used to easily test, develop and debug APIs. It allows you to send
+HTTP requests such as GET, POST, PUT and DELETE, view responses in JSON format,
+manage authentication tokens, and automate tests 📊 . It is very useful for developers who
+work with APIs in web and mobile projects 🚀 .
+2. Crear la función ficFnCargarUsuarios 🛠👨‍💻
+const ficFnCargaUsuarios = () => {
+// FIC: Llamado a la API
+reqRespApi.get('/users')
+.then(resp => {
+// console.log(resp);
+// console.log(resp.data);
+// console.log(resp.data.data);
+// console.log(resp.data.data[0].first_name);
+// console.log(resp.data.data);
+setUsuarios(resp.data.data);
+})
+.catch(err => console.log(err));
+}
+useEffect(() => {
+//FIC: llamar función de carga de usuarios.
+ficFnCargaUsuarios();
+📌  Recordemos que useEffect llama a la API /users solo una vez 🔄 . Si
+queremos poder ejecutarla varias veces, especificando el número de página al hacer
+clic en el botón "Siguiente" ⏭ , debemos extraer la llamada a la API y moverla a una
+nueva función llamada ficFnCargarUsuarios 📡 .
+•
+✍  Esta función debe definirse antes de renderItem 📝 .•
+✂  A continuación, cortamos todo el bloque de código que realiza la petición a la API
+(resRespApi) y lo pegamos dentro de la nueva función 📄➡📂 .
+•
+Ahora, dentro de useEffect ⚙ , llamamos a la función ficFnCargarUsuarios 📡
+para ejecutar la carga de usuarios 👥  al renderizar el componente 🖥 .
+•
+}, []);
+3. Agregar botón "Siguiente" en el frontend:
+<button className="btn btn-primary">Siguiente</button>
+✅  Guardamos los cambios 💾  y confirmamos que la salida en pantalla 📺
+funcione de la misma manera 🔄  que antes, ya que simplemente hemos
+trasladado la lógica de extracción de información 📡  a una nueva función 🛠 .
+•
+En el bloque principal del componente de "Usuarios" 👥 , justo después de
+</table>, añadimos un botón de tipo "button" 🔘  con la etiqueta "Siguiente" ⏭ .
+•
+Al hacer clic en este botón 🖱 , queremos que se ejecute la API GET de "/usuarios?
+page=¿?" 🔄 , pasando como parámetro la siguiente página 📄  de la que queremos
+extraer información.
+•
+Guarda los cambios 💾 . La salida esperada seguirá siendo la misma 🔄 , con la única
+diferencia de que ahora se mostrará el botón "Siguiente" ⏭  en pantalla.
+•
+Al hacer clic en el botón 🖱 , la API se ejecutará 🚀 , pero seguirá trayendo la
+información de la "página 1" por defecto 1️⃣ .
+•
+✨ What is API? 🧐
+An API (Application Programming Interface) 🌐  is a set of definitions and protocols that
+allow different applications or systems to communicate with each other 🤝 . It works as an
+intermediary 🛠  that facilitates the exchange of information between applications, without
+the need for the user to intervene directly 👨‍💻 . APIs allow developers to access functionality
+🔧  or data 📊  from an external service, such as a database 🗃 , a payment system 💳 , or a
+social network 📱 , and use it within their own application. In summary, an API is a key tool
+to integrate different applications 🔗  and improve interoperability between systems 🔄 .
+4. Modificar la lógica para que el botón "Siguiente" envíe de forma dinámica el
+número de la siguiente página a mostrar en pantalla ⏭ :
+Primero, dirígete a la función ficFnCargaUsuarios 🛠  y convierte esta función de
+síncrona a asíncrona utilizando las palabras clave async y await ⏳ .Recuerda que
+dentro de useEffect 🚀  no podemos ejecutar instrucciones asíncronas
+directamente, pero sí es posible hacerlo dentro de una función 🧑‍💻 .
+•
+const ficFnCargaUsuarios = async () => {
+const ficResponse = await reqRespApi.get('/users'); // FIC: llamado de la
+API
+// console.log(resp);
+// console.log(resp.data);
+// console.log(resp.data.data);
+// console.log(resp.data.data[0].first_name);
+// console.log(resp.data.data);
+setUsuarios(ficResponse.data.data);
+};
+const ficRefPage = useRef(1);
+const ficResponse = await reqRespApi.get('/users', {
+// FIC: llamado de la API
+params: {
+page: ficRefPage.current
+}
+});
+const ficFnCargaUsuarios = async () => {
+const ficResponse = await reqRespApi.get('/users', {
+params: {
+En segundo lugar, antes del bloque de código useEffect 🛠 , añadimos un nuevo
+hook de tipo useRef 🔧 , al que llamaremos ficRefPage. Este hook nos permitirá
+almacenar temporalmente el estado de la página actual 📄  y la anterior 🔙 .
+Inicialmente, ficRefPage recibirá como parámetro el número de página 🔢 ,
+asignándole un valor inicial de 1 ⃣. Recuerda también incluir useRef en la
+importación de React 📥 .
+•
+En tercer lugar, regresamos a la función ficFnCargaUsuarios 🔄 . En el método
+GET de la API 🌐 , en el parámetro que recibe la URL 📡 , añadimos un nuevo
+argumento para incluir los params que se enviarán a la API 📨 . Específicamente,
+configuramos el parámetro page con el valor de la página actual 📄  o siguiente
+⏭ . De esta manera, la API funcionará de la misma manera que en Postman 🖥 ,
+donde podíamos modificar el valor de page 🔢 .
+•
+Cuarto, ajustamos la lógica para manejar la respuesta de la API ⚙ . Antes de
+invocar la función setUsuarios 👥 , agregamos una instrucción if para verificar si
+el valor actual de la página 📄  es mayor que 0 ⃣. Si esta condición se cumple ✅ ,
+procedemos a llamar a setUsuarios y también incrementamos el valor actual
+(current) de la referencia de la página 🔄 . En caso contrario ❌ , mostramos una
+alerta ⚠  con el mensaje "No hay más registros".
+•
+page: ficRefPage.current
+}
+})
+.then(resp => {
+// console.log(resp);
+// console.log(resp.data);
+// console.log(resp.data.data);
+// console.log(resp.data.data[0].first_name);
+// console.log(resp.data.data);
+if (resp.data.data.length > 0) {
+ficRefPage.current++;
+setUsuarios(resp.data.data);
+} else {
+alert('No hay más registros');
+}
+})
+.catch(err => console.log(err));
+};
+Guardar los cambios 💾  y verificar la salida en pantalla 📺  al hacer clic en el botón
+"Siguiente" ⏭ . Esta vez, la aplicación debe mostrar los "usuarios" 👥  de la
+"página 2" de la API 🌐 . Si se hace clic en el botón nuevamente, debería aparecer
+una alerta ⚠  en una ventana modal 🖼  con el mensaje: "No hay más registros"
+🚫 , tal como se ilustra a continuación:
+•
+El código completo es el siguiente: 👇
+import { useEffect, useState, useRef } from "react";
+import reqRespApi from "../api/reqRes";
+export const Usuarios = () => {
+const [usuarios, setUsuarios] = useState([]);
+const ficRefPage = useRef(0);
+const ficFnCargaUsuarios = async () => {
+const ficResponse = await reqRespApi
+.get("/users", {
+params: {
+page: ficRefPage.current,
+},
+})
+.then((resp) => {
+// console.log(resp);
+// console.log(resp.data);
+// console.log(resp.data.data);
+// console.log(resp.data.data[0].first_name);
+// console.log(resp.data.data);
+if (resp.data.data.length > 0) {
+setUsuarios(resp.data.data);
+ficRefPage.current++;
+} else {
+alert("No hay más registros");
+}
+})
+.catch((err) => console.log(err));
+};
+useEffect(() => {
+//FIC: llamar función de carga de usuarios.
+ficFnCargaUsuarios();
+}, []);
+const renderItem = (usuario) => (
+<tr key={usuario.id}>
+<td>
+<img
+src={usuario.avatar}
+alt={usuario.first_name}
+style={{ width: 50, borderRadius: 100 }}
+/>
+</td>
+<td>
+{usuario.first_name} {usuario.last_name}
+</td>
+<td>{usuario.email}</td>
+</tr>
+);
+return (
+<div style={{ padding: 20 }}>
+<h1>Introducción a JavaScript</h1>
+<hr></hr>
+<h3>Usuarios</h3>
+<table
+className="table"
+border="1"
+cellPadding="10"
+style={{ width: "100%", textAlign: "center" }}
+>
+<thead>
+<tr>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+{usuarios.length > 0 ? (
+usuarios.map((usuario) => renderItem(usuario))
+) : (
+<tr>
+<td colSpan="3">Cargando usuarios...</td>
+</tr>
+)}
+</tbody>
+</table>
+<button className="btn btn-primary" onClick={ficFnCargaUsuarios}>
+Siguiente
+</button>
+</div>
+);
+};

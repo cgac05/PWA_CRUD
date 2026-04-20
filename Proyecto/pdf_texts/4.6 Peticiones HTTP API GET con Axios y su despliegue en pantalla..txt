@@ -1,0 +1,327 @@
+4.6 Peticiones HTTP API GET con
+Axios y su despliegue en pantalla
+En el desarrollo de aplicaciones modernas, las APIs son fundamentales para la
+comunicación entre sistemas. Una API actúa como un puente que permite a una aplicación
+solicitar y recibir datos de un servidor o servicio externo. Esto es una habilidad clave para
+cualquier desarrollador.
+Desarrollar una API desde cero es una tarea que conlleva una serie de desafíos técnicos y
+de planificación, por lo que existen herramientas como lo son las mock APIs o APIs de
+pruebas, que se convierten en una solución práctica para simplificar el proceso,
+permitiendo a los desarrolladores avanzar rápido, probando su código en diferentes
+escenarios.
+En esta nota se desarrollará un ejemplo práctico de cómo realizar peticiones HTTP API
+GET utilizando la libreria de Axios . Asi mismo, se mostrará cómo desplegar los datos
+obtenidos en una interfaz de usuario.
+Preparando el componente
+export const Usuarios = () => {
+{/* <thead> Sección de encabezado de la tabla */}
+{/* <tr> Fila de la tabla */}
+{/* <th> Celda de encabezado dentro de la fila */}
+return (
+<>
+<h1>Introducción a Javascript with React</h1>
+<h3>Usuarios</h3>
+En la carpeta de “components” se creara un nuevo componente llamada
+“Usuarios.jsx”  y colocamos el código base.
+1.
+Agregamos un encabezado llamado “Usuarios”.a.
+Agregamos una tabla con tres columnas y la referenciamos a la clase table de
+Bootstrap.
+b.
+Bootstrap es un framework de CSS que simplifica el diseño y la maquetación.
+La clase table de Bootstrap es una herramienta poderosa y fácil de usar para crear tablas
+responsivas y estilizadas en tus proyectos web.
+<table className="table">
+<thead>
+<tr>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Email</th>
+</tr>
+</thead>
+</table>
+</>
+)
+}
+import { Usuarios } from './components/Usuarios.jsx';
+import { Usuarios } from './components/Usuarios.jsx'
+createRoot(document.getElementById('root')).render(
+// <Login/>
+<Usuarios/>
+)
+Asi se estaria viendo hasta el momento:
+Uso y consumo de la API
+Nos dirigiremos al código principal de la aplicación, “main.jsx” .2.
+Importaremos el componente “Usuarios.jsx” .a.
+Mandaremos a llamar el componente dentro del bloque raiz, asegurándonos que
+no haya otro componente dentro.
+a.
+Utilizaremos la API de practica del sitio: https://reqres.in3.
+Si navegamos hacia abajo por la pagina, nos podremos encontrar diferentes
+peticiones que podemos utilizar en nuestros proyectos para utilizarlos de prueba.
+a.
+Nostros utilizaremos la ruta de "LIST USERS" que corresponde a la petición GE T .b.
+Ruta: (https://reqres.in/api/users?page=2)i.
+Hay diferentes maneras de poder consumir la API:4.
+Descargar en el navegador una extensión que permita ver la estrucutra legible del
+formato JSON.
+a.
+Opera - JSON Beautifieri.
+Opera - JSON Liteii.
+Chrome - JSON Vieweriii.
+Descargar la aplicación de Postman para escritorio o como extensión de Visual
+Studio Code.
+b.
+Postman - Desktop Appi.
+Postman - VSii.
+Ejemplo de extensión para navegador:•
+◦
+Ejemplo para Postman - Desktop App:•
+Instalación y uso de Axios para el consumo de APIs
+Para poder consumir la API que eligimos, utilizaremos la Axios , que es una libreria basada
+en Promesas (Promises) que permite realizar peticiones HTTP de manera sencilla.
+◦
+Para las peticiones GET, Axios:
+Construye la URL: Puedes pasar la URL completa o usar una configuración base.1.
+Envía la solicitud: Realiza la petición al servidor.2.
+Maneja la respuesta: Procesa la respuesta del servidor y la convierte en un formato
+fácil de usar (como JSON).
+3.
+Primero tenemos que implementarla, por lo que abriremos la terminal de nuestro
+proyecto y colocaremos el siguiente comando:
+5.
+npm i axios
+a.  Crearemos una carpeta llamada "api" dentro de "src".
+b.  Dentro de "api" creamos el archivo "reqR es.jsx". 
+c.  En el archivo importaremos la libreria y haremos referencia a la API.
+import axios from "axios";
+export const reqRespApi = axios.create({
+baseURL: 'https://reqres.in/api'
+});
+export default reqRespApi;
+import reqRespApi from "../api/reqRes.jsx";
+import { useEffect } from "react";
+export const Usuarios = () => {
+useEffect(() => {
+reqRespApi.get('/users')
+.then(resp=> {
+console.log(resp.data.data);
+console.log(resp.data.data[0]);
+}).catch(err =>
+console.log(err))
+}, [])
+return (
+<>
+<h1>Introducción a Javascript with React</h1>
+<h3>Usuarios</h3>
+<table className="table">
+<thead>
+<tr>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Email</th>
+Regresando a "Usuarios.jsx" , importaremos useEffect y la clase de "reqR es.jsx" , en esta
+ultima haremos referencia a la ruta de '/users' . Gracias a los "console .log " podremos
+visualizar que si esta trayendo de manera exitosa los datos.
+6.
+</tr>
+</thead>
+</table>
+</>
+)
+}
+Saber cual es mi modelo
+// Función para convertir JSON en objeto de usuario
+export function toReqRespUsuarioListado(json) {
+return JSON.parse(json);
+}
+// Función para convertir objeto de usuario a JSON
+export function reqRespUsuarioListadoToJson(value) {
+return JSON.stringify(value, null, 2);
+}
+// Definición de estructura esperada
+export const typeMap = {
+"Usuario": {
+Imagen desde la consola del navegador:•
+Nosotros desconocemos cuales pueden ser todos los atributos que se necesitan para
+poder  utilizar en nuestras peticiones de la API, por lo que crearemos funciones que
+permitira traer los atributos.
+7.
+Creamos una nueva carpeta llamada "interfaces" dentro del directorio de "src".a.
+Creamos un nuevo archivo dentro de la carpeta de "interfaces" llamado
+"reqR esp.jsx" .
+b.
+Definiremos dos estructuras, una del modelo de Usuario y otra que nos permitira
+guardar el usuario listado llamado " R eqR espUsuarioListado" .
+c.
+Crearemos diferentes funciones, una para poder convertir el formato JSON en
+objeto del modelo de usuario, y el otro del objeto de usuario a formato JSON.
+d.
+Y exportamos las funciones para que nos permita utilizarla en "Usuarios.jsx" .e.
+id: 0,
+email: "",
+first_name: "",
+last_name: "",
+avatar: ""
+},
+};
+// Exportación correcta para ESModules
+export default {
+toReqRespUsuarioListado,
+reqRespUsuarioListadoToJson
+};
+Resultado de la funcion reqR espUsuarioListadoT oJson .
+Renderizacion de los datos
+Como complementario hay extensiones que nos permiten pasar codigo de formato JSON
+para poder crear los modelos, como lo es la extensión de Paste JSON as Code.
+Paste JSON as Code - VS: https://marketplace.visualstudio.com/items?
+itemName=quicktype.quicktype
+const [usuarios, setUsuarios] = useState([]);
+Como primer paso, usaremos la función de "setUsuarios"  de "useS tate"  y enviamos el
+response de la api.
+//console.log(resp.data.data);
+//console.log(resp.data.data[0]);
+setUsuarios(resp.data.data);
+Ahora crearemos una funcion llamada "renderItem"  que va antes del return. que
+permitira cargar y visualizar los datos.
+const renderItem = (usuario) => {
+return (
+<tr key={usuario.id.toString()}>
+<td>
+<img
+src={usuario.avatar}
+alt={usuario.first_name}
+style={{
+width: 50,
+borderRadius: 100
+}}
+/>
+</td>
+<td>
+{usuario.first_name} {usuario.last_name}
+</td>
+<td>
+{usuario.email}
+</td>
+</tr>
+);
+};
+return (
+Para que nos permita renderizar la información para que pueda mostrarse en pantalla
+se necesita del uso de "useS tate" , por lo que crearemos un arreglo que utilice el
+"useS tate"  donde tendra de atributos "usuarios"  y "setUsuarios" .
+8.
+Dentro del "return"  colocaremos el cuerpo de nuestra funcion de "renderItem" , que
+mostrara en detalle los datos de la tabla ya que contiene el mapeo de cada uno de
+los atributos de los usuarios con lo que nos esta retornando la API.
+9.
+<>
+<h1>Introducción a Javascript with React</h1>
+<h3>Usuarios</h3>
+<table className="table">
+<thead>
+<tr>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+{
+usuarios.map(ficArgUsuario => renderItem(ficArgUsuario))
+}
+</tbody>
+</table>
+</>
+)
+Podremos verificar el despliegue de los datos que retorna la API:
+
+Código completo
+Usuarios.jsx
+// import reqResp from "../interfaces/reqResp.jsx"
+import reqRespApi from "../api/reqRes.jsx";
+import { useEffect,useState } from "react";
+export const Usuarios = () => {
+const [usuarios, setUsuarios] = useState([]);
+useEffect(() => {
+reqRespApi.get('/users')
+.then(resp=> {
+//console.log(resp.data.data);
+//console.log(resp.data.data[0]);
+setUsuarios(resp.data.data);
+}).catch(err =>
+console.log(err))
+}, [])
+const renderItem = (usuario) => {
+return (
+<tr key={usuario.id.toString()}>
+<td>
+<img
+src={usuario.avatar}
+alt={usuario.first_name}
+style={{
+width: 50,
+borderRadius: 100
+}}
+/>
+</td>
+<td>
+{usuario.first_name} {usuario.last_name}
+</td>
+<td>
+{usuario.email}
+</td>
+</tr>
+);
+};
+return (
+<>
+<h1>Introducción a Javascript with React</h1>
+<h3>Usuarios</h3>
+<table className="table">
+<thead>
+<tr>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+{
+usuarios.map(ficArgUsuario => renderItem(ficArgUsuario))
+}
+</tbody>
+</table>
+</>
+)
+}
+reqRes.jsx
+import axios from "axios";
+export const reqRespApi = axios.create({
+baseURL: 'https://reqres.in/api'
+});
+export default reqRespApi;
+reqResp.jsx
+// Función para convertir JSON en objeto de usuario
+export function toReqRespUsuarioListado(json) {
+return JSON.parse(json);
+}
+// Función para convertir objeto de usuario a JSON
+export function reqRespUsuarioListadoToJson(value) {
+return JSON.stringify(value, null, 2);
+}
+// Definición de estructura esperada
+export const typeMap = {
+"Usuario": {
+id: 0,
+email: "",
+first_name: "",
+last_name: "",
+avatar: ""
+},
+};
+// Exportación correcta para ESModules
+export default {
+toReqRespUsuarioListado,
+reqRespUsuarioListadoToJson
+};

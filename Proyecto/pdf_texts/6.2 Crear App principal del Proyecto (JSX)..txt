@@ -1,0 +1,133 @@
+6.2 Crear App principal del Proyecto
+(JSX).
+Cuando estamos trabajando ya con aplicaciones JSX las librerías de ruteo ya vienen
+preinstaladas en el proyecto Vite.
+/* -------------- */
+html,
+body {
+display:flex;
+background-color: #121212;
+}
+head {
+bottom: 0px;
+text-align: center;
+width: 100%;
+height: 100%;
+}
+#root {
+position: absolute;
+display: flex;
+height: 100%;
+width: 100%;
+/* FIC: quitar */
+background-color: #ee04a8;
+}
+#div-app {
+display: flexbox;
+/* position: absolute; */
+height: 100%;;
+width: 100%;
+border-radius: 20px;
+padding: 0rem 1rem;
+Crear archivo de estilos basico para distinguir el anidamiento de paginas.1.
+Dentro de la carpeta "src" creamos carpeta "share/css".•
+Dentro de la carpeta "share/css" crear archivo "allPages.css" con el siguiente
+código.
+•
+/* FIC: quitar */
+background-color: #2bee04;
+}
+#div-footer {
+position: absolute;
+height: auto;
+width: 100%;
+bottom: 0 ;
+right: 0;
+/* FIC: quitar */
+background-color:#42f486
+}
+#div-home {
+display: flexbox;
+height: 90%;
+width: 100%;
+border-radius: 20px;
+padding: 0rem 1rem;
+/* FIC: quitar */
+background-color: #eeb004;
+}
+#div-module {
+display: flex;
+height: 95%;
+width: 100%;
+border-radius: 20px;
+padding: 0rem 1rem;
+/* FIC: quitar */
+background-color: #0490ee;
+}
+#detail {
+flex: 1;
+padding: 0rem 1rem;
+width: 100%;
+height: 100%;
+}
+#detail.loading {
+opacity: 0.25;
+transition: opacity 200ms;
+transition-delay: 200ms;
+}
+/* -------------- */
+import './share/css/allPages.css';
+export default function AppAllModules() {
+return (
+<>
+<h1>Main App - All Modules</h1>
+</>
+);
+}
+import React from 'react'
+Abra el archivo "src/main.jsx" y agregue el import del archivo "allPages.css" que
+acabamos de crear en "/src/share/css".
+•
+Crear aplicacion principal del proyecto.2.
+Dentro de la carpeta "src" crear archivo llamado "AppAllModules.jsx".•
+Creamos el export default de la función de la App.•
+Agregamos dentro de la función un  return con el código HTML y JavaScript a
+retornar (desplegar).
+•
+Dentro del "return" agregamos un titulo de tipo "<h1>" que diga "Main App - All
+Modules".
+•
+Guardamos los cambios.•
+Llamar la aplicacion principal.3.
+Para quitar el llamado de la aplicacion por default y mandar llamar la aplicación
+principal de <<AppAllModules>>, necesitamos abrir al archivo "main.jsx"
+•
+Deshabilitamos o eliminamos la linea donde se importa la aplicacion por default
+llamada "App.jsx".
+•
+Agregamos el import de la nueva aplicacion principal de All Modules llamada
+"AppAllModules.jsx".
+•
+Agregamos el import que contiene las configuraciones de diseño con el nombre
+de archivo "allPages.css".
+•
+Dentro de la función de "ReactDOM" donde se manda llamar la pagina de <App>
+la deshabilitamos o eliminamos y en su lugar mandamos llamar nuestra pagina
+principal "<AppAllModules>".
+•
+Guardamos los cambios.•
+Ejecutamos el proyecto desde la terminal con el comando "npm run dev".•
+import ReactDOM from 'react-dom/client'
+//import App from './App.jsx'
+import './share/css/allPages.css'
+//FIC: Add
+import AppAllModules from './AppAllModules';
+//import AppDemo from './AppDemo';
+ReactDOM.createRoot(document.getElementById('root')).render(
+<React.StrictMode>
+{/* <App /> */}
+<AppAllModules />
+{/* <AppDemo /> */}
+</React.StrictMode>,
+)
+

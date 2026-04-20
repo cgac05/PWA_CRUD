@@ -1,0 +1,539 @@
+6.3 Crear Ruteo de Paginas (new
+version).
+Nota: A continuación dejo un tutorial y su app sanbox en caso de que requieran mas
+detalle.
+Vite + React Router
+Enlace:
+Tutorial v6.11.1 | Enrutador React (reactrouter.com)
+Tutorial ROUTER
+Enlace Tutorial:
+React Router | Tutorial
+Enlace de sanbox app inicial:
+Enlace de sanbox app terminada:
+React Router Tutorial (complete) - StackBlitz
+Crear Paginas simulando contenido.1.
+Supongamos que tenemos algunos módulos "Security", "Education" , "Share" y
+"eCommerce", en donde cada modulo tendrá sus propias paginas web.
+•
+Creamos dentro de la carpeta "src" las siguientes folders:•
+"src/security", para todo lo relacionado con el modulo de Seguridad.◦
+"src/education", para todo lo relacionado con el modulo de Educación.◦
+"src/ecommerce", para todo lo relacionado con el modulo de eCommerce.◦
+"src/share", para todo lo que se va a relacionar o compartir con todos los
+módulos.
+◦
+Creamos dentro de la carpeta de cada modulo la siguiente estructura de folders:•
+"/security", para el modulo de Seguridad:◦
+"/home"▪
+"/components"•
+"/modals"◦
+"/tabs"◦
+"/pages"•
+"/institutes"▪
+"/components"•
+"/modals"◦
+"/tabs"◦
+"/pages"•
+"/labels"▪
+"/components"•
+"/modals"◦
+"/tabs"◦
+"/pages"•
+"/periods"▪
+"/components"•
+"/modals"◦
+"/tabs"◦
+"/pages"•
+"/users"▪
+"/components"•
+"/modals"◦
+"/tabs"◦
+"/pages"•
+"/education", para el modulo de Educación:•
+"/home"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/courses"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/groups"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/ecommerce", para el modulo de Comercio Electrónico:•
+"/home"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/orders"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/payments"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/prices"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/products"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/shippings"◦
+"/components"▪
+"/modals"•
+"/tabs"•
+"/pages"▪
+"/share", para el modulo de que compartiran todos los demas modulos:•
+"/errors"◦
+"/components"▪
+"/pages▪
+"/footer"◦
+"/components"▪
+"/css"◦
+Dentro de las siguientes carpetas de "/security" creamos  las siguientes paginas:•
+"/home/pages/Home.jsx".◦
+"/labels/pages/Labels.jsx".◦
+"/institutes/pages/Institutes.jsx".◦
+"/users/pages/Users.jsx".◦
+"/periods/pages/Periods.jsx".◦
+Modulo de Security.
+import { Outlet} from "react-router-dom";
+export default function Home() {
+return (
+<div id='div-home'>
+<h2>Home Page - Security Project</h2>
+<div id="detail">
+<Outlet />
+</div>
+</div>
+);
+}
+export default function Labels() {
+return (
+<div>
+<h2>Labels Catalog - Types</h2>
+</div>
+Dentro de las carpetas de "/education" creamos  las siguientes paginas:•
+"/home/pages/Home.jsx".◦
+"/courses/pages/Courses.jsx".◦
+"/groups/pages/Groups.jsx".◦
+Dentro de las carpetas de "/ecommerce" creamos  las siguientes paginas:•
+"/home/pages/Home.jsx".◦
+"/products/pages/Products.jsx".◦
+"/prices/pages/Prices.jsx".◦
+"/orders/pages/Orders.jsx".◦
+"/payments/pages/Payments.jsx".◦
+"/shipings/pages/Shippings.jsx".◦
+"/inventories/pages/Inventories.jsx".◦
+Dentro de las carpetas de "/share" creamos las siguientes paginas:•
+"/footer/components/Footer.jsx".◦
+"/errors/pages/Error.jsx".◦
+A cada pagina le creamos el "export" de su función junto con su "return" y un titulo
+<h2> relacionado con el nombre de la pagina.
+•
+Pagina de Home.•
+Pagina de Labels•
+);
+}
+export default function Institutes() {
+return (
+<div>
+<h2>Institutes Catalog - Business </h2>
+</div>
+);
+}
+export default function Users() {
+return (
+<div id="div-module">
+<h2>Catalogo de Usuarios - Alumnos, Maestros, Personal Administrativo</h2>
+</div>
+);
+}
+export default function Periods() {
+return (
+<div id="div-module">
+<h2>Catalogo de Periodos - Calendario Escolar</h2>
+</div>
+);
+}
+Modulo de Educación.
+import { Outlet} from "react-router-dom";
+export default function Home() {
+Pagina de Institutos.•
+Pagina de Usuarios.•
+Pagina de Periodos.•
+Pagina de Home.•
+<div id='div-home'>
+<h2>Home Page - Education Project</h2>
+<div id="detail">
+<Outlet />
+</div>
+</div>
+);
+}
+export default function Courses() {
+return (
+<div id="div-module">
+<h2>Catalogo de Carreras - Reticulas, Asignaturas, Modulos de
+Especialidad</h2>
+</div>
+);
+}
+export default function Groups() {
+return (
+<div id="div-module">
+<h2>Gestión de Grupos - Horarios, Asignaturas, Maestros, Alumnos, Aulas</h2>
+</div>
+);
+}
+Modulo de Commerce.
+import {Outlet} from "react-router-dom";
+export default function Home() {
+return (
+<div id='div-home'>
+<h2>Home Page - eCommerce Project</h2>
+<div id="detail">
+<Outlet />
+</div>
+Pagina de Carreras.•
+Pagina de Grupos.•
+</div>
+);
+}
+export default function Products() {
+return (
+<div>
+<h2>Products Catalog - Presentation, Aditional Information</h2>
+</div>
+);
+}
+export default function Prices() {
+return (
+<div>
+<h2>Prices - Wholesale and Retail Prices</h2>
+</div>
+);
+}
+export default function Orders() {
+return (
+<div>
+<h2>Orders - Clients, Details Products</h2>
+</div>
+);
+}
+export default function Payments() {
+return (
+<div>
+<h2>Pays - Types</h2>
+Pagina de Productos.•
+Pagina de Precios.•
+Pagina de Ordenes.•
+Pagina de Pagos.•
+</div>
+);
+}
+export default function Shippings() {
+return (
+<div>
+<h2>Shippings - Aditional Information</h2>
+</div>
+);
+}
+Modulo de Share.
+export default function Footer() {
+return (
+<div>
+<center>
+<span >
+© 2023 Instituto Tecnologico de Tepic <br />
+<a>
+Dr.FIC.
+</a>
+</span>
+</center>
+</div>
+);
+}
+import { useRouteError } from "react-router-dom";
+export default function Error() {
+const error = useRouteError();
+console.error(error);
+return (
+Pagina de Envíos.•
+Componente de Footer.•
+Pagina de Error.•
+<div id="error-page">
+<h1>Oops!</h1>
+<p>Sorry, an unexpected error has occurred.</p>
+<p>
+<i>{error.statusText || error.message}</i>
+</p>
+</div>
+);
+}
+#Vite
+npm install react-router-dom
+#npm install react-router-dom@6
+#npm install localforage
+#npm install match-sorter
+#npm install sort-by
+import { RouterProvider } from "react-router-dom";
+import SecurityRouter from "./navigation/NaviRoutesSecurity";
+import Footer from "./share/footer/components/Footer";
+export default function AppAllModules() {
+return (
+<>
+<div id='div-app'>
+<h1>Main App - All Modules</h1>
+<RouterProvider router={SecurityRouter} />
+<div id='div-footer'>
+<Footer />
+</div>
+Instalar las dependencias de React Router DOM en el proyecto.2.
+Inicializar el ruteo de la aplicación.3.
+En el archivo "AppAllModules.jsx" agregar el import para el "RouterProvider" con el
+cual daremos inicio al ruteo de la aplicación.
+•
+dentro del "<div id='div-app'>" que esta en el "return" y depues del titulo "<h1>"
+agregar el llamado del Router Provider.
+•
+despues de la linea del llamado del Router Provider agregar el siguiente div "<div
+'div-footer'>" para mostrar el pie de la pagina que tendra la aplicación.
+•
+</div>
+</>
+);
+}
+import { createBrowserRouter } from "react-router-dom";
+Modulo de Security en NaviRoutesSecurity.
+import Home from "../security/home/pages/Home";
+import Labels from "../security/labels/pages/Labels";
+import Institutes from "../security/institutes/pages/Institutes";
+import Users from "../security/users/pages/Users";
+import Periods from "../security/periods/pages/Periods";
+Modulo de Education en NaviRoutesEducation.
+import Home from "../education/home/pages/Home";
+import Courses from "../education/courses/pages/Courses";
+import Groups from "../education/groups/pages/Groups";
+Modulo de Commerce en NaviRoutesCommerce.
+import Home from "../ecommerce/home/pages/Home";
+import Products from "../ecommerce/products/pages/Products";
+import Prices from "../ecommerce/prices/pages/Prices";
+import Orders from "../ecommerce/orders/pages/Orders";
+import Payments from "../ecommerce/payments/pages/Payments";
+Crear la estructura para la navegación.4.
+crear una carpeta llamada "navigation" dentro de la carpeta "src".•
+dentro de "navigation" crear los siguientes archivos:•
+"NaviRoutesSecurity.jsx".◦
+"NaviRoutesEducation.jsx" .◦
+"NaviRoutesCommerce.jsx".◦
+agregamos el import que nos permitirá la navegación entre las rutas de las
+paginas.
+•
+agregamos los imports de las paginas que que se crearon para cada uno de los
+módulos tal y como sigue:
+•
+Nota: excepto el modulo de "share".◦
+import Shippings from "../ecommerce/shippings/pages/Shippings";
+Modulo de Security en NaviRoutesSecurity.
+import Error from "../share/errors/pages/Error";
+Modulo de Security en NaviRoutesEducation.
+import Error from "../share/errors/pages/Error";
+Modulo de Security en NaviRoutesCommerce.
+import Error from "../share/errors/pages/Error";
+Modulo de Security en NaviRoutesSecurity.
+import { createBrowserRouter } from "react-router-dom";
+import Home from "../security/home/pages/Home";
+import Labels from "../security/labels/pages/Labels";
+import Institutes from "../security/institutes/pages/Institutes";
+import Users from "../security/users/pages/Users";
+import Periods from "../security/periods/pages/Periods";
+//FIC: Share
+import Error from "../share/errors/pages/Error";
+const router = createBrowserRouter([
+{
+ahora agregamos a todos los archivos de navegación el import de la pagina de
+"Error" que mostraremos cuando haya una ruta que no exista o se pueda resolver.
+•
+de igual manera creamos la navegación de rutas para todos los módulos en la cual
+exportamos cada elemento de la función.
+•
+la pagina de error solo se debe agregar en la ruta raíz.•
+por ejemplo en el archivo de navegación de Seguridad las rutas para las paginas
+de "/labels", "/institutes", "/groups" y "/courses" en un inicio puedes colocarlas al
+mismo nivel que la pagina de "/home", pero al final la intención con estas paginas
+es que queden dentro del detalle de la pagina de "/home". Esto lo hacemos
+creando un arreglo llamado "children[]" que deberá contener el ruteo de paginas
+de detalle (hijas).
+•
+Has lo mismo con las paginas de los archivos de navegación del modulo de
+"Educación" y "Comercio".
+•
+path: "/",
+element: <Home />,
+errorElement: <Error />,
+children: [
+{
+path: "/labels",
+element: <Labels />,
+},
+{
+path: "/institutes",
+element: <Institutes />,
+},
+{
+path: "/users",
+element: <Users />,
+},
+{
+path: "/periods",
+element: <Periods />,
+},
+],
+},
+]);
+export default router;
+Modulo de Security en NaviRoutesEducation.
+import { createBrowserRouter } from "react-router-dom";
+import Home from "../education/home/pages/Home";
+import Courses from "../education/courses/pages/Courses";
+import Groups from "../education/groups/pages/Groups";
+//FIC: Share
+import Error from "../share/errors/pages/Error";
+const router = createBrowserRouter([
+{
+path: "/",
+element: <Home />,
+errorElement: <Error />,
+children: [
+{
+path: "/courses",
+element: <Courses />,
+},
+{
+path: "/groups",
+element: <Groups />,
+},
+],
+},
+/*{
+path: "/courses",
+element: <Courses />,
+},
+{
+path: "/groups",
+element: <Groups />,
+},*/
+]);
+export default router;
+Modulo de Security en NaviRoutesCommerce.
+import { createBrowserRouter } from "react-router-dom";
+import Home from "../ecommerce/home/pages/Home";
+import Products from "../ecommerce/products/pages/Products";
+import Prices from "../ecommerce/prices/pages/Prices";
+import Orders from "../ecommerce/orders/pages/Orders";
+import Payments from "../ecommerce/payments/pages/Payments";
+import Shippings from "../ecommerce/shippings/pages/Shippings";
+import Inventories from "../ecommerce/inventories/pages/Inventories";
+//FIC: Share
+import Error from "../share/errors/pages/Error";
+const router = createBrowserRouter([
+{
+path: "/",
+element: <Home />,
+errorElement: <Error />,
+children: [
+{
+path: "/products",
+element: <Products />,
+},
+{
+path: "/prices",
+element: <Prices />,
+},
+{
+path: "/orders",
+element: <Orders />,
+},
+{
+path: "/payments",
+element: <Payments />,
+},
+{
+path: "/shippings",
+element: <Shippings />,
+},
+{
+path: "/inventories",
+element: <Inventories />,
+},
+],
+},
+]);
+export default router;
+Salia con "SecurityRouter" apuntando a "./navigation/NaviRoutesSecurity" en el
+"RouterProvider" de "AppAllModules.jsx".
+import SecurityRouter from "./navigation/NaviRoutesSecurity";
+//import EducationRouter from "./navigation/NaviRoutesEducation";
+//import CommerceRouter from "./navigation/NaviRoutesCommerce";
+return (
+<>
+<div id='div-app'>
+<RouterProvider router={SecurityRouter} />
+<div id='div-footer'>
+<Footer />
+</div>
+Ejecutar App.5.
+guardamos todos los cambios•
+ejecutamos en terminal comando "npm run dev"•
+Obtenemos la siguiente salida•
+</div>
+</>
+);
+FALTA AGREGAR LAS PANTALLAS.
+Salia con "EducationRouter" apuntando a "./navigation/NaviRoutesEducation" en el
+"RouterProvider" de "AppAllModules.jsx".
+//import SecurityRouter from "./navigation/NaviRoutesSecurity";
+import EducationRouter from "./navigation/NaviRoutesEducation";
+//import CommerceRouter from "./navigation/NaviRoutesCommerce";
+return (
+<>
+<div id='div-app'>
+<RouterProvider router={EducationRouter} />
+<div id='div-footer'>
+<Footer />
+</div>
+</div>
+</>
+);
+Ahora cambia la URL por "/grupos", para mostrar la pagina de "grupos".•
+Salia con "CommerceRouter" apuntando a "./navigation/NaviRoutesCommerce" en el
+"RouterProvider" de "AppAllModules.jsx".
+//import SecurityRouter from "./navigation/NaviRoutesSecurity";
+Ahora cambia la URL por "/carreras", para mostrar la pagina de "carreras".•
+//import EducationRouter from "./navigation/NaviRoutesEducation";
+import CommerceRouter from "./navigation/NaviRoutesCommerce";
+return (
+<>
+<div id='div-app'>
+<RouterProvider router={CommerceRouter} />
+<div id='div-footer'>
+<Footer />
+</div>
+</div>
+</>
+);
+FALTA AGREGAR LAS PANTALLAS.

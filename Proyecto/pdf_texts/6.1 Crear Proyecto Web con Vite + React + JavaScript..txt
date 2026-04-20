@@ -1,0 +1,47 @@
+6.1 Crear Proyecto Web con Vite +
+React + JavaScript.
+Crear App WEB en Vite con el framework React + JavaScript.
+npm init vite@latest
+Instalar NodeJS y Visual Code/Antigravity.1.
+Crear el directorio en donde iniciaremos el proyecto con vite.2.
+Abrir terminal dentro del directorio3.
+Crear proyecto con Vite con la ultima versión.4.
+Te pregunta que si procedes con la creación del proyecto indicas que si "y".4.
+Indica el nombre que le darás a tu proyecto "mi_proyecto_vite".5.
+Eliges como frontend de tu proyecto sera "React".6.
+Eliges como backend de tu proyecto "JavaScript".7.
+
+7.5. Antes de llevar a cabo el paso 8, recuerden que en clase les comente que instalaran
+primero el control de versiones de NodeJS llamado NVM.
+(FRANK REVISA LA NOTA DE COMO INSTALAR NVM PARA QUE LA PONGAS AQUI)
+cd .\mi_proyecto_vite\
+npm install
+Al terminar te debió crear una carpeta con el  nombre que le diste a tu proyecto y
+entras a ese directorio.
+8.
+Una vez dentro del directorio ejecutamos el comando9.
+9.1  Una vez creado e instalado los paquetes (componentes o librerias) del proyecto base
+de Vite, abrimos el proyecto en el IDE de Visual Code capturando en la terminal y dentro
+proyecto el comand "code ."
+npm run dev
+Ejecutamos el proyecto en desarrollo.10.
+ejecutamos el comando "npm run dev" para correr la aplicacion en desarrollo•
+hacemos "ctrl + click" en el enlace para abrir el navegador y ver en ejecución la
+App WEB por default
+•
+al final hacemos un "crtl + c" en la terminal par detener la ejecución y poder
+ejecutar otros comandos.
+•
+
+npm run build
+Ejecutamos el proyecto en productivo para que se generen los archivos11.
+Es importante asegurarse que la ejecucion de la App WEB en desarrollo este
+detenida.
+•
+Si no esta detenida entonces hacer un "crtl + c" en la terminal para detener la
+ejecución y poder ejecutar el comando siguiente.
+•
+Nota: otra manera de crear un proyecto en Vite agregando el nombre y el tipo de
+framework en la misma sintaxis.
+# vite
+npm init vite@latest mi_proyecto_vite --template react

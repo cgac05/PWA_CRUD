@@ -1,0 +1,211 @@
+6.5 Creando la estructura Redux.
+import { createSlice } from '@reduxjs/toolkit';
+const initialState = {
+//DATA
+institutesDataArr: [],
+//SELECCIONES
+//instituteDataObj: {},
+//BOOLEANS/VARIABLES
+}
+const institutesSlice = createSlice({
+name: 'INSTITUTES',
+initialState,
+reducers: {
+SET_DATA_INSTITUTES: (state, action) => {
+console.log('<<REDUX-REDUCER>>:<<SET_DATA_INSTITUTES>>', action.payload);
+//state.institutesDataArr = action.payload.institutesDataArr;
+state.institutesDataArr = action.payload
+}
+}
+}
+);
+export const {
+SET_DATA_INSTITUTES,
+Crear la estructura de Redux.1.
+Crear carpeta "redux" en "src/security"•
+Dentro de "redux" crear las carpetas de:•
+slices◦
+store◦
+actions◦
+Instalamos "redux toolkits".2.
+en terminal ejecutar: npm install @reduxjs/toolkit react-redux•
+Crear slice.3.
+dentro de carpeta "redux/slices" crear el archivo llamado "institutesSlice.js"•
+importamos redux toolkits•
+creamos la clase "initialState" del "slice".•
+creamos el "slice" de "institutes".•
+//ADD_PRODUCT_SELECTED,
+//SWITCH_STATE,
+} = institutesSlice.actions;
+export default institutesSlice.reducer;
+import { configureStore } from "@reduxjs/toolkit";
+import institutesSlice from "../slices/institutesSlice";
+//import productosSlice from "../slices/usuarios/productosSlice";
+const store = configureStore({
+reducer: {
+institutesReducer: institutesSlice,
+//productosSliceReducer: productosSlice,
+},
+});
+export default store;
+VITE_REST_API_SECURITY_EDUCATION=https://app-rest-e-all-
+modules.herokuapp.com/api/v1/security
+Crear el "store".4.
+dentro de carpeta "redux/store" crear el archivo llamado "store.js"•
+importamos redux toolkits.•
+importamos el "slice" de "institutes".•
+creamos la configuracion del "store"•
+creamos el "reducers" al cual llamaremos "institutesReducer".•
+Creamos el archivo .env5.
+en el directorio raíz del proyecto crear archivo llamado ".env".•
+agregar la variable de entorno para conectarse al REST API de "Security" del
+modulo de "Education".
+•
+Instalamos "axios".6.
+en terminal ejecutar: npm install axios.•
+Crear la acción llamada "institutesAction.js" dentro de "src/security/redux/actios".7.
+importamos "axios".•
+creamos la función llamada "getInstitutesAll", para la acción que obtendrá todos
+los institutos de la base de datos con la cual llenaremos la data de
+"institutesDataArr" en "redux".
+•
+import axios from 'axios';
+export async function getInstitutesAll() {
+let result = await
+axios.get(`${import.meta.env.VITE_REST_API_SECURITY_EDUCATION}/institutos`);
+console.log('<<AXIOS-INSTITUTOS>>: ', result.data);
+return result.data;
+}
+//NOTA: Este archivo contiene funciones ASYNCRONAS
+//que nos ayuda a obtener la respuesta del servidor
+//y poder mandarla al SLICE y a su estado
+import { getInstitutesAll } from './actions/institutesActions';
+import { SET_DATA_INSTITUTES } from './slices/institutesSlice';
+export const GET_DATA_START = () => {
+return async (dispatch, getState) => {
+dispatch(
+SET_DATA_INSTITUTES(
+//FIC: lo que esta comentado es para cuando se utiliza
+//un reducer que contedra un arreglo de colecciones
+//tal sera el caso como el de catalogos.
+//{
+//institutesDataArr: await getInstitutesAll(),
+await getInstitutesAll(),
+//}
+)
+)
+};
+con axios ejecutamos la API que obtiene todos los institutos y retornamos la data.•
+Crear "thunks" para convertir el llamado de las acciones de redux a funciones
+asíncronas.
+8.
+creamos el archivo "thunks.js" dentro del directorio de "security/redux".•
+importamos la acción de institutos.•
+importamos el slice de institutos.•
+creamos el export del método "GET_DATA_START", el cual llamaremos desde la
+aplicacion principal para que ejecute a través del dispatch todas acciones que van
+a cargar la data inicial de cada "reducer" del "store".
+•
+ejecutamos la acción "SET_DATA_INSTITUTES" a través del dispatch.•
+};
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+//import App from './App.jsx'
+import './share/css/allPages.css'
+//FIC: Add
+import AppAllModules from './AppAllModules';
+import AppDemo from './AppDemo';
+//FIC: For Redux
+import { Provider } from "react-redux";
+import store from '../src/security/redux/store/store';
+ReactDOM.createRoot(document.getElementById('root')).render(
+<React.StrictMode>
+{/* <App /> */}
+<Provider store={store}>
+<AppAllModules />
+{/* <AppDemo /> */}
+</Provider>
+</React.StrictMode>,
+);
+Adaptar  el ruteo de la aplicacion para que soporte trabajar con la infraestructura de
+redux.
+9.
+En la aplicacion principal "main.jsx":•
+importar el "Provider" de redux.◦
+importar el store que creamos para almacenar todas las "data" con redux.◦
+dentro del "Router DOM" encapsular el llamado de la aplicacion principal
+"AppAllModules" con el "Provider" y el nombre del "store" donde se gestionara
+la información (data).
+◦
+Llamar método de inicio de estado de la data de redux.10.
+En la aplicación principal "AppAllModules.jsx":•
+importar el export de "GET_DATA_START" del archivo "thunks.js"◦
+importar "useDispatch" de la librería de "react-redux";◦
+dentro del export pero antes del return◦
+declarar el objeto "dispatch" que va instanciar la clase "useDispatch".▪
+crear un "useEffect" para que la carga de la información solo se haga una
+vez.
+▪
+import { RouterProvider } from "react-router-dom";
+import Router from "./navigation/NaviRoutesEducation";
+import Footer from "./share/pages/Footer";
+//FIC: import for redux
+import { GET_DATA_START } from "./security/redux/thunks";
+import { useDispatch } from "react-redux";
+import { useEffect } from "react";
+export default function AppAllModules() {
+//FIC: objeto para heredar clase de dispath de redux.
+const dispatch = useDispatch();
+//FIC: para que solo entre la primera vez a cargar la data.
+useEffect(() => {
+dispatch(GET_DATA_START()).then(() => {
+//setLoading(false);
+console.log("<<END-DISPATCH>>: GET_DATA_START se ejecuto de forma
+correcta");
+});
+}, []);
+return (
+<>
+<div id='div-app'>
+{/* <h1>Main App - All Modules</h1> */}
+{/* <div id='div-appbar'>
+<AppBar />
+</div> */}
+<RouterProvider router={Router} />
+<div id='div-footer'>
+<Footer />
+</div>
+</div>
+</>
+);
+}
+dentro del "useEffect" llamar el método GET_DATA_START() a través del
+método "dispatch".
+▪
+"useDispatch" soporta "promesas" por lo pronto solo mandamos a consola
+un mensaje cuando el dispatch termino de ejecutarse de forma correcta.
+▪
+guardar los cambios.◦
+Validar la creación correcta del store, los reducer y la data de redux.11.
+instalar en el navegador de su elección (donde ejecutan la aplicacion por default) la
+extensión de "redux". Es importante considerar que el navegador soporte esta
+extensión.
+•
+ejecutar la aplicación desde la terminal con el comando "npm run dev".•
+con el despliegue de la aplicación en el navegador hacer click derecho y
+seleccionar "inspección".
+•
+si realmente si instalo de forma correcta la extensión de redux deberá irse al
+menú y buscar la opción "redux". Aquí si la aplicación se ejecuto sin errores y el
+código esta completo entonces deberá ver el store con los reducer creados y cada
+reducer con la data (información) que se obtuvo al ejecutar la API de institutos.
+•
+En caso de que no se despliegue la data entonces verificar también en la opción de
+menú "consola" verificar que todos los avisos que se dejaron en cada momento de
+la estructura de redux estén apareciendo y sobre todo que no este mostrando
+algún error.
+•
+en caso de si haber error en "consola" analizar dichos errores y corregir el código
+en el desarrollo y volver a validar.
+•
+

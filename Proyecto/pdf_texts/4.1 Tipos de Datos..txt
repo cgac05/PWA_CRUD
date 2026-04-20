@@ -1,0 +1,301 @@
+4.1 Tipos de Datos
+function MyDataTypes() {
+return (
+<>
+<div>
+<h1>
+Programa para conocer diferentes Tipos de de Datos
+</h1>
+</div>
+</>
+);
+};
+export default MyDataTypes;
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import MyDataTypes from './fuctions/MyDataTypes.jsx';
+createRoot(document.getElementById('root')).render(
+<StrictMode>
+<MyDataTypes/>
+</StrictMode>,
+);
+Creamos una carpeta nueva en el proyecto raíz con el nombre de "methods".1.
+Dentro de la direccion "src/methods/" crear un nuevo archivo llamado
+"MyDataTypes.jsx".
+2.
+Creamos la estructura base de la función principal enviando al navegador el titulo de
+"Programa para conocer diferentes Tipos de de Datos".
+3.
+En el archivo "main.jsx" mandamos llamar "<MyDataTypes/>".4.
+Ahora hacemos doble click en el componente de "MyDataTypes.jsx".5.
+Declarar una variable llamada "IdNombre" que acepte dos tipos de datos string y
+number y por default le asignamos el valor de "Frank".
+•
+let IdNombre = 'Frank';
+IdNombre = 706;
+function MyDataTypes() {
+let IdNombre = 'Frank';
+IdNombre = 706;
+console.log("IdNombre:", IdNombre);
+return (
+<>
+<div>
+<h1>
+Programa para conocer diferentes Tipos de de Datos
+</h1>
+<h2>
+{IdNombre}
+</h2>
+</div>
+</>
+);
+};
+Ahora verificamos que también acepte números y entonces le cambiamos el valor
+a la variable "IdNombre" por el valor de "706" (en formato de numero, es decir sin
+las comillas).
+•
+Ahora lo que haremos será imprimir el valor de la variable en la pantalla del
+navegador como "<h2>" y en la consola. El código hasta este momento debería de
+estar de la siguiente manera.
+6.
+Guarda los cambios y ejecuta.•
+El código quedaría de la siguiente manera:
+const FicNumControl2 = 1074;
+const FicFechaReg = new Date();
+let FicExperiencia = 21;
+let FicActivo = true;
+return (
+<>
+<div>
+<h1>
+Programa para conocer diferentes Tipos de de Datos
+</h1>
+<h2>
+Ahora declaremos las siguientes constantes y variables:7.
+Constantes debido a la logica de su contenido estas no cambian:•
+Nombre de tipo string◦
+Apellidos de tipo string◦
+NumControl de tipo number◦
+FechaReg (fecha de en que se registra la información) de tipo Date◦
+Variables cuya lógica de su contenido es que pueda cambiar:•
+Experiencia de tipo number◦
+Activo de tipo boolean◦
+En el caso de la constante "FicFechaReg" se le esta asignando la fecha y hora del
+día actual a través del método "Date();".
+•
+Ahora procedemos a mandar al fronend del navegador todas las constantes y
+variables a través de código HTML de la siguiente manera:
+•
+Id: {IdNombre},
+<br/>
+Nombre: {Nombre},
+<br/>
+Apellido: {Apellidos},
+<br/>
+No. Control 1: {NumControl},
+<br/>
+No. Control 2: {NumControl2},
+<br/>
+{FechaReg.toString()},
+<br/>
+{Experiencia},
+<br/>
+{(Activo) ? 'Activo' : 'No Activo'}
+</h2>
+</div>
+</>
+);
+Con respecto al código anterior las etiquetas "<br/>" son para hacer un salto de
+linea o renglón cada que despliegue la información de la constante o variable y no
+aparezcan amontonadas en el mismo renglón.
+•
+En el caso de la constante "FicFechaReg" su valor se requiere convertir a "string"
+para que pueda ser mostrado en pantalla y esto lo hacemos a través del método
+".toString()". En caso de que no se ponga este método no marcara error en el
+código ni el navegador pero no mostrara en pantalla el valor de ninguna de las
+constantes y variables. Si abres el modo desarrollador del navegador si te
+mostraría un error.
+•
+El modo desarrollador viene en todos los navegadores y generalmente se
+encuentra en el menu principal del navegador y la opción final a buscar es
+"Herramientas de Desarrollo". Después de abrir esta herramienta es necesario ir a
+la pestaña de "Console" ya que aquí se muestra todo lo que se ejecuta y sucede
+con cada archivo y linea de código que se va ejecutando.
+•
+Algo parecido sucede con la constante "FicActivo", ya que el tipo de dato
+"boolean" no puede ser interpretado de forma directa en el navegador y por tal
+motivo se tuvo que establecer una condición en la que dependiendo del valor que
+trae la constante le indicamos que si es "true" despliegue el string "Activo" en caso
+contrario despliegue "No Activo". Para esto hacemos uso del símbolo "?" y lo que
+siga de este se ejecutara cuando sea verdadero y usamos ":" para indicar lo que se
+requiere que se ejecute cuando sea falso.
+•
+Si todo lo anterior fue escrito correctamente entonces después de guardar los
+cambios deberías de tener una salida como la siguiente.
+8.
+Ahora dejo el código completo por si requieres verificar cada una de las líneas.
+function MyDataTypes() {
+let IdNombre = 'Frank';
+IdNombre = 706;
+const Nombre = "Francisco";
+const Apellidos = "Ibarra Carlos"
+const NumControl = 706;
+const NumControl2 = 1074;
+const FechaReg = new Date();
+let Experiencia = 20;
+let Activo = false;
+console.log("IdNombre:", IdNombre);
+console.log("IdNombre:", Nombre);
+console.log("IdNombre:", Apellidos);
+console.log("IdNombre:", NumControl2);
+console.log("IdNombre:", FechaReg);
+console.log("IdNombre:", Experiencia);
+console.log("IdNombre:", Activo);
+return (
+<>
+<div>
+<h1>
+Programa para conocer diferentes Tipos de de Datos
+</h1>
+<h2>
+{IdNombre}
+<br/>
+{Nombre},
+<br/>
+{Apellidos},
+<br/>
+{NumControl},
+<br/>
+{NumControl2},
+<br/>
+{FechaReg.toString()},
+<br/>
+{Experiencia},
+<br/>
+{(Activo) ? 'Activo' : 'No Activo'}
+</h2>
+</div>
+</>
+);
+};
+export default MyDataTypes;
+Ahora has lo necesario en el código para que tu salida en el navegador te quede de la
+siguiente manera.
+9.
+Enseguida le dejo el código para que lo compare con el suyo:
+AQUI VA EL MAESTRO Dr.FIC.
+//FIC: Arreglos
+let FicPasatiempos = ['futbol', 'squash', 'leer', 'series y peliculas'];
+//FIC: Agregamos elementos al arreglo
+Pasatiempos.push('loteria');
+Pasatiempos.push('baraja');
+Pasatiempos.push(706);
+Pasatiempos.push(true);
+console.log("Pasatiempos:", Pasatiempos);
+...
+return (
+<>
+...
+Por ultimo vamos a declarar  un arreglo con su sintaxis mas básica, para ello
+declaramos una variable llamada "Pasatiempos" y le agregamos los siguientes valores.
+10.
+Ahora agregaremos nuevos elementos al arreglo con el método "push()".11.
+"lotería" y "baraja".•
+"706" y "true" pero obviamente sin las comillas. Esto no debería marcar ningún
+error aun cuando los elementos ya sean de tipos de datos distintos.
+•
+Mandamos todos los elementos del arreglo a la consola y al frontend del
+navegador.
+•
+Estatus: {(Activo) ? 'Activo' : 'No Activo'}, <br/>
+Pasatiempos: {Pasatiempos}
+</>
+);
+let Libros = [];
+Libros.push(1533);
+Libros.push(true);
+Libros.push("El Principito");
+console.log("Libros:", Libros);
+...
+Pasatiempos: {Pasatiempos}, <br/>
+Libros: {Libros}
+...
+Pasatiempos: {Pasatiempos}, <br/>
+Libros: {Libros[0]},
+{(Libros[1]) ? 'Activo' : 'No Activo'},
+{Libros[2]}
+A continuación, muestro otro ejemplo donde agrego un arreglo de libros al cual no
+se le especifica el tipo de dato y tampoco se le agregan sus elementos iniciales. Por lo
+tanto, estos pudieran ser de cualquier tipo cuando se agreguen, dando como
+resultado de arreglo con datos de multiples tipos.
+12.
+Como se pudieron dar cuenta cuando mandamos los elementos del arreglo a
+frontend del navegador los elementos se muestran concatenados y sin ningún
+espacio o separador, para resolver esto mandamos elemento por elemento de
+acuerdo a su posición. Mas adelante aprenderemos como mandar de forma dinámica
+todos los elementos del arreglo si tener que especificar posición por posición.
+13.
+Guardamos los cambios y en la terminal ejecutamos el comando "npm start".28.
+Código completo.
+function MyDataTypes() {
+let IdNombre = 'Frank';
+IdNombre = 706;
+//FIC: Constantes
+const Alias = "Frank";
+const Nombre = "Francisco";
+const Apellidos = "Ibarra Carlos"
+const NumControl = 706;
+const NumControl2 = 1074;
+const FechaReg = new Date();
+//FIC: Variables
+let Experiencia = 20;
+let Activo = false;
+console.log("IdNombre:", IdNombre);
+console.log("IdNombre:", Alias);
+console.log("IdNombre:", Nombre);
+console.log("IdNombre:", Apellidos);
+console.log("IdNombre:", NumControl2);
+console.log("IdNombre:", FechaReg);
+console.log("IdNombre:", Experiencia);
+console.log("IdNombre:", Activo);
+//FIC: Arreglos
+let Pasatiempos = ['futbol', 'squash', 'leer', 'series y peliculas'];
+//FIC: Agregamos elementos al arreglo
+Pasatiempos.push('loteria');
+Pasatiempos.push('baraja');
+Pasatiempos.push(706);
+Pasatiempos.push(true);
+console.log("Pasatiempos:", Pasatiempos);
+let Libros = [];
+Libros.push(1533);
+Libros.push(true);
+Libros.push("El Principito");
+console.log("Libros:", Libros);
+return (
+<>
+<div>
+<h1>
+Programa para conocer diferentes Tipos de de Datos
+</h1>
+<h2>
+Alias: {Alias}, <br/>
+Id: {IdNombre}, <br/>
+Nombre:{Nombre}, <br/>
+Apellidos: {Apellidos}, <br/>
+Num. Control: {NumControl}, <br/>
+Num. Control 2: {NumControl2}, <br/>
+Fecha de Registro:{FechaReg.toString()}, <br/>
+Años de Experiencia: {Experiencia},<br/>
+Estatus: {(Activo) ? 'Activo' : 'No Activo'}, <br/>
+Pasatiempos: {Pasatiempos}, <br/>
+Libros: {Libros[0]},
+{(Libros[1]) ? 'Activo' : 'No Activo'},
+{Libros[2]}
+</h2>
+</div>
+</>
+);
+};
+export default MyDataTypes;
+

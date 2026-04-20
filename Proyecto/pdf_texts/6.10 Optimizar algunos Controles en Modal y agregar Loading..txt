@@ -1,0 +1,374 @@
+6.10 Optimizar algunos Controles en
+Modal y agregar Loading.
+Pendientes a Realizar en Nota 6.10 Optimizaciones y Mejoras:
+const [Loading, setLoading] = useState(false);
+onSubmit: async (values) => {
+Mostrar un loading antes  y durante la ejecución de la API y ocultar el loading al
+terminar de ejecutar la API haya sido exitosa o no la operación.
+•
+Cambiar algunos controles por otros mas adecuados en algunos campos:•
+IdTipoGiroOK, cambiar "TextField" por un "Select" (listbox).◦
+Matriz, cambiar "TextField" por un "CheckBox"◦
+Mostrar "Loading" durante la ejecución de toda la lógica y de la API
+al hacer click en el botón "Guardar".
+1.
+Abrir el archivo "AddInstituteModal.jsx" en la Zona de "useState", crear uno mas
+llamado "Loading" con el cual indicaremos al usuario cuando se inicia y termina el
+proceso de guardar un nuevo Instituto despues de hacer click en el botón
+"Guardar".
+•
+El valor inicial del "Loading" sera "false".•
+Importante mencionar que en este caso el "loading" no es un control
+independiente, si  no una propiedad que ya trae el mismo botón y que por esta
+misma razon se le conoce como "<LoadingButton>". "Recordemos que para hacer
+esto en realidad lo que haríamos con la propiedad "loading" es mostrarlo
+asignándole un valor de "true" u ocultarlo asignándole un valor de "false".
+Entonces ubiquemos el evento "onSubmit" de "Formik" y en la primer linea dentro
+de este evento llamaremos el método "setLoading" para cambiar el estado actual
+(valor) del "Loading" a "true", para indicarle mas adelante al control
+"LoadingButton" que muestre (visualice) el indicador ("loading").
+•
+Hacemos lo mismo al final del evento, pero en vez de enviar un "true" lo
+cambiamos a "false", para provocar que se "oculte" el indicador ("loading") cuando
+el proceso del botón "Guardar" haya terminado sin importar que el resultado haya
+sido con error o exitoso.
+•
+//FIC: mostramos el Loading.
+setLoading(true);
+//FIC: notificamos en consola que si se llamo y entro al evento.
+console.log("FIC: entro al onSubmit despues de hacer click en boton
+Guardar");
+//FIC: reiniciamos los estados de las alertas de exito y error.
+setMensajeErrorAlert(null);
+setMensajeExitoAlert(null);
+try {
+//FIC: si fuera necesario meterle valores compuestos o no compuestos
+//a alguns propiedades de formik por la razon que sea, se muestren o no
+//estas propiedades en la ventana modal a travez de cualquier control.
+//La forma de hacerlo seria:
+//formik.values.IdInstitutoBK =
+`${formik.values.IdInstitutoOK}-${formik.values.IdCEDI}`;
+//formik.values.Matriz = autoChecksSelecteds.join(",");
+//FIC: Extraer los datos de los campos de
+//la ventana modal que ya tiene Formik.
+const Institute = InstituteValues(values);
+//FIC: mandamos a consola los datos extraidos
+console.log("<<Institute>>", Institute);
+//FIC: llamar el metodo que desencadena toda la logica
+//para ejecutar la API "AddOneInstitute" y que previamente
+//construye todo el JSON de la coleccion de Institutos para
+//que pueda enviarse en el "body" de la API y determinar si
+//la inserción fue o no exitosa.
+await AddOneInstitute(Institute);
+//FIC: si no hubo error en el metodo anterior
+//entonces lanzamos la alerta de exito.
+setMensajeExitoAlert("Instituto fue creado y guardado Correctamente");
+//FIC: falta actualizar el estado actual (documentos/data) para que
+//despues de insertar el nuevo instituto se visualice en la tabla.
+//fetchDataInstitute();
+} catch (e) {
+setMensajeExitoAlert(null);
+setMensajeErrorAlert("No se pudo crear el Instituto");
+}
+//FIC: ocultamos el Loading.
+setLoading(false);
+},
+{/* FIC: Boton de Guardar. */}
+<LoadingButton
+color="primary"
+loadingPosition="start"
+startIcon={<SaveIcon />}
+variant="contained"
+type="submit"
+disabled={!!mensajeExitoAlert}
+loading={Loading}
+>
+<span>GUARDAR</span>
+</LoadingButton>
+Ahora si ubiquemos el control "<LoadingButton>" del botón "Guardar" y
+agreguemos la propiedad "loading" y le asignamos el estado actual (valor) de
+nuestro "useState" llamado "Loading". Dependiendo de este valor que estamos
+cambiando (activando y desactivando) en el evento "onSubmit" pues es como se
+estará mostrando u ocultando el efecto "loading" del este botón que ya lo trae
+como parte de sus características o funciones.
+•
+Guarde los cambios y ejecute.•
+Valide que el indicador (efecto) loading se muestra y oculta cada que hacen
+click en el botón "Guardar" y en base al inicio y fin de la lógica de los procesos
+que ejecuta  independientemente de un resultado de éxito o error.
+◦
+//FIC: Material
+import { Dialog, DialogContent, DialogTitle, Typography, TextField,
+DialogActions, Box, Alert, FormControlLabel, Checkbox } from
+"@mui/material";
+Cambiar el control de <TextField>  de "Matriz" por otro mas
+adecuado como "<Checkbox>".
+2.
+importar la clase "FormControlLabel" y "CheckBox" de "mui/material".•
+<FormControlLabel
+control={
+<Checkbox
+checked={formik.values.Matriz}
+onChange={formik.handleChange}
+name="Actual"
+color="primary";
+disabled={!!mensajeExitoAlert}
+/>
+}
+label="Matriz"
+/>
+initialValues: {
+IdInstitutoOK: "",
+IdInstitutoBK: "",
+DesInstituto: "",
+Alias: "",
+/* Matriz: "", */
+Matriz: false,
+IdTipoGiroOK: "",
+IdInstitutoSupOK: "",
+},
+Ubicar el control "<TextField>" del campo "Matriz" y ponlo entre comentarios
+({/*deshabilitalo*/}). Una linea mas abajo pero en la misma ubicación  y agregamos
+el siguiente  control "<FormControlLabel>" el cual contendrá una
+etiqueta/propiedad "label" a la cual le asignaremos el nombre "Matriz". Dentro de
+este mismo control agregaremos un control mas de tipo "<Checkbox>" con
+algunas propiedades básicas y con el evento "onChange", para poder controlar el
+marcado o desmarcado de esta casilla de verificación.
+•
+Importante mencionar que el control "<Checkbox>", para mostrar la "palomita"
+☑ requiere recibir un valor de "true" y no una "S" y para desmarcar requiere recibir
+un "false" y no una "N". Por este motivo necesitamos ir al apartado "initialValues"
+de la estructura de "Formik" y a la propiedad "Matriz" le asignamos un valor inicial
+de "false" en vez de "" (vació).
+•
+//FIC: mutar los valores (true o false) de Matriz.
+values.Matriz == true ? (values.Matriz = "S") : (values.Matriz = "N");
+//FIC: Extraer los datos de los campos de
+//la ventana modal que ya tiene Formik.
+const Institute = InstituteValues(values);
+validationSchema: Yup.object({
+IdInstitutoOK: Yup.string().required("Campo requerido"),
+IdInstitutoBK: Yup.string().required("Campo requerido"),
+DesInstituto: Yup.string().required("Campo requerido"),
+Alias: Yup.string().required("Campo requerido"),
+/*Matriz: Yup.string()
+.required("Campo requerido"),
+.max(1, 'Solo se permite una letra')
+.matches(/^[SN]$/, 'Solo se permite un caracter S/N'), */
+Matriz: Yup.boolean()
+.required("Campo requerido"),
+IdTipoGiroOK: Yup.string()
+.required("Campo requerido")
+Despues de haber hecho el cambio anterior, aun mas importante es recordar que
+en la base de datos este campo de "Matriz" no recibe un "true" o un "false", lo que
+recibe es una "S" o una "N". Por esta razon en el evento "onSubmit", antes de hacer
+el llamado a la extracción de los campos de la ventana modal, tendremos que
+mutar (cambiar) el valor de "true" por una "S" y en caso de ser un "false" cambiarlo
+por una "N".
+•
+Por ultimo, aqui mismo en estructura de "Formik" pero en el apartado de
+"validationsSchema" debemos:
+•
+cambiar el tipo de dato  "Yup.string()" que recibe la propiedad "Matriz" por
+"Yup.boolean()"
+◦
+tambien ya no requerimos las validaciones que restringen que solo sea un
+carácter el que pudiera capturar el usuario
+◦
+tampoco se requiere la restricción de que este carácter fuera solo una "S" o una
+"N" mayúscula.
+◦
+incluso podríamos quitar tambien la restricción de que es un campo requerido,
+porque por default su valor inicial indicamos en "initialValues" que sea "false" y
+entonces aunque el usuario no haga click en este su valor seria "false". Sin
+embargo si dejare esta restricción.
+◦
+.matches(/^[a-zA-Z0-9-]+$/, 'Solo se permiten caracteres alfanuméricos y el
+simbolo "-"'),
+IdInstitutoSupOK: Yup.string(),
+}),
+Guarda los cambios y Ejecuta la aplicación.•
+Valida que en la ventana modal aparezca el "Checkbox" en vez del "TextField".◦
+Valida que se pueda marcar y desmarcar.◦
+Valida que todo siga funcionando correctamente:◦
+inserta un nuevo Instituto que <<SI>> sea matriz▪
+y otro donde <<NO>> sea matriz▪
+y verifica que en la base de datos se haya guardado en la propiedad
+"Matriz" de cada documento de la colección "cat_institutos" una "S" o una
+"N" segun corresponda.
+▪
+
+
+//FIC: Material
+import { Dialog, DialogContent, DialogTitle, Typography, TextField,
+DialogActions, Box, Alert,
+FormControlLabel, Checkbox, InputLabel, Select, MenuItem, FormHelperText }
+from "@mui/material";
+Cambiar el control de <TextField>  de "IdTipoGiroOK" por otro mas
+adecuado como "<Select>".
+3.
+importar la clase "InputLabel", "Select", "MenuItem" y "FormHelperText" de
+"mui/material".
+•
+Ubicar el control "<TextField>" del campo "IdTipoGiroOK" y ponlo entre
+comentarios ({/*deshabilitalo*/}).
+•
+Una linea mas abajo pero en la misma ubicación agregamos el siguiente  control "
+<InputLabel>" con el titulo "Selecciona una opción".
+•
+Despues agregamos el control "<Select>" con varias propiedades básicas
+importantes  y dos eventos indispensables "onChange" y "onBlur".
+•
+<Select
+value={formik.values.IdTipoGiroOK}
+label="Selecciona una opción"
+onChange={formik.handleChange}
+name="IdTipoGiroOK" //FIC: Asegúrate que coincida con el nombre del campo
+onBlur={formik.handleBlur}
+disabled={!!mensajeExitoAlert}
+>
+{InstitutesValuesLabel.map((tipoGiro) => {
+return (
+<MenuItem
+value={`IdTipoGiros-${tipoGiro.IdValorOK}`}
+key={tipoGiro.Valor}
+>
+{tipoGiro.Valor}
+</MenuItem>
+);
+})}
+</Select>
+dentro de este <Select> agregamos un ciclo "map" el cual recibirá una fuente
+de datos con la lista de todos los "Tipos de Giros" que previamente deben estar
+registrados en la colección "cat_etiquetas". La fuente de datos que recorrerá el
+"map" sera un "useState" al cual llamaremos "InstitutesValuesLabel" y su estado
+(valor) inicial sera un arreglo vació ([]). Esto lo definiremos mas adelante.
+◦
+dentro del "map" agregamos el control "<MenuItem>" con las propiedades
+"Value" y "Key", el cual conforme el ciclo "map" vaya recorriendo la fuente de
+datos se va ir insertando un elemento en este "Menú" con las descripciones de
+los "Giros", para que sean desplegadas al usuario cuando realice un click en
+este control y seleccione alguna de las opciones.
+◦
+De manera interna Cualquier opción elegida vendrá acompañada en su "item"
+(estructura) el valor de "IdTipoGiroOK", que es en realidad el que tomara
+"Formik", para seguirlo enviando al método de extracción que ya conocemos
+antes de enviarlo a la API que inserta el Instituto.
+◦
+Con respecto al apartado "initialValues" de la estructura de "Formik", la propiedad
+"IdTipoGiroOK"  seguirá recibiendo un "string()" aun cuando este ya no se capture
+solo se seleccione de la lista, por esta razon aqui todo queda igual.
+•
+const [InstitutesValuesLabel, setInstitutesValuesLabel] = useState([]);
+//FIC: en cuanto se abre la modal llama el metodo
+//que ejecuta la API que trae todas las etiquetas de la BD.
+useEffect(() => {
+getDataSelectInstitutesType();
+}, []);
+//FIC: Ejecutamos la API que obtiene todas las etiquetas
+//y filtramos solo la etiqueta de Tipos Giros de Institutos
+//para que los ID y Nombres se agreguen como items en el
+//control <Select> del campo IdTipoGiroOK en la Modal.
+async function getDataSelectInstitutesType() {
+try {
+const Labels = await GetAllLabels();
+const InstitutesTypes = Labels.find(
+(label) => label.IdEtiquetaOK === "IdTipoGiros"
+);
+setInstitutesValuesLabel(InstitutesTypes.valores);
+Despues de haber hecho el cambio anterior, recordemos que falta programar la
+fuente de datos que recorrerá el "map" y tambien recordemos que en la base de
+datos este campo de "IdTipoGiroOK" no recibe la descripcion o nombre del "Tipo
+de Giro", lo que recibe es un ID y este se tomara del campo concatenar
+"IdEtiquetaOK" de la colección de "cat_etiquetas" mas un guion medio ("-") mas
+"IdValorOK" del subdocumento de "valores".
+•
+Para lograr esto debemos entonces hacer varias cosas:•
+creamos en la zona de "useState" uno llamado "InstitutesValuesLabel" donde su
+estado (valor) inicial sera un arreglo vació ([]).
+◦
+crear una función llamada "getDataSelectInstitutesType" la cual mandara llamar
+el método "GetAllLabels()" que ejecuta la  API "GetAllLabels" la cual extrae
+todas las etiquetas de la colección de "cat_etiquetas".
+•
+despues de obtener todas las "etiquetas", debemos recorrer este arreglo, para
+encontrar el documento cuya atributo "IdEtiquetaOK" sea igual a "IdTipoGiros",
+para poder obtener de del subdocumento "valores" con los "items" en donde
+cada "IdValoreOK" corresponde a "IdTipoGiroOK" y cada "valor" corresponde a
+la "descripción" o "nombre" del "Tipo de Giro".
+•
+Importante tambien crear un useEffect que al abrir la modal mande llamar el
+método anterior "getDataSelectInstitutesType", para que a sus vez llame el
+método que ejecuta la API que nos regresara todas las etiquetas que
+actualmente existen en la base de datos.
+•
+} catch (e) {
+console.error("Error al obtener Etiquetas para Tipos Giros de Institutos:",
+e);
+}
+}
+//FIC: Services
+import { GetAllLabels } from
+"../../../labels/services/remote/get/GetAllLabels";
+//FIC: React
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+export function GetAllLabels() {
+return new Promise((resolve, reject) => {
+//FIC: URL = http://localhost:8080/api/pwa/labels
+//axios.get("http://localhost:8080/api/pwa/labels")
+axios.get(import.meta.env.VITE_CAT_ETIQUETAS_URL)
+.then((response) => {
+const data = response.data;
+//console.log("getAllLabels()", data);
+if (!data.success) {
+Por ultimo, es necesario programar la lógica del método "GetAllLabels()" que se
+ejecuta como ya vimos en la función "getDataSelectInstitutes()". Para lograr esto
+haremos lo siguiente:
+•
+en este mismo archivo "AddInstitutesModal.jsx", en donde hemos estado
+realizando los cambios de una vez importamos en la zona de "servicios" el
+método "GetAllLabels" desde el archivo "../get/GetAllLabels" el cual vamos a
+crear en el siguiente paso.
+◦
+ahora en la zona de "React" importamos el "useEffect".•
+Dentro del directorio "../src/security/labels" creamos los siguientes folders:•
+"/labels"◦
+"/services"▪
+"/remote"•
+"/get"◦
+dentro del directorio "../labels/services/remote/get" creamos el archivo
+"GetAllLabels.jsx" con el siguiente código:
+•
+reject(data); //FIC: Rechaza la promesa con la respuesta si no fue exitosa
+} else if (data.data.length === 0) {
+console.info(" 🛈  <<NO>> se encontraron documentos <<cat_etiquetas>>");
+resolve([]);
+} else if (data.success) {
+const labels = data.data[0].dataRes;
+console.log("Coleccion: <<cat_etiquetas>>", labels);
+resolve(JSON.parse(JSON.stringify(labels))); // Resuelve la promesa y hace
+una copia profunda
+}
+})
+.catch((error) => {
+console.error("<<ERROR>> en API <<GetAllLabels>>", error);
+reject(error); // Rechaza la promesa en caso de error
+});
+});
+}
+Guarda los cambios y Ejecuta la aplicación.•
+Valida que en la ventana modal aparezca el "Select" en vez del "TextField".◦
+Valida que se carguen y desplieguen todos los "Tipos de Giro" que tienes en tu
+colección de "cat_etiquetas".
+◦
+Valida que todo siga funcionando correctamente:◦
+inserta un nuevo Instituto seleccionando diferentes "Tipos de Giro".▪
+y verifica que en la base de datos se haya guardado en la propiedad
+"IdTipoGiroOK" de cada documento de la colección "cat_institutos" la
+concatenación de "IdTipoGiros-" mas el Id del "Tipo de Giro" seleccionado
+en la modal, ejemplo: "IdTipoGiros-IdIndustrial".
+▪
+
+
+

@@ -1,0 +1,129 @@
+4.2 Objetos literales e interfaces
+const persona = {
+nombre: 'Martha',
+edad: 30,
+direccion: {
+pais: 'Mexico',
+estado: 'Nayarit',
+ciudad: 'Tepic',
+direccion: 'Conocido No. 533'
+}
+};
+console.log("JSON Person:", JSON.stringify(person) )
+return (
+<div>
+<h3>Objetos Literales</h3>
+<code>
+<pre>
+{/*JSON.stringify(persona)*/}
+{JSON.stringify(persona)}
+</pre>
+</code>
+</div>
+)
+Crear nuevo archivo llamado "MyObjects.jsx" en "/src/methods".1.
+Creamos la estructura base de la función principal enviando al navegador el titulo de
+"Programa de Objetos Literales".
+2.
+En el archivo "main.jsx" mandamos llamar "<MyObjects/>".3.
+Crear el objeto  "persona" con los siguientes atributos.4.
+Retornar el objeto para que se visualice en pantalla y consola.5.
+Hasta este momento deberíamos de tener el código como sigue. No olvides guardar
+y ejecutar.
+6.
+function MyObjects() {
+//FIC: Create Person Object
+const person = {
+nombre: 'Frank',
+edad: 48,
+direccion: {
+pais: 'Mexico',
+estado: 'Nayarit',
+ciudad: 'Tepic',
+direccion: 'Conocido No. 533'
+}
+};
+console.log("JSON Person:", JSON.stringify(person, null, 2))
+return (
+<>
+<div>
+<h1>
+Programa de Objectos Literales
+</h1>
+<h2>
+<code>
+<pre>
+{/*JSON.stringify(persona)*/}
+{JSON.stringify(person, null, 2)}
+</pre>
+</code>
+</h2>
+</div>
+</>
+);
+};
+export default MyObjects;
+AQUI YA TERMINO ESTA NOTA
+EL CODIGO SIGUIENTE YA NO SE APLICA YA QUE TODO TIENE QUE VER CON EL
+TIPADO DE DATOS
+LO DEJO PARA QUE VEAN TODO EL CODIGO QUE SE AHORRA
+Ahora crearemos las interface la cual servirá para indicar como debe estar tipado el
+objeto.
+ESTA ES LA INTERFACE DE TYPESCRIPT QUE YA NO SE DEBE CREAR PARA
+JAVASCRIPT
+interface Persona {
+nombreCompleto: string,
+edad: number,
+direccion: {
+pais: string,
+estado: string,
+ciudad: string,
+calle: string,
+numero: number
+}
+}
+En el objeto "persona" le indicamos que haga referencia a la interface "Persona".
+Como pueden darse cuenta en el momento en que al objeto le asignamos su interface
+marco los siguientes errores los cuales puedes visualizar al posicionar el puntero del
+mouse encima del error:
+Ahora corregimos el nombre de la calle e indicara error en dirección porque falta el
+agregar el atributo numero.
+El "nombre" no existe porque en la interface lo llamamos "nombreCompleto".•
+La "direccion" no existe porque en la interface la llamamos "calle" y "numero".•
+Ahora agregamos el atributo "numero" con valor de cadena, para que vean el error que se
+producira, ya que en la interfaz el "numero" esta definido de tipo "number" y no de tipo
+"string".
+
+Corrige el error y deja el valor del "numero" como numero. Ahora te marcara error en el
+atributo "nombre" ya que en la interfaz no existe, en cambio hay un atributo llamado
+"nombreCompleto". Cámbialo en en el objeto.
+Guarde los cambios y ejecute.
+Ahora crearemos la interface de "Dirección" para integrar de una mejor manera la interface
+de "Persona".
+//FIC: para indicar como luciran mis objetos
+//Las interfaces no son ni sirven para crear instancias de objetos.
+//se utilizan para validar
+interface Persona {
+nombreCompleto: string,
+edad: number,
+direccion: Direccion
+/*direccion: {
+pais: string,
+estado: string,
+ciudad: string,
+calle: string,
+numero: number
+}*/
+}
+interface Direccion { interface Direccion {
+pais: string, pais: string,
+estado: string, estado: string,
+ciudad: string, ciudad: string,
+calle: string, alle: string,
+numero: number numero: number
+}
+Importante recordar que las interfaces no sirven para crear instancias de objetos, solo se
+utilizan y sirven para agregar reglas de validación a los objetos.
+const frank = new Persona(); //error
+Guarde los cambios y ejecute para verificar que la aplicación siga mostrando la misma
+información en pantalla.

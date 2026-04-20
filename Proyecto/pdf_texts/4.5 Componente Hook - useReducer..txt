@@ -1,0 +1,515 @@
+4.5 Componente Hook - useReducer
+💡  Antes de iniciar es importante instalar bootstrap en la terminal con el siguiente
+comando.
+npm i bootstrap@latest
+Ahora abrimos el "index.html" de la aplicación y dentro de "head" agregamos la
+importación de "Bootstrap" para todo el proyecto.
+<!-- Bootstrap CSS -->
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.cs
+s" rel="stylesheet">
+A partir de este momento ya podemos utilizar las clases de diseño de Bootstrap en cada
+uno de los controles con el atributo "className".
+//FIC: Login.jsx
+export const Login = () => {
+return (
+<>
+<h3>Login</h3>
+</>
+)
+}
+El "useReducer" es una alternativa al "useState" cuando se requiere tener  un estado
+mas complejo, es decir  que pueda cambiar de diferentes maneras . Es muy parecido
+al concepto de Redux, no son iguales, pero funcionan casi de la misma forma.
+1.
+En el directorio "components" creamos un nuevo componente llamado "Login.jsx"
+e insertamos el código base de la función "export".
+a.
+Después vayan al código de la aplicación "Main.jsx" y deshabiliten o borren el
+"import" actual y agreguen el "import" del componente "Login". En el código del
+"return" deben deshabilitar o borrar el llamado del objeto anterior y agreguen el
+llamado del componente "Login".
+b.
+//FIC; Main,jsx"
+import {Login} from './components/Login';
+createRoot(document.getElementById('root')).render(
+<StrictMode>
+<Login />
+</StrictMode>,
+);
+export const Login = () => {
+return (
+<>
+<h3>Login</h3>
+<div className="alert alert-primary">
+Validando Información...
+</div>
+<div className="alert alert-danger">
+No Autenticado...
+</div>
+<div className="alert alert-success">
+Autenticado...
+</div>
+<button
+className="btn btn-primary"
+>
+Login
+</button>
+&nbps;
+&nbps;
+<button
+Ahora regresemos al componente de "Login.jsx" que acaban de crear y dentro del
+"return" creamos tres alertas:
+2.
+"Validando Información",a.
+"No Autenticado",b.
+"Autenticado".c.
+También creamos dos botones:3.
+"Login"a.
+"Logout".b.
+className="btn btn-danger"
+>
+Logout
+</button>
+</>
+)
+}
+import { useReducer } from "react";
+Guarden todos los cambios, ejecuten y validen la salida en el navegador.5.
+Importe el "useReducer" de React, para que no marque error cuando lo declaremos.4.
+Declaramos el "useReducer" dentro del componente "Login" antes del "return".5.
+recibe tres parámetros:a.
+"reducer", que es una función para retornar un nuevo estado.i.
+"initialState", es el estado inicial.ii.
+"init", es una función inicializadora (en este caso lo eliminamos  ya que no sera
+necesario.
+iii.
+y retorna dos valores:b.
+"state", el cual proporciona el nuevo estado.
+"dispatch", el cual indica las acciones a realizar.
+i.
+export const Login = () => {
+const [state, dispatch] = useReducer(authReducer, initialState);
+return (
+<>
+...
+<>
+);
+};
+import { useEffect, useReducer } from "react";
+//FIC: Estado inicial
+const initialState = {
+validando: true,
+token: null,
+username: '',
+nombre: ''
+};
+//FIC: Export Function.
+export const Login = () => {
+...
+};
+Con respecto al parámetro "initialState", debajo de los "import" y antes del "export"
+del componente "Login" creamos el objeto literal de "initialState" con las siguientes
+propiedades:
+6.
+"validando", indicara el estado inicial por lo tanto se establece en "true". Es decir,
+en cuanto se cargue estará validando en "true".
+a.
+"token",  nos servirá para simular si esta o no autenticado. Si tiene algo indicara
+que si lo esta, si no tiene nada entonces no esta autenticado.
+b.
+"username", inicialmente estará vacío o como null.c.
+"nombre",  inicialmente estará vacío o como null.d.
+Con respecto al parámetro "reducer", debajo del objeto "initialState" y antes del
+componente "Login" creamos la función "authReducer" con las siguientes
+características:
+7.
+también debe retornar una acción, la cual se tendrá que definir.a.
+//FIC: Reducer
+const authReducer = (state, action) => {
+switch (action.type) {
+case 'logout':
+return {
+validando: false,
+token: null,
+username: '',
+nombre: ''
+};
+default:
+return state;
+}
+};
+export const Login = () => {
+...
+};
+Ahora lo que haremos es programar las acciones de "authReducer",b.
+esto generalmente se hace con un "switch" sobre el tipo de acción
+("action.type"), para la toma de decisiones.
+i.
+importante recordar que lo que debe retornar la acción del reducer es un
+objeto tipo "initialState".
+ii.
+Hasta este punto el programa debe seguir ejecutandose igual que antes.8.
+pero lo importante es validar que no haya errores por el "useReducer" que
+agregamos, principalmente con alguno de sus parametros de entrada o de salida.
+a.
+Guardamos los cambios, ejecutamos y revisamos que no marque ningún error en
+la terminal.
+b.
+Definir la lógica del componente "Login" para poder aplicar y ver la utilidad del
+"reducer" en base a su estados y acciones. Para esto necesitamos utilizar un hook
+useEffect en React se usa para manejar efectos secundarios en los componentes
+funcionales.
+9.
+Un efecto secundario puede ser, por ejemplo:a.
+Llamadas a una APIi.
+Suscripciones a eventosii.
+Temporizadores (setTimeout, setInterval)iii.
+Manipulación del DOMiv.
+Primero agregamos el "import" de "useEffect".b.
+Segundo, hay que agregar un "useEffect" esto para poder simular que cuando el
+componente se monta al cargar la página (useEffect(() => { ... }, [ ]);), React
+ejecuta el código dentro de useEffect el cual ejecuta un proceso de validación
+de la información sobre la autenticación del usuario y pueda verse por ejemplo
+durante 2.5 (2500) segundos  el "<div>" que dice "Validando Información", antes
+de que se ejecuta un dispatch({ type: 'logout' }) para cambiar el estado de
+validando: true a false. Esto provoca un re-render y muestra la nueva UI sin
+la alerta de "Validando Información..."
+c.
+Tercero,  condicionar y reestructurar el despliegue de las alertas ("<div>"), para
+que dependiendo del "state.validation" muestre estos mensajes. Empezando
+precisamente por el de "Validando Información".
+d.
+import { useReducer, useEffect} from "react";
+...
+...
+export const Login = () => {
+const [state, dispatch] = useReducer(authReducer, initialState)
+//FIC: useEffect
+useEffect(() => {
+setTimeout(() => {
+dispatch({type:'logout'})
+}, 2500);
+}, []);
+//FIC: si se agregara una dependencia
+if (state.validando) {
+return (
+<>
+<h3>Login</h3>
+<div className="ficAlertInfo_Div">
+Validando Información...
+</div>
+</>
+)
+}
+return (
+<>
+Sacamos del "return" el mensaje "Validando Información" y lo metemos
+dentro de la condición "if (state.validando) { ... }"
+i.
+Ahora condicionamos el despliegue (visualización) de las otras dos alertas que
+siguen estando dentro del "return"  "Autenticado..." y "No Autenticado...", para
+esto en los valores que actualmente retorna o desestructura el "useReducer"
+del componente "Login", a través de "state", hay que tomar en cuenta  ahora
+el valor de "state.token", para simular y validar que si esta propiedad no es
+nula o vacía, es decir si trae información (un token) el usuario si se pudo
+autenticar y en caso de que si sea nulo o vació indicar que no se pudo
+autenticar. La salida esperada en el navegador es el despliegue de la alerta de
+"No Autenticado..." ya que recordemos que los valores predeterminados en el
+objeto "initialState" el token es igual a "null". No olvides guardar los cambios y
+ejecutar en caso de que aun no lo este.
+ii.
+Cuarto, no olvides guardar los cambios y ejecutar en caso de que aun no lo este.e.
+<h3>Login</h3>
+{!state.token ? (
+<div className="alert alert-danger">
+No Autenticado...
+</div>
+) : (
+<div className="alert alert-success">
+Autenticado como {state.username}
+</div>
+)}
+<button
+className="btn btn-primary"
+>
+Login
+</button>
+&nbsp;&nbsp;
+<button
+className="btn btn-danger"
+>
+Logout
+</button>
+</>
+)
+}
+
+return (
+<>
+<h3>Login</h3>
+{!state.token ? (
+<div className="alert alert-danger">
+No Autenticado...
+</div>
+) : (
+<div className="alert alert-success">
+Autenticado como {state.username}
+</div>
+)}
+{
+( state.token )
+? (
+<button
+className="btn btn-primary"
+>
+Login
+</button>
+)
+:
+(
+<button
+className="btn btn-danger"
+>
+Logout
+</button>
+)
+}
+</>
+Reestructurar la lógica de los botones.10.
+de igual manera en base al valor de "state.token", para simular y validar que si no
+se encuentra autenticado solo muestre el botón de "Login" y en caso de si estar
+autenticado solo mostrar el botón de "Logout". 
+a.
+La salida esperada en el navegador es el despliegue de la alerta de "No
+Autenticado..." y que solo muestre el botón de "Login", ya que recordemos que
+los valores predeterminados en el objeto "initialState" el token es igual a "null".
+b.
+elimina los espacios "&nbsp;&nbsp; " entre los dos botones.c.
+No olvides guardar los cambios y ejecutar en caso de que aun no lo este.d.
+);
+}
+//FIC: Reducer
+const authReducer = (state, action) => {
+switch (action.type) {
+case 'logout':
+return {
+validando: false,
+token: null,
+username: '',
+nombre: ''
+};
+break;
+case 'login':
+const {nombre, username} = action.payload;
+return {
+validando: false,
+token: 'MITOKEN1234567890',
+username,
+nombre,
+};
+Ahora, necesitamos generar una nueva acción en "authReducer" agregando una
+nueva opción en el "switch (action.type)" para "login".
+11.
+break;
+default:
+return state;
+break;
+}
+};
+const login = () => {
+dispatch({
+type: 'login',
+payload: {
+username: 'Dr.FIC',
+nombre: 'Frank'
+}
+})
+}
+: (
+<button
+name="ficLogin_Button"
+className="btn btn-primary"
+onClick={ login }
+>
+Login
+</button>
+)
+Ahora, necesitamos crear un método llamado "login" dentro del componente "Login"
+debajo de método "useEffect", en el cual le asignemos los valores del usuario que
+vamos a simular que desea autenticarse.
+12.
+Ahora necesitamos mandar llamar el método "login" desde el botón de "Login"
+agregando su evento "onClick", para que al ser accionado por el usuario se detone el
+llamado de este método y se haga la asignación de la simulación del usuario que
+intenta autenticarse y haga el proceso de ejecución de la acción de "login". No olvide
+guardar los cambios, ejecutar y validar su despliegue en el navegador haciendo click
+en el botón de "Login" para que se accione lo anteriormente comentado y
+programado. La salida esperada despues del accionar el evento "onClick" debera
+mostrar la alerta "Autenticado como: Frank" y visualizar solo el botón de "Logout".
+12.
+¿Que es lo que faltaría hacer una vez que el usuario ya esta autenticado?,13.
+si ustedes hacen click en el botón "Logout" no se accionara nada por tal motivo el
+usuario no podría cerrar su sesión.
+a.
+Para poder lograr esto necesitamos crear un nuevo método parecido al de "login"
+pero ahora lo llamaremos "logout". Recordemos que este método no necesita de
+un "payload", solo del tipo "logout".
+b.
+Después de crear este método hay que mandarlo llamar desde el evento "onClick"
+del botón "Logout".
+c.
+//FIC: logout
+const logout = () => {
+dispatch({
+type: 'logout',
+payload: {
+username: '',
+nombre: ''
+}
+})
+};
+return (
+<>
+<h3>Login</h3>
+{!state.token ? (
+<div className="alert alert-danger">
+No Autenticado...
+</div>
+) : (
+<div className="alert alert-success">
+Autenticado como {state.username}
+</div>
+)}
+{
+( !state.token )
+? (
+<button
+className="btn btn-primary"
+onClick={ login }
+>
+Login
+</button>
+)
+:
+(
+<button
+className="btn btn-danger"
+No olvides guardar, ejecutar y validar su despliegue haciendo click en el botón
+"Logout" después de haberte autenticado. La salida esperada es que vuelvas a ver
+la alerta de "No Autenticado..." y el botón de "Login".
+d.
+onClick={ logout }
+>
+Logout
+</button>
+)
+}
+</>
+);
+Por ultimo dejo el codigo completo.
+import { useReducer, useEffect} from "react";
+//FIC: Estado inicial
+const initialState = {
+validando: true,
+token: null,
+username: '',
+nombre: ''
+};
+//FIC: Reducer
+const authReducer = (state, action) => {
+switch (action.type) {
+case 'logout':
+return {
+validando: false,
+token: null,
+username: '',
+nombre: ''
+};
+break;
+case 'login':
+const {nombre, username} = action.payload;
+return {
+validando: false,
+token: 'MITOKEN1234567890',
+username,
+nombre,
+};
+break;
+default:
+return state;
+break;
+}
+};
+export const Login = () => {
+const [state, dispatch] = useReducer(authReducer, initialState);
+//FIC: useEffect
+useEffect(() => {
+setTimeout(() => {
+dispatch({ type: 'logout' });
+}, 2500);
+}, []);
+//FIC: condicion para validar el estado
+if (state.validando) {
+return (
+<>
+<h3>Login</h3>
+<div className="alert alert-primary">
+Validando Información...
+</div>
+</>
+);
+};
+const login = () => {
+dispatch({
+type: 'login',
+payload: {
+username: 'Dr.FIC',
+nombre: 'Frank'
+}
+})
+};
+const logout = () => {
+dispatch({
+type: 'logout',
+payload: {
+username: '',
+nombre: ''
+}
+})
+};
+return (
+<>
+<h3>Login</h3>
+{!state.token ? (
+<div className="alert alert-danger">
+No Autenticado...
+</div>
+) : (
+<div className="alert alert-success">
+Autenticado como {state.username}
+</div>
+)}
+{
+( !state.token )
+? (
+<button
+className="btn btn-primary"
+onClick={ login }
+>
+Login
+</button>
+)
+:
+(
+<button
+className="btn btn-danger"
+onClick={ logout }
+>
+Logout
+</button>
+)
+}
+</>
+);
+};

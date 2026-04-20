@@ -1,0 +1,291 @@
+5.1 Crear la estructura y configuración
+base del proyecto.
+En esta nota haremos un REST API con las siguientes tecnologías y herramientas:
+A continuación mostraremos de manera breve una reseña de cada uno de estos módulos:
+Node JS: es un entorno de ejecución multiplataforma de JavaScript que permite utilizar en
+el servidor o back-end las bondades de este lenguaje de programación típicamente
+asociado al front-end.
+Express: es un framework de NodeJS que nos permitirá ahorrarnos muchas líneas de
+código para crear nuestro servidor y por consiguiente nuestros servicios web API.
+Morgan: es una herramienta para desarrolladores que nos permite ver en consola las
+peticiones HTTP que realicen a nuestros servicios API. 
+Nodemon: de manera similar a Morgan es una herramienta de desarrolladores que nos
+permite mantener una ejecución de scripts, por ejemplo levantar un servidor, sin necesidad
+de ejecutándolo cada vez que hagamos un cambio, para que se entienda más fácilmente
+hagamos una analogía: es como aquella herramienta que hace que cuando escribes tu
+HTML y CSS y guardas, se refresque la página y así te evitas estas actualizándola
+manualmente cada vez.
+Swagger: para documentar y ejecutar (consumir) las API's.
+Babel: este modulo ayuda a compilar código de JavaScript ejecutar lo mas nuevo pero
+tambien poder trabajar con código o funciones anteriores.
+Node JS•
+Express•
+Morgan•
+Nodemon•
+Babel,•
+CORS,•
+Mongoose•
+Swagger.•
+CORS: Intercambio de Recursos de Origen Cruzado (CORS), es una característica de
+seguridad del navegador que restringe las solicitudes HTTP de origen cruzado que se
+inician desde secuencias de comandos que se ejecutan en el navegador. Si los recursos de
+la API REST reciben solicitudes HTTP complejas de varios orígenes, debe habilitar la
+compatibilidad con CORS.
+Mongoose: Mongoose es una librería para Node.js que nos permite escribir consultas
+para una base de datos de MongoDB, con características como validaciones, construcción
+de query's, middlewares, conversión de tipos y algunas otras, que enriquecen la
+funcionalidad de la base de datos. La parte central del uso de Mongoose está en la
+definición de un esquema donde se indica la configuración de los documentos para una
+colección de MongoDB. Y aunque MongoDB es una base de datos NoSQL, donde los
+documentos se almacenan sin un esquema predefinido, el uso de un esquema te permite
+normalizar tu información, sin sacrificar la flexibilidad. Además, hace que la transición de
+SQL a NoSQL, sea más sencilla.
+En el esquema mencionado especificamos los campos que pertenecen a un documento,
+validaciones y configuraciones especiales para su consulta. El esquema es, además, el lugar
+que nos permite enriquecer de funcionalidad de nuestros documentos de mongoose, ya
+sea vía la definición de campos virtuales, middlewares, métodos especiales para los
+objetos, entre otros.
+En palabras prácticas, Mongoose funciona como una capa adicional sobre MongoDB a
+través de la cuál se implementan y automatizan muchas de las tareas habituales de
+trabajar con una base de datos.
+Mongoose además, abre las puertas a una comunidad de plugins que puedes usar para
+automatizar tareas comunes, tales como el encriptado de información, paginación,
+consultas adicionales, y más.
+Instalación y configuración del entorno de desarrollo.
+Ahora empezaremos a armar el entorno.
+Dentro de su directorio de proyectos va a crear una carpeta con el nombre de su
+proyecto, por ejemplo: "AppRESTeCommerce" para un proyecto relacionado con una
+pagina de comercio electrónico o  "AppRESTeEducation" para un proyecto
+relacionado con un portal de  Instituciones educativas.
+1.
+Instalar node.js desde el siguiente enlace: https://nodejs.org/en/download/ para
+poder ejecutar comandos con NPM.
+2.
+npm init -y
+En proyecto Commerce.
+En proyecto Education solo cambiaria el valor de la etiqueta "name" : "appresteeducation"
+o segun el nombre que le hayan puesto a la carpeta del proyecto.
+Para instalar Windows Terminal de Microsoft Store solo es necesario buscarla y darle
+instalar.
+Abre la terminal de VS Code o la terminal de su preferencia como puede ser: cmd,
+powershell o windows terminal (Microsoft Store) etc.  y asegúrese de estar dentro del
+directorio que acaba de crear. Ejecute el siguiente comando, para que se cree el
+archivo "package.json"  con una configuración por defecto, en este archivo es donde
+se guardan todos los metadatos, paquetes y dependencias que tendrá su proyecto.
+3.
+4. Lo siguiente será instalar Mongoose Express, Dotenv, Cors, Morgan y Swagger lo
+hacemos ejecutando el siguiente comando.
+npm i mongoose express dotenv cors morgan swagger-jsdoc swagger-ui-express
+También sera necesario instalar el paquete hapi-boom para mostrar los mensajes de error
+de nuestra REST API
+npm i @hapi/boom
+nodemon: Ejecute el siguiente comando al que le hemos añadido el parámetro "D" para
+que se instale en el entorno "Development" y no en producción ya que no será necesario
+tenerlo allí.
+npm i nodemon -D
+Veamos ahora como quedó nuestro package.json.
+Una vez instalado nos percatamos que se ha creado una nueva carpeta llamada
+node_modules , conforme vayamos instalando más cosas éstas irán agregándose dentro.
+Ahora instalamos las dependencias de desarrollo como es nodemon y babel.5.
+babel: Este módulo tampoco es necesario que se manden a productivo es para apoyo en
+el desarrollo.
+npm install --save @babel/runtime
+npm install -g babel-cli
+npm install --save-dev @babel/plugin-transform-runtime
+npm install @babel/cli @babel/core @babel/node @babel/preset-env -D
+Configurando ambiente y estructura de desarrollo de API REST.
+code .
+- variables de entorno que utilizaremos mas adelante. Al final guarde los cambios "Ctrl +
+S"
+#FIC: Variables de entorno del Proyecto.
+A partir de este punto si es necesario abrir nuestra herramienta de desarrollo de VS
+Code en caso de que desde el principio no la hayan abierto para usar su terminal. Por
+lo tanto si estamos en cualquier otra terminal que no sea la de VS Code ejecutamos el
+siguiente comando "code ." ("punto") y esto abrirá la carpeta de nuestro proyecto en
+VS Code. 
+6.
+Ya estando dentro de VS Code en el panel izquierdo se encuentra el panel de
+directorios del proyecto, y lo que haremos ahora es ubicar el directorio principal de
+nuestro proyecto "AppRESTeCommerce" y crear dentro una carpeta llamada "src"
+la cual deberá contener toda la estructura de directorios que se vayan necesitando
+para el desarrollo de API's.
+•
+Dentro del directorio raíz del proyecto "AppRESTeCommerce" creamos el archivo
+".env" el contiene las variables de entorno mas importantes del proyecto como
+son: "HOST", "PORT" y "API_URL", aunque en el siguiente código de una vez vienen
+comentadas otras
+•
+HOST='localhost'
+PORT=3020
+API_URL=/api/v1
+#FIC: Conexion por IP fisica o publica
+#CONNECTION_STRING=mongodb://UserAdmin:patitofeo@190.200.2##.##:27017/?
+serverSelectionTimeoutMS=5000&connectTimeoutMS=10000&authSource=db_ecommerce
+&authMechanism=SCRAM-SHA-256
+#DB_USER='UserAdmin'
+#DB_PASSWORD='patitofeo'
+#DATABASE='db_ecommerce'
+import dotenv from 'dotenv';
+dotenv.config();
+export default {
+HOST: process.env.HOST || 'localhost',
+PORT: process.env.PORT || 3000,
+API_URL: process.env.API_URL || '/api/v1',
+//CONNECTION_STRING: process.env.CONNECTION_STRING ||
+'mongodb://localhost:27017/?
+serverSelectionTimeoutMS=5000&connectTimeoutMS=10000',
+//DATABASE: process.env.DATABASE || 'db_default',
+//DB_PASSWORD: process.env.DB_PASSWORD || 'admin',
+//DB_USER: process.env.DB_USER || 'admin',
+}
+Dentro del directorio "AppRESTeCommerce/src" creamos otra carpeta llamada
+"config" y dentro de esta carpeta creamos un archivo llamado "config.js". En este
+archivo vamos a importar la extensión "dotenv" para establecer la configuracion
+default del RESTful a través de la verificación de la  existencia de las variables de
+entorno en el archivo ".env", para en caso de que no existan se asignen los valores
+por default o en su defecto se tomen los valores especificados en ".env" lo cual es
+la mejor practica. Las variables principales que se verifican son: "HOST", "PORT" y
+"API_URL", aunque en el siguiente código de una vez vienen comentadas otras
+variables de entorno que utilizaremos mas adelante. Al final guarde los cambios
+"Ctrl + S".
+•
+import express from 'express';
+import morgan from 'morgan';
+import cors from 'cors';
+//FIC: imports Swagger
+//FIC: imports Routes
+//FIC: imports Middlewares
+//FIC: Config para variables de entorno
+import config from './config/config';
+//FIC: Declaramos la constante app igualandola a express
+const app = express();
+//FIC: Settings
+app.set('port', config.PORT);
+//FIC: Middlewares generales
+app.use(cors());
+app.use(morgan('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+//FIC: Routes
+const api = config.API_URL;
+app.get(`${api}`, (req,res)=>{
+res.send(
+`<h1>RESTful running in root</h1> <p> eCommerce: <b>${api}/api-docs</b> for
+more information.</p>`
+);
+})
+app.get('/DrFIC', (req,res)=>{
+res.send(
+`<h1>RESTful running in DrFIC</h1> <p> eCommerce: <b>${api}/api-docs</b> for
+more information.</p>`
+);
+})
+// Routes
+Ahora vamos a crear la aplicacion principal dentro del directorio
+"AppRESTeCommerce/src" o "AppRESTeEducation/src" segun sea el caso. Por lo
+tanto creamos un archivo llamado "app.js" y es aqui donde empezaremos a
+realizar los imports para llamar todas las extensiones requeridas para poder utilizar
+los servicios y funciones de la plataforma base de nuestro RESTful como son
+"express", "morgan" y "cors", asi como importar la configuracion principal de las
+variables de entorno o en su defecto la que este por default. Aparte de asignarle
+esta configuracion a la aplicacion, tambien indicaremos cual sera la API
+•
+default o inicial que nos indique cuando este servidor RESTful se esta ejecutando.
+Al final guarde los cambios "Ctrl + S".
+•
+// Swagger Docs
+// Middleware para el manejo de errores
+// Export App
+export default app;
+import app from './app';
+import config from './config/config';
+app.listen(app.get('port'));
+console.log(
+`Server is running on: http://${config.HOST}:${app.get('port')}${
+config.API_URL
+}`
+);
+{
+"plugins": ["@babel/plugin-transform-runtime"],
+"presets": ["@babel/preset-env"]
+}
+"scripts": {
+"babel-node": "babel-node",
+"dev": "nodemon --exec npm run babel-node -- src/index.js",
+"build": "babel src --out-dir dist",
+La aplicación no podrá ejecutarse si no la mandamos llamar desde el back-end de
+la pagina principal. Por lo tanto, vamos a crear un archivo dentro del directorio
+"AppRESTeCommerce/src" llamado "index.js" y agregamos la siguientes lineas de
+código que llamaran la aplicación  para ejecutar toda la configuración comentada
+en el punto anterior y al mismo tiempo se prepara para escuchar cualquier petición
+o acción que suceda. Al final guarde los cambios "Ctrl + S".
+•
+Ahora antes de poder ejecutar nuestro RESTful necesitamos terminar de configurar
+Babel para poder contar con su funcionalidad en el proyecto. Dentro del directorio
+"AppRESTeCommerce/src" cree un nuevo archivo llamado ".babelrc" y agregamos
+el siguiente código. Al finalizar presione "Crtl + S" para guardar los cambios.
+•
+Continuando con la configuracion de Babel lo que haremos ahora es abrir el
+código del archivo "package.json" y vamos agregar dentro del bloque de "scripts"
+las siguientes dos lineas de código, las cuales nos permitirán poder ejecutar
+nuestra aplicacion RESTful bajo el soporte de la funcionalidad de Babel, asi como
+llamar la pagina principal "index.js" la cual previamente ya se encuentra
+configurada por default lineas arriba en "main": "index.js". Importante dejar solo
+estas lineas de código cualquier otra que ya existiera debemos eliminarla. Al
+finalizar guarde los cambios "Ctrl + S".
+•
+"start": "node dist/index.js"
+},
+{
+"name": "apprestecommerce",
+"version": "1.0.0",
+"main": "index.js",
+"scripts": {
+"babel-node": "babel-node",
+"dev": "nodemon --exec npm run babel-node -- src/index.js",
+"build": "babel src --out-dir dist",
+"start": "node dist/index.js"
+},
+"keywords": [],
+"author": "",
+"license": "ISC",
+"description": "",
+"dependencies": {
+"@babel/runtime": "^7.25.7",
+"@hapi/boom": "^10.0.1",
+"cors": "^2.8.5",
+"dotenv": "^16.4.5",
+"express": "^4.21.0",
+"mongoose": "^8.7.0",
+"morgan": "^1.10.0",
+"swagger-jsdoc": "^6.2.8",
+"swagger-ui-express": "^5.0.1"
+},
+"devDependencies": {
+"@babel/cli": "^7.25.7",
+"@babel/core": "^7.25.7",
+"@babel/node": "^7.25.7",
+"@babel/plugin-transform-runtime": "^7.25.7",
+Si todo se instalo y configuro de forma correcta y en base a esta secuencia de pasos
+entonces ya podremos ejecutar nuestro RESTful. Para esto necesitamos abrir una
+terminal de VS Code y ejecutar primero el comando "npm install", para que se
+instalen todas las actualizaciones de los últimos componentes que hayamos
+agregado. Posteriormente ejecutamos el comando "npm run dev" y tener la siguiente
+salida en nuestra terminal que nos indica que se ejecuto el archivo "index.js" a través
+de Babel y nos indica el enlace (endpoint) por default en el que se esta ejecutando.
+6.
+"@babel/preset-env": "^7.25.7",
+"nodemon": "^3.1.7"
+}
+}
+npm install
+npm run dev
+Por ultimo hacemos "Ctrl + click derecho" sobre el enlace 
+http://localhost:3020/api/v1 y nos abrirá el navegador en el que nos va a mostrar que
+el RESTful se esta ejecutando.
+7.
+Por ultimo recuerda que en la aplicacion definimos una segunda ruta base que no es la
+default confirma que se esta ejecutando de manera correcta cambiando la URL del
+navegador a localhost:3020/DrFIC (no olvides dar un enter) y deberas tener la siguiente
+salida en tu FrontEnd:
+En siguiente nota hay que configurar .gitignore.

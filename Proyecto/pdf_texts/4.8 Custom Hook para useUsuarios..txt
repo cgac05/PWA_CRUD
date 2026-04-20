@@ -1,0 +1,319 @@
+4.8 Custom Hook para useUsuarios
+En la nota anterior, implementamos la lógica dentro del componente Usuarios 🪪. Ahora
+aplicaremos una mejor práctica separando la lógica de la vista mediante un Custom Hook
+llamado useUsuarios. Esto mejorará la legibilidad y organización del código, facilitando su
+mantenimiento y reutilización en otros componentes.
+const [usuarios, setUsuarios] = useState([]);
+const ficRefPage = useRef(1);
+useEffect(() => {
+//FIC: llamar función de carga de usuarios.
+ficFnCargaUsuarios();
+}, []);
+const ficFnCargaUsuarios = async () => {
+const ficResponse = await
+//FIC: llamado de la API
+reqRespApi.get('/users', {
+params: {
+page: ficRefPage.current
+}
+})
+.then(resp => {
+💡 Para recordar ...
+Un custom hook es una función de JavaScript en React que comienza con el prefijo use y
+permite reutilizar lógica de estado y efectos en múltiples componentes. Los custom hooks
+ayudan a encapsular lógica compleja y hacer que los componentes sean más limpios y
+reutilizables.
+¿Por qué usar un Custom Hook? 🔐
+Reutilización de lógica: Puedes extraer lógica que se repite en varios componentes
+en un solo hook reutilizable.
+•
+Código más limpio y organizado: Evita duplicar código y facilita la lectura.•
+Separación de responsabilidades: Separa la lógica de estado del componente de la
+UI.
+•
+Comenzamos creando el archivo useUsuarios.jsx dentro del directorio "src/hooks".
+💻
+1.
+Del archivo del componente “Usuarios.jsx” vamos a cortar la siguiente sección de
+código, que es la parte que contiene toda la lógica de este componente.
+2.
+//console.log(resp);
+//console.log(resp.data);
+//console.log(resp.data.data);
+//console.log(resp.data.data[0].first_name);
+//console.log(resp.data.data);
+if (resp.data.data.length > 0) {
+setUsuarios(resp.data.data);
+ficRefPage.current++;
+}
+else {
+alert('No hay mas registros');
+}
+})
+.catch(err => console.log(err))
+}
+import { useEffect, useRef, useState } from 'react';
+import reqRespApi from '../reqResApi.jsx';
+return {
+usuarios,
+ficFnCargaUsuarios,
+};
+const { usuarios, ficFnCargaUsuarios} = useUsuarios();
+Pegamos el código dentro del hook useUsuarios.jsx y procedemos a corregir los
+errores de importación de "useState, useRef, useEffect y reqRespApi". 🫵
+3.
+Retornamos los dos elementos que necesita el componente "Usuarios y
+ficFnCargarUsuarios".
+4.
+Nos vamos al componente "Usuarios.jsx" y en la parte donde estaba toda la lógica
+del componente mandamos llamar el hook "useUsuarios.jsx" antes de la función
+"renderItem". Remplanzando asi el código que cortamos en el punto dos con la
+siguiente linea:
+5.
+//import { useLayoutEffect, useRef, useState } from 'react'
+//import { useEffect } from 'react';
+//import { reqRespApi } from '../api/reqResp';
+import { useUsuarios } from './hooks/useUsuarios';
+<button
+className="btn btn-primary"
+onClick= { fnCargaUsuarios }
+>
+Anterior
+</button>
+&nbsp;
+<button
+className="btn btn-primary"
+onClick= { fnCargaUsuarios }
+>
+Siguiente
+</button>
+Ahora que hemos optimizado el componente siguiendo las mejores prácticas, se
+encarga exclusivamente de renderizar el listado de usuarios. Como resultado, los
+imports que agregamos en el "hook" ya no son necesarios en el componente.
+Podemos eliminarlos, dejando solo los siguientes imports:
+6.
+Hasta ahora tenemos a el componente y el hook interactuando, cada uno con su
+funcionalidad especifica:
+7.
+useUsuarios.jsx: Se encarga de gestionar la lógica relacionada con la carga y
+manipulación de los usuarios.
+a.
+Usuarios.jsx: Se enfoca exclusivamente en la presentación y renderización de la
+lista de usuarios.
+b.
+Guardamos todos los cambios, ejecutamos y validamos que la aplicación siga
+funcionando igual que antes pero, como ya comprendimos, con mejores prácticas
+8.
+Ahora, la intención es agregar otro botón "Anterior”, para que la página tenga la
+funcionalidad de no solo avanzar a la siguiente página, sino también poder regresar a
+una página anterior y además podamos usar y demostrar los beneficios de utilizar
+"hook". Vamos al return del componente "Usuarios" y arriba del código del botón
+"Siguiente" agregamos el nuevo código del botón "Anterior" y un espacio "&nbsp"
+entre los dos botones.
+9.
+//funciones
+const ficFnPaginaSiguiente = () => {
+}
+const ficFnPaginaAnterior = () => {
+}
+return {
+usuarios,
+//para no exponer la funcion
+//ficFnCargaUsuarios
+fnPaginaAnterior,
+fnPaginaSiguiente,
+ficRefPage
+}
+const { usuarios, fnPaginaSiguiente, fnPaginaAnterior, ficRefPage} =
+useUsuarios();
+<button
+className="btn btn-primary"
+//onClick= { ficFnCargaUsuarios }
+Nos vamos al hook de "useUsuarios" y agregamos dos funciones más antes del return
+"ficFnPaginaSiguiente " y "ficFnPaginaAnterior ".
+10.
+En el return lo que haremos es evitar exponer la función de "fnCargaUsuarios", por
+lo tanto deshabilitamos esta línea. Exportamos las dos funciones que acabamos de
+agregar y ficRefPage para tener un control de las paginas.
+10.
+Nos vamos al componente "Usuarios" y en la definición del método hook quitamos el
+retorno de la función "fnCargaUsuarios" porque ya no se exporta y agregamos las
+funciones "fnPaginaSiguiente" y "fnPaginaAnterior", y la variable que controla la
+página "ficRefPage".
+12.
+Ahora lo que haremos es cambiar la función "ficFnCargaUsuarios" que se manda
+llamar en el evento "onClick" de los botones "Anterior" y "Siguiente" por el llamado a
+las funciones "ficFnPaginaSiguiente" y "ficFnPaginaAnterior" según corresponda.
+Agregamos una validación a los botones para deshabilitarlos cuando
+ficRefPage.current sea menor o igual a 1, evitando que el usuario intente retroceder
+más allá de la primera página.
+12.
+onClick= { ficFnPaginaAnterior }
+disabled={ficRefPage.current <= 1}
+>
+Anterior
+</button>
+&nbsp;
+<button
+className="btn btn-primary"
+//onClick= { ficFnCargaUsuarios }
+onClick= { ficFnPaginaSiguiente }
+>
+Siguiente
+</button>
+//funciones
+const ficFnPaginaSiguiente = () => {
+ficRefPage.current ++;
+ficFnCargaUsuarios();
+}
+const ficFnPaginaAnterior = () => {
+if ( ficRefPage.current > 1 ){
+ficRefPage.current --;
+ficFnCargaUsuarios();
+}
+}
+const ficFnCargaUsuarios = async () => {
+const ficResponse = await
+//FIC: llamado de la API
+reqRespApi.get('/users', {
+params: {
+page: ficRefPage.current
+Realizado lo anterior tenemos que regresar al hook de "useUsuarios" a desarrollar la
+lógica de las funciones "ficFnPaginaSiguiente" y "ficFnPaginaAnterior"
+13.
+Volvemos al componente useUsuarios y en el bloque de código de la respuesta de la
+función "ficFnCargaUsuarios" quitamos la instrucción de incremento de pagina ya
+que lo agregamos al código de la función de "siguiente".
+14.
+}
+})
+.then(resp => {
+if (resp.data.data.length > 0) {
+setUsuarios(resp.data.data);
+}
+else {
+alert('No hay mas registros');
+}
+})
+.catch(err => console.log(err))
+}
+Resultado:
+Código completo de useUsuarios.jsx:
+import { useEffect, useRef, useState } from 'react';
+import reqRespApi from '../reqResApi.jsx';
+// Hook personalizado para manejar la lógica de paginación de usuarios
+export const useUsuarios = () => {
+const [usuarios, setUsuarios] = useState([]);
+const ficRefPage = useRef(1);
+useEffect(() => {
+//FIC: llamar función de carga de usuarios.
+ficFnCargaUsuarios();
+}, []);
+const ficFnCargaUsuarios = async () => {
+const ficResponse = await
+//FIC: llamado de la API
+reqRespApi.get('/users', {
+params: {
+page: ficRefPage.current
+}
+})
+.then(resp => {
+//console.log(resp);
+//console.log(resp.data);
+//console.log(resp.data.data);
+//console.log(resp.data.data[0].first_name);
+//console.log(resp.data.data);
+if (resp.data.data.length > 0) {
+setUsuarios(resp.data.data);
+}
+else {
+alert('No hay mas registros');
+}
+})
+.catch(err => console.log(err))
+}
+const ficFnPaginaSiguiente = () => {
+ficRefPage.current++;
+ficFnCargaUsuarios();
+};
+const ficFnPaginaAnterior = () => {
+if (ficRefPage.current > 1) {
+ficRefPage.current--;
+ficFnCargaUsuarios();
+}
+};
+return {
+usuarios,
+ficFnPaginaSiguiente,
+ficFnPaginaAnterior,
+ficRefPage
+};
+};
+Código actualizado de Usuarios.jsx:
+//import React from 'react';
+//import reqRespApi from './reqResApi';
+import { useUsuarios } from './hooks/useUsuarios';
+export const Usuarios = () => {
+const { usuarios, ficFnPaginaSiguiente, ficFnPaginaAnterior, ficRefPage } =
+useUsuarios();
+const renderItem = (usuario) => (
+<tr key={usuario.id}>
+<td>
+<img
+src={usuario.avatar}
+alt={usuario.first_name}
+style={{ width: 50, borderRadius: 100 }}
+/>
+</td>
+<td>
+{usuario.first_name} {usuario.last_name}
+</td>
+<td>{usuario.email}</td>
+</tr>
+);
+return (
+<div style={{ padding: 20 }}>
+<h1>Introducción a JavaScript</h1>
+<hr></hr>
+<h3>Usuarios</h3>
+<table
+className="table"
+border="1"
+cellPadding="10"
+style={{ width: "100%", textAlign: "center" }}
+>
+<thead>
+<tr>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+{usuarios.length > 0 ? (
+usuarios.map((usuario) => renderItem(usuario))
+) : (
+<tr>
+<td colSpan="3">Cargando usuarios...</td>
+</tr>
+)}
+</tbody>
+</table>
+<button
+className="btn btn-primary"
+onClick={ficFnPaginaAnterior}
+disabled={ficRefPage.current <= 1}
+>
+Anterior
+</button>
+&nbsp;
+<button
+className="btn btn-primary"
+onClick={ficFnPaginaSiguiente}
+>
+Siguiente
+</button>
+</div>
+);
+};
+

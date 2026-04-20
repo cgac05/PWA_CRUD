@@ -1,0 +1,175 @@
+4.10 Utilizando custom Hook en
+formularios
+Nuestro formulario anterior puede ser optimizado de la siguiente manera:
+export const useForm = (initialState = {}) => {
+const [formulario, setFormulario] = useState(initialState);
+const onChange = (value, campo) => {
+setFormulario({
+...formulario,
+[campo]: value,
+});
+};
+return {
+formulario,
+onChange,
+};
+};
+Si se llegara a manejar más formularios, lo ideal sería manejar los "useState" través de
+un Hook personalizado.
+•
+Los parámetros del evento "onChange" de los inputs deben ser manejados de forma
+dinámica para evitar repetir código innecesariamente.
+•
+Para evitar la repetición de código en múltiples formularios, crearemos un Custom
+Hook llamado "useForm".
+1.
+Nos dirigimos a la carpeta src/hooks y creamos un archivo llamado "useForm.jsx".•
+Definimos el estado inicial y la función "onChange" dentro del hook.•
+Exportamos el estado y la función "onChange" para ser utilizados en otros
+componentes.
+•
+Implementación de "useForm" en "Formularios.jsx".2.
+quitamos el import del "useState"•
+Ahora corregimos "Formularios.jsx" para integrar "useForm" en su lugar.•
+complementamos el "useForm" ya que debe ser una constante y desestructuramos
+sus atributos "formulario" y "onChange".
+•
+import { useForm } from "./hooks/useForm";
+export const Formularios = () => {
+const { formulario, onChange } = useForm({
+email: 'Pruebas@test.com',
+password: "InAllPassword",
+});
+return (
+<>
+<h3>Formulario</h3>
+<input
+type="text"
+className="form-control"
+placeholder="Email"
+value={formulario.email}
+onChange={({ target }) => onChange(target.value, "email")}
+/>
+<input
+type="password"
+className="form-control mt-2 mb-2"
+placeholder="Password"
+value={formulario.password}
+onChange={({ target }) => onChange(target.value, "password")}
+/>
+<pre>{JSON.stringify(formulario, null, 2)}</pre>
+</>
+);
+};
+Guardamos los cambios y verificamos que la pagina siga funcionando exactamente
+igual, solo que esta vez ya esta trabajando de forma mas optima y dinamica a travez
+del hook "useForm". Aun faltan mas cosas por optimizar pero las vemos en el
+siguiente punto.
+3.
+return {
+...state,
+formulario: state,
+onChange,
+};
+const { email, password, onChange } = useForm({
+email: 'Pruebas@test.com',
+password: "InAllPassword",
+});
+<input type="text" value={email} onChange={({ target }) =>
+onChange(target.value, "email")} />
+<input type="password" value={password} onChange={({ target }) =>
+onChange(target.value, "password")} />
+Desestructuramos todo el hook "useForm"4.
+Modificamos el "return" del hook para desestructurar el estado "formulario",
+permitiendo acceder directamente a sus atributos.
+•
+nos vamos al componente de "Formularios.jsx" y como ya se expuso en el return del
+hook los atributos de "email" y "password" del "useState", entonces los podemos
+desestructurar el estos atributos por lo tanto los agregamos en los parametros que
+se regresan en el llamado del hook "useForm".
+•
+Como ahora "email" y "password" están desestructurados, eliminamos
+"formulario". en los inputs.
+•
+export const useForm = (initialState = {}) => {
+const [state, setState] = useState(initialState);
+const onChange = (value, campo) => {
+setState({
+...state,
+[campo]: value,
+});
+};
+return {
+...state,
+formulario: state,
+onChange,
+};
+};
+const { email, password, onChange } = useForm({
+email: 'Pruebas@test.com',
+password: "InAllPassword",
+});
+Por ultimo asi nos deberia quedar el codigo de  "Formularios.jsx"
+import { useForm } from "./hooks/useForm"
+export const Formularios = () => {
+const { formulario, email, password, onChange } = useForm({
+email: 'Pruebas@test.com',
+Ahora lo que haremos que el custom hook sea lo suficientemente flexible para que
+pueda recibir como parametro el tipo de objeto que se requiera y segun la pagina
+web que se desarrolle y lo mande llamar.
+5.
+Cambiamos los nombres "formulario"→ state y "setFormulario" → setState.•
+Modificamos el "export" del hook para aceptar un objeto.•
+•
+Modificamos "Formularios.jsx" para inicializar correctamente el estado dinámico:◦
+Ahora "onChange" solo acepta valores que existen en el estado inicial, evitando
+errores.
+•
+});
+return (
+<>
+<h3>
+Formulario
+</h3>
+<input
+type="text"
+className="form-control"
+placeholder="Email"
+value={email}
+onChange={({ target }) => onChange(target.value, 'email')}
+></input>
+<input
+type="text"
+className="form-control mt-2 mb-2"
+placeholder="Password"
+value={password}
+onChange={({ target }) => onChange(target.value, 'password')}
+></input>
+<code>
+<pre>
+{JSON.stringify(formulario, null, 2)}
+</pre>
+</code>
+</>
+)
+}
+Tambien el codigo de "useForm.jsx" asi deberia quedarnos
+import { useState } from "react";
+export const useForm = (initialState = {}) => {
+const [state, setState] = useState(initialState);
+const onChange = (value, campo) => {
+setState({
+...state,
+[campo]: value,
+});
+};
+return {
+...state,
+formulario: state,
+onChange,
+};
+};
+Al finalizar con todos los pasos previos nuestra pagina deberá quedar así
+Hasta aqui la introducción a REACT y en la siguiente sección ya iniciaremos con REACT
+NATIVE.
+•

@@ -1,0 +1,155 @@
+4.3 Hook - useState
+import React from 'react';
+export const Contador = () => {
+return (
+<div>
+<h1>Aprender useState</h1>
+<h2>Contador</h2>
+</div>
+)
+};
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+//import App from './App.jsx'
+//import MyFunctions from "./fuctions/MyFunctions.jsx";
+//import MyPromises from './fuctions/MyPromises.jsx';
+//import MyPromisesAll from './fuctions/MyPromisesAll.jsx';
+//import MyPromisesRace from './fuctions/MyPromisesRace.jsx';
+//import MyFetchAPIs from './fuctions/MyFetchAPIs.jsx';
+//import MyDataTypes from './methods/MyDataTypes';
+import MyObjects from './methods/MyObjects';
+import { Contador } from './components/Contador';
+Crear una carpeta dentro del directorio "src" llamada "components".1.
+En el directorio "scr/components" crear un archivo de JavaScript llamado
+"Contador.jsx".
+2.
+Importamos la libreria de "react".3.
+Creamos el "export" del método principal  llamado "Contador".4.
+En el método "return" colocamos dos títulos uno que diga "Apreder useState" y otro
+que diga "Contador".
+5.
+Nos vamos al archivo "main.jsx" agregamos el nuevo "import" y el llamado del nuevo
+componente "<Contador/>".
+6.
+createRoot(document.getElementById('root')).render(
+<StrictMode>
+{/* <App /> */}
+{/* <MyFunctions/> */}
+{/* <MyPromises/> */}
+{/* <MyPromisesAll/> */}
+{/* <MyPromisesRace/> */}
+{/* <MyDataTypes/> */}
+{/* <MyObjects/> */}
+<Contador/>
+</StrictMode>
+);
+export const Contador = () => {
+return (
+<div>
+<h1>
+Aprender useState
+</h1>
+<h2>
+Contador: <small>0</small>
+</h2>
+</div>
+Guardamos y ejecutamos.6.
+En el archivo "Contador.jsx" a la etiqueta de "Contador" le vamos agregar un control
+"small" que va ser iniciado con un cero. La idea es cambiar este valor incrementando
+o decrementando al hacer click en un par de botones.
+7.
+)
+}
+<div>
+<h1>
+Aprender useState
+</h1>
+<h2>
+Contador: <small>0</small>
+</h2>
+<button>Sumar (+1)</button>
+</div>
+<div>
+<h1>
+Aprender useState
+</h1>
+<h2>
+Contador: <small>0</small>
+</h2>
+<button>Sumar (+1)</button>
+&nbsp;
+<button>Restar (-1)</button>
+</div>
+Creamos un botón que diga "Suma (+1)"8.
+Ahora creamos un segundo botón que diga "Resta (-1)". Agregamos entre los
+botones la instrucción "&nbsp;" para que haya una pequeña separación entre cada
+botón.
+9.
+Guarden los cambios, ejecuten y revisen el navegador web. Deberían tener una salida
+como la siguiente:
+10.
+import {useState} from 'react';
+const [valor, setValor] = useState(1);
+<h3>
+Contador: <small>{valor}</small>
+</h3>
+const acumular = (numero) => {
+setValor(valor + numero);
+};
+Cada que ejecuten un click en el botón de "Sumar", debe incrementar el "Contador"
+de uno en uno y cada que se haga un click en el botón "Restar", el contador debe
+decrementar de uno en uno. Para lograr esto es necesario ir al inicio del código y
+agregar la importación de "useState".
+11.
+Dentro del componente, antes del  "return"  declaramos un objeto de arreglos
+constante de tipo "useState" el cual inicializamos con el valor de 1.
+12.
+Ahora sustituimos el valor de "0" dentro del control de "small" por el "valor" de
+"useState" que fue iniciado en 1.
+13.
+Creamos una función que nos ayudara a ir sumando o restando el valor.14.
+Mandamos llamar la función "acumular" con el argumento de "(1)", desde el evento
+"click" del botón de "Sumar".
+15.
+<button onClick={() => acumular(1)}>
+Sumar (+1)
+</button>
+<button onClick={() => acumular(-1)}>
+Restar (-1)
+</button>
+Al final deberías tener el siguiente código:
+import React from 'react';
+import {useState} from 'react';
+export const Contador = () => {
+//FIC: use state para "valor"
+const [valor, setValor] = useState(0);
+//FIC: function for increment or decrement value
+const acumular = (numero)=> {
+setValor(valor + numero);
+};
+return (
+<div>
+<h1>
+Aprender useState
+</h1>
+<h2>
+Contador: <small>{valor}</small>
+</h2>
+<button onClick={()=> acumular(1)}>
+Sumar (+1)
+</button>
+&nbsp;
+<button onClick={()=> acumular(-1)}>
+Restar (-1)
+</button>
+De igual manera, mandamos llamar la función "acumular" con el argumento de "(-1)",
+desde el evento "click" del botón de "Restar".
+16.
+</div>
+)
+};
+Guardamos, ejecutamos y hacemos click en los botones sumar y restar, para validar
+que al valor de la etiqueta se le sume uno, cada que se haga click en el botón
+"Sumar" y se le reste uno, cada vez que se haga click en el botón de "Restar".
+17.

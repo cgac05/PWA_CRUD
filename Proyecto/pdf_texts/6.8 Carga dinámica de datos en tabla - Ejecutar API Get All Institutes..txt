@@ -1,0 +1,225 @@
+6.8 Carga dinámica de datos en tabla -
+Ejecutar API Get All Institutes.
+npm install axios
+getAllInstitut es.jsx 
+import axios from "axios";
+export function getAllInstitutes() {
+return new Promise((resolve, reject) => {
+//FIC: http://localhost:8080/api/pwa/institutes
+axios.get(import.meta.env.VITE_GET_ALL_INSTITUTES_URL)
+.then((response) => {
+const data = response.data;
+// console.log("getProducts()", data);
+if (!data.success) {
+console.error("No se pudo realizar correctamente la petición
+<<getAllInstitutes - Services>>", data);
+reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+} else if (data.data.length === 0) {
+console.info(" 🛈  No se encontraron documentos en <<cat_institutos>>");
+Instalar Axios.1.
+en caso de no haberla instalado antes cuando se desarrollo la nota 6.5.•
+Crear Servicio para el consumo/ejecución de API "Get All Institutos", para el
+despliegue dinámico de la información de la colección de "cat_institutos".
+2.
+crear la siguiente estructura dentro del directorio "/src/security/institutes":•
+"/services"•
+"/memory"◦
+"/remote"◦
+"/get"▪
+"/post"▪
+"/put"▪
+"/del"▪
+dentro "../services/remote" crear el archivo "GetAllInstitutes.jsx".•
+agregamos la siguiente código fuente:•
+resolve([]);
+} else if (data.success) {
+const InstitutesData = data.data[0].dataRes;
+console.log("Colección: <<cat_institutos>>", InstitutesData);
+resolve(JSON.parse(JSON.stringify(InstitutesData))); // Resuelve la promesa
+y hace una copia profunda
+}
+})
+.catch((error) => {
+console.error("Error en <<getAllInstitutes - Services>>", error);
+reject(error); // Rechaza la promesa en caso de error
+});
+});
+}
+//FIC: DB
+//import InstitutesStaticData from
+'../../../../../db/security/json/institutes/InstitutesData';
+import {getAllInstitutes} from '../../services/remote/get/GetAllInstitutes';
+Llamado y ejecución de la API para cargar la tabla de Institutos de forma dinámica.3.
+abrimos el archivo "InstitutesTable.jsx"•
+deshabilitamos el import que obtiene los datos estáticos (demo) de Institutos.◦
+agregamos el import del servicio que obtiene los datos de manera remota y
+dinámica a través de la API de "GetAllInstitutes".
+◦
+ahora ubiquemos el bloque de código del "useEffect".•
+deshabilitamos la linea de código que actualiza el useState de "InstitutesData"
+con su método "setInstitutesData()".
+◦
+agregamos dos nuevas lineas de código para que volvamos a actualizar los
+datos de Institutos:
+◦
+declaramos una constante llamada "AllInstitutesData" a la cual le
+asignaremos el resultado de mandar llamar/ejecutar el servicio a través del
+método "getAllInstitutes()", este a su vez ejecutara la API de manera remota
+(o en su defecto del localhost) y si es exitosa nos responderá con la
+información dinámica alojada en la colección de "cat_institutos" de nuestra
+base de datos NoSQL de MongoDB.
+▪
+agregamos otra linea en donde volvemos a ejecutar el método
+"setInstitutesData()" que actualizara de nuevo el estado de "InstitutesData"
+pero esta vez enviándole como parámetro "AllInstitutesData" la cual ya
+tendra el resultado de la ejecución de la API de GetAllInstitutes.
+▪
+useEffect(() => {
+async function fetchData() {
+try {
+const AllInstitutesData = await getAllInstitutes();
+setInstitutesData(AllInstitutesData);
+//setInstitutesData(InstitutesStaticData);
+setLoadingTable(false);
+} catch (error) {
+console.error("Error al obtener los institutos en useEffect de
+InstitutesTable:", error);
+}
+}
+fetchData();
+}, []);
+return (
+<Box>
+<Box>
+<MaterialReactTable
+columns={InstitutesColumns}
+data={InstitutesData}
+state={{isLoading: loadingTable}}
+initialState={{ density: "compact", showGlobalFilter: true }}
+...
+...
+...
+}
+por ultimo nos vamos a la propiedad "data" del componente de
+"MaterialReactTable" y cambiamos el objeto que recibe llamado
+"InstitutesStaticData" por "InstitutesData".
+•
+guardamos y ejecutamos los cambios.•
+I nstitut esT able.jsx 
+//FIC: React
+import React, { useEffect, useMemo, useState } from "react";
+//FIC: Material UI
+//MRT_FullScreenToggleButton,
+import { MaterialReactTable } from 'material-react-table';
+import { Box, Stack, Tooltip, Button, IconButton } from "@mui/material";
+import AddCircleIcon from "@mui/icons-material/AddCircle";
+import EditIcon from "@mui/icons-material/Edit";
+import InfoIcon from "@mui/icons-material/Info";
+import DeleteIcon from "@mui/icons-material/Delete";
+//FIC: DB
+//import InstitutesStaticData from
+'../../../../../db/security/json/institutes/InstitutesData';
+import {getAllInstitutes} from '../../services/remote/get/GetAllInstitutes';
+//FIC: Columns Table Definition.
+const InstitutesColumns = [
+{
+accessorKey: "IdInstitutoOK",
+header: "ID OK",
+size: 30, //small column
+},
+{
+accessorKey: "IdInstitutoBK",
+header: "ID BK",
+size: 30, //small column
+},
+{
+accessorKey: "DesInstituto",
+header: "INSTITUTO",
+size: 150, //small column
+el codigo completo quedaria de la siguiente forma:•
+{
+accessorKey: "Alias",
+header: "ALIAS",
+size: 50, //small column
+},
+{
+accessorKey: "Matriz",
+header: "MATRIZ",
+size: 30, //small column
+},
+{
+accessorKey: "IdTipoGiroOK",
+header: "GIRO",
+size: 150, //small column
+},
+{
+accessorKey: "IdInstitutoSupOK",
+header: "ID OK SUP",
+size: 30, //small column
+},
+];
+//FIC: Table - FrontEnd.
+const InstitutesTable = () => {
+//FIC: controlar el estado del indicador (loading).
+const [loadingTable, setLoadingTable] = useState(true);
+//FIC: controlar el estado de la data de Institutos.
+const [InstitutesData, setInstitutesData] = useState([]);
+useEffect(() => {
+async function fetchData() {
+try {
+const AllInstitutesData = await getAllInstitutes();
+setInstitutesData(AllInstitutesData);
+//setInstitutesData(InstitutesStaticData);
+setLoadingTable(false);
+} catch (error) {
+console.error("Error al obtener los institutos en useEffect de
+InstitutesTable:", error);
+}
+}
+fetchData();
+}, []);
+return (
+<Box>
+<Box>
+<MaterialReactTable
+columns={InstitutesColumns}
+data={InstitutesData}
+state={{isLoading: loadingTable}}
+initialState={{ density: "compact", showGlobalFilter: true }}
+renderTopToolbarCustomActions={({ table }) => (
+<>
+{/* ------- BARRA DE ACCIONES ------ */}
+<Stack direction="row" sx={{ m: 1 }}>
+<Box>
+<Tooltip title="Agregar">
+<IconButton >
+<AddCircleIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Editar">
+<IconButton>
+<EditIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Eliminar">
+<IconButton>
+<DeleteIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Detalles ">
+<IconButton>
+<InfoIcon />
+</IconButton>
+</Tooltip>
+</Box>
+</Stack>
+{/* ------- BARRA DE ACCIONES FIN ------ */}
+</>
+)}
+/>
+</Box>
+</Box>
+);
+};
+export default InstitutesTable;
+

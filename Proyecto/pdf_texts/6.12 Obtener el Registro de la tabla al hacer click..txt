@@ -1,0 +1,303 @@
+6.12 Obtener el Registro de la tabla al
+hacer click.
+Para explicar de manera muy breve como tomar los valores (propiedades) del registro
+seleccionado en una tabla vamos a suponer que estamos en la tabla que muestra
+información de un catalogo de productos.
+import { useProductsContext } from "../../pages/ProductsProvider";
+Para controlar esto necesitamos primero crear dos "useState":•
+"productsSel", para actualizar el estado (valor) del ID del ultimo renglón al que se
+hace click.
+◦
+"idSelectedRowProduct", para en base al ID del reglón seleccionado entonces si
+tomar todo el registro del producto con sus propiedades (columnas visibles no
+visibles tal como se definió en el esquema).
+◦
+NOTA: aunque solo son estos dos los "useState" los que se necesitan para poder
+obtener los valores del renglón seleccionado, es importante mencionar que en este
+ejemplo se creo un archivo adicional llamado "ProductsProvider" con la finalidad
+de que el código este mas optimizado y facilite el paso de toda la información
+entre archivos requeridos para un CRUD como las diferentes modales de nuevo
+producto o modificar producto o consultar detalle del producto o eliminar
+producto, etc. cualquier archivo que interactue con la tabla principal y dependa de
+la selección del registro actual. Esto se hace para evitar duplicar repetir código y
+tener todo mas a la mano es una muy buena practica. Por esta razon es que se
+importa este archivo y se desestructura su contexto a través del "useState" de
+"useProductContext" que se encuentra en este archivo con todas las propiedades,
+objetos, métodos, "useState" que se van requiriendo. Dejo el archivo completo mas
+abajo. Este archivo se crea dentro del directorio de paginas.
+◦
+const {
+products,
+productSel,
+setProductSel,
+fetchDataProducts,
+fetchDataProductSelect,
+loadingTable,
+showToastExito,
+setIdSelectedRowProduct,
+idSelectedRowProduct,
+} = useProductsContext();
+ProductsTab.jsx
+Dicho lo anterior, es que en vez de declarar los dos "useState" requeridos para tomar
+los valores del renglón seleccionado, lo que hacemos es tomarlos del contexto del
+provider, donde ya estan declarados y por eso solo llamamos el método para que nos
+actualice todos los objetos, "useState" que tiene definidos entre ellos viene los dos
+useState que necesitamos para esta nota.
+•
+Dentro de las propiedades de la tabla en cuestión por ejemplo: "<MaterialReactTable>•
+agregar el bloque de código de la propiedad "muiTableBodyRowProps" esta se
+encarga de tomar el ID del renglón en la tabla.
+◦
+enseguida manda llamar el método del "useState" que actualiza el valor del ID del
+renglón clickeado "setProductSel".
+◦
+depues de actualizar el ID clickeado, lo que hacemos es mandarle este ID al
+método "setIdSelectedRowProduct" para que tome y actualice todos los valores
+del producto seleccionado en la tabla.
+◦
+Dejo el código completo de los archivos principales que intervienen para lograr
+esto.
+◦
+import React, { useEffect, useMemo, useState } from "react";
+import MaterialReactTable, {
+MRT_ToggleDensePaddingButton,
+MRT_FullScreenToggleButton,
+} from "material-react-table";
+import { toast } from "react-toastify";
+import { Dialog, Stack, Tooltip, darken } from "@mui/material";
+import { MRT_Localization_ES } from "material-react-table/locales/es";
+import { Box, Button, IconButton } from "@mui/material";
+import { PRODUCTS_COLUMS } from "../../../../constants/columsTables";
+import AddProduct from "../modals/AddProduct";
+import UpdateProduct from "../modals/UpdateProduct";
+import BarActionsTable from
+"../../../../components/elements/bars/BarActionsTable";
+import { useProductsContext } from "../../pages/ProductsProvider";
+import { deleteProduct } from "../../../../services/delete";
+import {
+showMensajeConfirm,
+showMensajeError,
+} from "../../../../components/elements/messages/MySwalAlerts";
+const ProductsTab = () => {
+const {
+products,
+productSel,
+setProductSel,
+fetchDataProducts,
+fetchDataProductSelect,
+loadingTable,
+showToastExito,
+setIdSelectedRowProduct,
+idSelectedRowProduct,
+} = useProductsContext();
+const [openAddProduct, setOpenAddProduct] = useState(false);
+const [openUpdateProduct, setOpenUpdateProduct] = useState(false);
+const columns = useMemo(() => PRODUCTS_COLUMS);
+const handleDelete = async () => {
+const res = await showMensajeConfirm(
+`El producto con el ID ${productSel.IdProdServOK} será eliminado, ¿Desea
+continuar?`
+);
+if (res) {
+try {
+await deleteProduct(productSel.IdProdServOK);
+setProductSel(null);
+fetchDataProducts();
+showToastExito("Se eliminó el Producto");
+handleReload();
+} catch (e) {
+console.error("ERROR: no se pudo eliminar en <handleDelete>");
+showMensajeError(
+`No se pudo Eliminar el Pruducto ${productSel.IdProdServOK} `
+);
+}
+}
+};
+const handleReload = async () => {
+await fetchDataProducts();
+if (productSel) await fetchDataProductSelect(productSel.IdProdServOK);
+setIdSelectedRowProduct(null);
+setProductSel(null);
+};
+return (
+<Box>
+<Box className="box-tables">
+<MaterialReactTable
+columns={columns}
+data={products}
+state={{ isLoading: loadingTable }}
+initialState={{ density: "compact", showGlobalFilter: true }}
+enableColumnActions={false}
+localization={MRT_Localization_ES}
+enableStickyHeader
+enableStickyFooter
+muiTableContainerProps={{
+className: "table-container",
+}}
+renderTopToolbarCustomActions={() => (
+<>
+{/* Barra de Table Accions */}
+<BarActionsTable
+handleBtnAdd={() => setOpenAddProduct(true)}
+handleBtnUpdate={() => setOpenUpdateProduct(true)}
+handleBtnDelete={() => handleDelete()}
+// handleBtnDetails={() => console.log("clic handleBtnDetails")}
+handleBtnReload={() => handleReload()}
+isItemSelected={!!productSel}
+/>
+</>
+)}
+muiTableBodyRowProps={({ row }) => ({
+//CLIC EN UN ROW
+onClick: (event) => {
+console.log("ROW", row.original, "ID", row.id);
+setProductSel(row.original);
+setIdSelectedRowProduct(row.id);
+},
+sx: {
+//FIC: si esta cargando no debes dar click aun
+cursor: loadingTable ? "not-allowed" : "pointer",
+backgroundColor:
+idSelectedRowProduct === row.id
+? darken("#EFF999", 0.01)
+: "inherit",
+},
+})}
+/>
+</Box>
+{/* M O D A L E S */}
+<Dialog open={openAddProduct}>
+<AddProduct
+fetchDataProducts={fetchDataProducts}
+openAddProduct={openAddProduct}
+handleReload={handleReload}
+setOpenAddProduct={setOpenAddProduct}
+onClose={() => setOpenAddProduct(false)}
+/>
+</Dialog>
+<Dialog open={openUpdateProduct}>
+<UpdateProduct
+fetchDataProducts={fetchDataProducts}
+productSel={productSel}
+openUpdateProduct={openUpdateProduct}
+handleReload={handleReload}
+setOpenUpdateProduct={setOpenUpdateProduct}
+onClose={() => setOpenAddProduct(false)}
+/>
+</Dialog>
+</Box>
+);
+};
+export default ProductsTab;
+ProductsProvider.jsx
+import React, { createContext, useContext, useEffect, useState } from
+"react";
+import { ToastContainer, toast } from "react-toastify";
+import { getProduct, getProducts } from "../../../services/get";
+import { esperar } from "../../../helpers/utils";
+import { TOAST_EXITO } from
+"../../../components/elements/messages/MyToastAlerts";
+//FIC: Crear un contexto para compartir datos y funciones, y un componente
+que contendrá todos los estados y funciones
+const ProductsContext = createContext();
+export const ProductsProvider = ({ children }) => {
+const [products, setProducts] = useState([]);
+const [productSel, setProductSel] = useState(null);
+const [presentationSel, setPresentationSel] = useState(null);
+const [loadingTable, setLoadingTable] = useState(false);
+const [idSelectedRowProduct, setIdSelectedRowProduct] = useState(null);
+const [idSelectedRowPresentation, setIdSelectedRowPresentation] =
+useState(null);
+const showToastExito = (mensaje) => TOAST_EXITO(mensaje);
+useEffect(() => {
+fetchDataProducts();
+}, []);
+const fetchDataProducts = async (id) => {
+setLoadingTable(true);
+await esperar(500);
+try {
+setProducts(await getProducts());
+} catch (error) {
+console.error(`Error al obtener los productos`, error);
+}
+setLoadingTable(false);
+};
+const fetchDataProductSelect = async (id) => {
+setLoadingTable(true);
+await esperar(500);
+try {
+setProductSel(await getProduct(id));
+} catch (error) {
+console.error(`Error al obtener producto:${id}`, error);
+}
+setLoadingTable(false);
+};
+const fetchPresentationSelect = async (id) => {
+setLoadingTable(true);
+try {
+let productoSel = await getProduct(id);
+let presentaciones = productoSel.cat_prod_serv_presenta;
+let presentacion = presentaciones.find((p) => {
+return p.IdPresentaOK === presentationSel.IdPresentaOK;
+});
+setPresentationSel(presentacion);
+} catch (error) {
+console.error(
+`Error al obtener la presentacion del producto ${id}`,
+error
+);
+}
+setLoadingTable(false);
+};
+//FIC: Pasar los datos y funciones a través del contexto
+const contextValue = {
+products,
+productSel,
+loadingTable,
+idSelectedRowProduct,
+idSelectedRowPresentation,
+presentationSel,
+setProductSel,
+fetchDataProducts,
+fetchDataProductSelect,
+showToastExito,
+setIdSelectedRowProduct,
+setIdSelectedRowPresentation,
+setPresentationSel,
+fetchPresentationSelect,
+};
+return (
+<ProductsContext.Provider value={contextValue}>
+{children} <ToastContainer />
+</ProductsContext.Provider>
+);
+};
+//FIC: Crear un hook personalizado para acceder al contexto
+export const useProductsContext = () => useContext(ProductsContext);
+Método que ejecuta la API de getProduct
+export function getProduct(id) {
+return new Promise((resolve, reject) => {
+axios.get(import.meta.env.VITE_CAT_PROD_SERV_URL+id)
+.then((response) => {
+const data = response.data;
+// console.log("getProduct()", data);
+if (!data.success) {
+console.error("No se pudo realizar correctamente la petición getProduct():",
+data);
+reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+} else if (data.data.length === 0) {
+console.info(" 🛈  No se encontraron elementos para getProduct():");
+resolve([]);
+} else if (data.success) {
+const productos = data.data[0].dataRes;
+console.log("PRODUCTOS", productos);
+resolve(JSON.parse(JSON.stringify(productos))); // Resuelve la promesa y
+hace una copia profunda
+}
+})
+.catch((error) => {
+console.error("Error en getProduct():", error);
+reject(error); // Rechaza la promesa en caso de error
+});
+});
+}

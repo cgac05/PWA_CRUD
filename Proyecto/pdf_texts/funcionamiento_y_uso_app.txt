@@ -1,0 +1,53 @@
+=========================================================
+GUÍA DE FUNCIONAMIENTO Y USO DE LA APLICACIÓN CRUD PWA
+=========================================================
+
+Esta aplicación fue desarrollada siguiendo todas las notas del curso (Unidades 4, 5 y 6). Es una aplicación "Full-Stack" que está dividida en dos partes principales, pero unificadas en un solo repositorio para facilitar su ejecución.
+
+---------------------------------------------------------
+1. ARQUITECTURA DEL PROYECTO
+---------------------------------------------------------
+El proyecto funciona bajo la arquitectura cliente-servidor:
+- BACKEND (Servidor / API REST): Está construido con Node.js, Express y Mongoose. Sirve como puente entre la base de datos (MongoDB) y el cliente. Expone los enlaces (Endpoints) para Crear, Leer, Actualizar y Eliminar (CRUD) institutos.
+- FRONTEND (Cliente / Interfaz Web): Construido con React, Vite y JavaScript. Es una PWA (Aplicación Web Progresiva) que los usuarios ven en su navegador. Gestiona el estado de manera moderna usando Redux Toolkit y "Custom Hooks", así como tablas interactivas con Material UI.
+
+---------------------------------------------------------
+2. CÓMO USAR E INICIAR LA APLICACIÓN LOCALMENTE
+---------------------------------------------------------
+Para correr este proyecto en tu computadora, solo necesitas tener Node.js y MongoDB instalados. Se configuraron scripts en la raíz del proyecto para que sea muy sencillo iniciar todo:
+
+Paso A) Instalar Dependencias:
+1. Abre tu terminal en la carpeta principal del proyecto (donde está el package.json que contiene ambos proyectos).
+2. Ejecuta el comando:
+   npm run install:all
+
+   *Nota: Esto descargará las librerías necesarias tanto para el Backend como para el Frontend de forma automática.*
+
+Paso B) Ejecutar la Aplicación:
+1. Asegúrate de tener tu servidor de base de datos MongoDB encendido localmente (puerto 27017).
+2. En la terminal en la carpeta principal de tu proyecto, ejecuta:
+   npm run dev
+3. Este comando iniciará ambos servidores al mismo tiempo (gracias a "concurrently").
+
+---------------------------------------------------------
+3. CÓMO NAVEGAR Y PROBAR LA APP
+---------------------------------------------------------
+Una vez que ejecutaste "npm run dev", abre tu navegador favorito y accede a:
+
+- FRONTEND (La Interfaz Web): http://localhost:5173/
+Al entrar a esta dirección, verás una interfaz vibrante con barra de navegación superior (AppBar) y dos pestañas: "Inicio" e "Institutos". 
+1. Haz clic en "Institutos". Verás una tabla donde se cargarán dinámicamente los datos traídos desde tu API (GET).
+2. Usa el botón redondo de (+) "Agregar" para abrir el Modal Inserción. Llena el formulario libre y haz clic en Guardar (POST).
+3. Selecciona algún registro haciendo clic en su circulo a la izquierda y presiona el ícono del Lápiz (Editar) para actualizar un registro guardado (PATCH).
+4. Selecciona un registro y presiona el ícono de Papelera para Eliminarlo (DELETE).
+
+- BACKEND (La API): http://localhost:3020/api/v1/institutes
+Si visitas esta URL en tu navegador, podrás ver la información extraída de la base de datos de Mongo directamente en formato JSON. Esta es la API que está "consumiendo" tu aplicación React a través de Axios.
+
+---------------------------------------------------------
+4. CARACTERÍSTICAS TÉCNICAS APLICADAS DE TUS NOTAS
+---------------------------------------------------------
+- PWA: El proyecto de Vite está configurado para exportar su Manifiesto y "Service Workers" para que la app sea instalable.
+- Custom Hooks: Se creó "useForm.js" para que el modal de Institutos pudiera ser fácilmente expandible sin escribir mucho código, siguiendo el patrón enseñado en la Unidad 4.
+- Redux Toolkit: La tabla no hace las peticiones directamente a los componentes, sino que despacha "Acciones" (fetchInstitutesStart, Success, etc.) hacia un almacenamiento global, haciendo el trabajo más profesional, optimizado y ordenado.
+- Interfaz Moderna y Tipado Estricto de Objetos: Los objetos visuales están alineados por interfaces u objetos literales esperados de las colecciones creadas de mongodb.

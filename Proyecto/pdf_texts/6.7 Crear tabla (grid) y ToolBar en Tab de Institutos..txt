@@ -1,0 +1,371 @@
+6.7 Crear tabla (grid) y ToolBar en
+Tab de Institutos.
+npm i material-react-table
+//FIC: Demo Institutes Data.
+const InstitutesData = [
+{ IdInstitutoOK: '100', IdInstitutoBK: '100-1', DesInstituto: 'Liverpool',
+Alias: 'Liverpool', Matriz: 'S', IdTipoGiroOK: 'IdTipoGiros-IdComercial',
+IdInstitutoSupOK: '' },
+{ IdInstitutoOK: '101', IdInstitutoBK: '101-1', DesInstituto: 'Walmart',
+Alias: 'Walmart', Matriz: 'S', IdTipoGiroOK: 'IdTipoGiros-IdComercial',
+Instalar siguientes librerías de MUI Material:1.
+Crear la fuente de datos demo (estática) para el despliegue de la tabla de los
+atributos principales de la colección de Institutos.
+2.
+crear la siguiente estructura dentro de la raíz del proyecto, es decir fuera o a nivel
+del folder "src".
+•
+"/db"•
+"/security"◦
+"/json"▪
+"/institutes"•
+"/periods"•
+"/labels"•
+"/users"•
+"/ecommerce"◦
+"/json"▪
+"/products"•
+"/prices"•
+"/orders"•
+"/payments"•
+"/shippings"•
+dentro "../institutes" crear el archivo "InstitutesData.jsx".•
+agregamos el siguiente código fuente:•
+IdInstitutoSupOK: '' },
+{ IdInstitutoOK: '102', IdInstitutoBK: '102-1', DesInstituto: 'Coppel',
+Alias: 'Coppel', Matriz: 'S', IdTipoGiroOK: 'IdTipoGiros-IdComercial',
+IdInstitutoSupOK: '' },
+{ IdInstitutoOK: '103', IdInstitutoBK: '103-1', DesInstituto: 'Telcel',
+Alias: 'Telcel', Matriz: 'S', IdTipoGiroOK: 'IdTipoGiros-IdComercial',
+IdInstitutoSupOK: '' },
+{ IdInstitutoOK: '104', IdInstitutoBK: '104-1', DesInstituto: 'Mercado
+Libre', Alias: 'Mercado Libre', Matriz: 'S', IdTipoGiroOK: 'IdTipoGiros-
+IdComercial', IdInstitutoSupOK: '' },
+];
+export default InstitutesData;
+//FIC: Material UI
+import { MaterialReactTable } from 'material-react-table';
+import { Box } from "@mui/material";
+//FIC: DB
+import InstitutesStaticData from
+'../../../../../db/security/json/institutes/InstitutesData';
+//FIC: Columns Table Definition.
+const InstitutesColumns = [
+{
+accessorKey: "IdInstitutoOK",
+header: "ID OK",
+size: 30, //small column
+},
+{
+accessorKey: "IdInstitutoBK",
+header: "ID BK",
+size: 30, //small column
+},
+{
+accessorKey: "DesInstituto",
+header: "INSTITUTO",
+Crear el FrontEnd de la tabla de Institutos.3.
+dentro del directorio "src/security/institutes/components", crear el folder "tables".•
+dentro de este directorio "../tables" crear el archivo "InstitutesTable.jsx" con el
+siguiente código basico para poder desplegar la tabla de de Institutos con los
+datos demo.
+•
+size: 150, //small column
+},
+{
+accessorKey: "Alias",
+header: "ALIAS",
+size: 50, //small column
+},
+{
+accessorKey: "Matriz",
+header: "MATRIZ",
+size: 30, //small column
+},
+{
+accessorKey: "IdTipoGiroOK",
+header: "GIRO",
+size: 150, //small column
+},
+{
+accessorKey: "IdInstitutoSupOK",
+header: "ID OK SUP",
+size: 30, //small column
+},
+];
+//FIC: Table - FrontEnd.
+const InstitutesTable = () => {
+return (
+<Box>
+<Box>
+<MaterialReactTable
+columns={InstitutesColumns}
+data={InstitutesStaticData}
+/>
+</Box>
+</Box>
+);
+};
+export default InstitutesTable;
+Ejecutar proyecto.4.
+guardamos los cambios•
+ejecutamos en terminal "npm run dev"•
+initialState={{ density: "compact", showGlobalFilter: true }}
+state={{ isLoading: true }}
+y si todo bien deberemos de tener la siguiente salida:•
+Compactar los renglones de la tabla (grid).6.
+esta propiedad es para que por default aparezca de forma compacta. Sin embargo
+esta propiedad se puede revertir a través de los iconos del toolbar estandar.
+•
+este toolbar estandar tambien es posible deshabilitarlo si asi se requiere.•
+Agregar la propiedad "state" para poder trabajar con la propiedad "loading", para
+cuando la tabla este cargando los datos.
+7.
+necesitamos indicarle a la tabla antes de que vaya a cargar los datos muestre el
+"indicador" de que se esta procesando la información y al finalizar la carga volver a
+indicarle que ya termino para que deje de mostrar el indicador.
+•
+esto se hace  asignándole a la propiedad "isLoading" del "state" un valor de "true"
+para mostrar el "indicador" o asignándole un "false" para dejar de mostrarlo.  Esto
+se hace agregando la siguiente linea dentro de las propiedades de la tabla.
+•
+//FIC: controlar el estado del indicador (loading).
+const [loadingTable, setLoadingTable] = useState(true);
+//FIC: controlar el estado de la data de Institutos.
+const [InstitutesData, setInstitutesData] = useState([]);
+useEffect(() => {
+async function fetchData() {
+try {
+//const productos = await getProducts();
+setInstitutesData(InstitutesStaticData);
+solo que si lo dejamos asi, nunca dejaría de mostrar el "indicador" de que esta
+realizando un proceso, para este caso un proceso de carga de datos.
+•
+guarden y ejecuten el proyecto para que comprueben como es que el indicador se
+queda habilitado de manera infinita.
+•
+por lo tanto necesitamos controlar el estado de true o false de esta propiedad de
+manera dinámica. Esto lo haríamos a través de un "useState" y un useEffect que
+nos ayude a coordinar los momentos de carga de datos en la tabla para poder
+indicar cuando habilitar el "indicador" con tu "true" y cuando termine deshabilitarlo
+con un "false".
+•
+creamos un "useState" antes del "return" llamado "loadingTable" y le asignamos el
+valor por default de "true". Con este controlaremos el estado de la propiedad
+"isLoading".
+•
+creamos un otro useState el cual llamaremos "institutesData" y le asignamos un
+valor inicial de un arreglo vacío "[]". Con este controlaremos el momento en que se
+deben cargar los datos (json) de Institutos.
+•
+creamos un "useEffect" con un método llamado "fetchData", con el cual
+controlaremos la carga de los datos de institutos y el loading del indicador. Es
+importante indicar en este "useEffect" que requerimos que se ejecute cuando la
+pagina se este cargando y esto configura dejando el arreglo vació "[]" del ultimo
+parámetro que recibe el "useEffect".
+•
+setLoadingTable(false);
+} catch (error) {
+console.error("Error al obtener productos:", error);
+}
+}
+fetchData();
+}, []);
+data={InstitutesData}
+state={{isLoading: loadingTable}}
+import { Box, Stack, Tooltip, Button, IconButton } from "@mui/material";
+import AddCircleIcon from "@mui/icons-material/AddCircle";
+import EditIcon from "@mui/icons-material/Edit";
+ahora nos vamos al componente de la tabla que esta dentro del return y
+modificamos los valores fijos que reciben las propiedades "data" y "state" por los
+nuevos valores de los "useState" que definimos y que son accionados
+(actualizados) por el "useEffect".
+•
+guardamos y ejecutamos el proyecto.•
+es importante comentar que debido a que los datos que tenemos en el json
+demo de Institutos el indicador no lo alcanzaran a visualizar porque la carga de
+esos pocos registros en la tabla la hace en milésimas de segundo.
+◦
+cuando cambiemos los datos demo (constantes) por la extracción dinámica de
+los documentos de la colección de "cat_institutos" a través de a ejecución de la
+API "http://localhost:8080/api/pwa/security/institutes", la cual desarrollamos en
+notas pasadas entonces se consumirá mas tiempo y es cuando se notara la
+visualización del indicador loading. Incluso conforme la colección vaya
+creciendo el tiempo de visualización del indicador sera tambien mayor.
+◦
+por ultimo en cuanto este paso, si no quieren quedarse con la duda pueden
+agregar el método "time()" con unos 3 segundos para simular el tiempo que
+tardara la ejecución de la API y puedan ver como es que si se activa el indicador
+loading.
+◦
+Agregar "toolbar" a la tabla con botones personalizados para controlar el CRUD de
+Institutos.
+8.
+importar las siguientes clases:•
+Stack, Tooltip, IconButton, Button de material.◦
+los iconos de AddCircle, Edit,  Info y Delete de material.◦
+import InfoIcon from "@mui/icons-material/Info";
+import DeleteIcon from "@mui/icons-material/Delete";
+renderTopToolbarCustomActions={({ table }) => (
+<>
+{/* ------- BARRA DE ACCIONES ------ */}
+<Stack direction="row" sx={{ m: 1 }}>
+<Box>
+<Tooltip title="Agregar">
+<IconButton >
+<AddCircleIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Editar">
+<IconButton>
+<EditIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Eliminar">
+<IconButton>
+<DeleteIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Detalles ">
+<IconButton>
+<InfoIcon />
+</IconButton>
+Agregar  "toolbar".•
+dentro de las propiedades de la tabla, preferentemente al final de la
+propiedades agregar la propiedad "renderTopToolbarCustomActions" para
+habilitar el apartado en donde podremos agregar componentes personalizados.
+◦
+agregar Stack apra controlar la dirección del renglón.▪
+agregar Box, para agrupar los botones que tendra la barra de herramientas.▪
+agregamos el componente Tooltip por cada botón que se requiera en la
+toolbar y le asignamos la descripción en la propiedad "title".
+▪
+los botones que se requieren para el CRUD son cuatro: "Agregar",
+"Editar", "Eliminar", "Detalles".
+•
+a cada Tooltip le agregamos un botón de tipo "IconButton" y la imagen
+que tendra el botón.
+•
+El código de nuestra toolbar quedaría de la siguiente manera:▪
+</Tooltip>
+</Box>
+</Stack>
+{/* ------- BARRA DE ACCIONES FIN ------ */}
+</>
+)}
+//FIC: React
+import React, { useEffect, useState } from "react";
+//FIC: Material UI
+import { MaterialReactTable } from 'material-react-table';
+import { Box, Stack, Tooltip, Button, IconButton } from "@mui/material";
+import AddCircleIcon from "@mui/icons-material/AddCircle";
+import EditIcon from "@mui/icons-material/Edit";
+import InfoIcon from "@mui/icons-material/Info";
+import DeleteIcon from "@mui/icons-material/Delete";
+//FIC: DB
+import InstitutesStaticData from
+'../../../../../db/security/json/institutes/InstitutesData';
+//FIC: Columns Table Definition.
+const InstitutesColumns = [
+{
+accessorKey: "IdInstitutoOK",
+header: "ID OK",
+size: 30, //small column
+},
+Guarde los cambios y ejecute el proyecto.•
+Verifique como ya se despliega la toolbar con los botones que utilizaremos para
+el CRUD de Institutos.
+◦
+El código completo hasta el momento seria el siguiente:•
+{
+accessorKey: "IdInstitutoBK",
+header: "ID BK",
+size: 30, //small column
+},
+{
+accessorKey: "DesInstituto",
+header: "INSTITUTO",
+size: 150, //small column
+},
+{
+accessorKey: "Alias",
+header: "ALIAS",
+size: 50, //small column
+},
+{
+accessorKey: "Matriz",
+header: "MATRIZ",
+size: 30, //small column
+},
+{
+accessorKey: "IdTipoGiroOK",
+header: "GIRO",
+size: 150, //small column
+},
+{
+accessorKey: "IdInstitutoSupOK",
+header: "ID OK SUP",
+size: 30, //small column
+},
+];
+//FIC: Table - FrontEnd.
+const InstitutesTable = () => {
+//FIC: controlar el estado del indicador (loading).
+const [loadingTable, setLoadingTable] = useState(true);
+//FIC: controlar el estado de la data de Institutos.
+const [InstitutesData, setInstitutesData] = useState([]);
+useEffect(() => {
+async function fetchData() {
+try {
+setInstitutesData(InstitutesStaticData);
+setLoadingTable(false);
+} catch (error) {
+console.error("Error al obtener productos:", error);
+}
+}
+fetchData();
+}, []);
+return (
+<Box>
+<Box>
+<MaterialReactTable
+columns={InstitutesColumns}
+data={InstitutesData}
+state={{isLoading: loadingTable}}
+initialState={{ density: "compact", showGlobalFilter: true }}
+renderTopToolbarCustomActions={({ table }) => (
+<>
+{/* ------- ACTIONS TOOLBAR INIT ------ */}
+<Stack direction="row" sx={{ m: 1 }}>
+<Box>
+<Tooltip title="Agregar">
+<IconButton >
+<AddCircleIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Editar">
+<IconButton>
+<EditIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Eliminar">
+<IconButton>
+<DeleteIcon />
+</IconButton>
+</Tooltip>
+<Tooltip title="Detalles ">
+<IconButton>
+<InfoIcon />
+</IconButton>
+</Tooltip>
+</Box>
+</Stack>
+{/* ------- ACTIONS TOOLBAR END ------ */}
+</>
+)}
+/>
+</Box>
+</Box>
+);
+};
+export default InstitutesTable;

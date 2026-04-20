@@ -1,0 +1,1392 @@
+   
+ 
+   
+ 
+  
+Tepic Nayarit a sábado, 18 de abril de 2026 
+T4-Actividad 2. Desarrollo de la estructura 
+base de una Aplicación RESTful API con 
+arquitectura de microservicios para el 
+proyecto integrador siguiendo una API (GET, 
+POST, PUT y DELETE) demo. 
+Tema 4. Programación del lado del servidor. 
+Avila Camberos Christian Guillermo  23400504 
+Cortes Hidalgo Carlos David   23400526  
+Flores Silva Bryan Adriel   23400539 
+Galaviz Ulloa Aaron    23400541 
+Partida Villafuentes Jesús Aldahir   23400594 
+Sandoval Ulloa Miguel Ángel   23400620 
+Docente: Dr. Francisco Ibarra Carlos  
+Enlace al video  
+ 
+Palabras clave:   
+Contenido del documento  
+Sabado, 18 de abril de 2026 
+ 
+Página 2 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+Contenido del documento 
+Contenido 
+Introducción ................................ ................................ ................................ ....... 4 
+Descripción de la actividad ................................ ................................ ................ 4 
+Contenido ................................ ................................ ................................ ........... 5 
+A) Cuadro comparativo de Lenguajes de desarrollo de RESTful tomando en 
+cuenta Express/JavaScript ................................ ................................ ................ 6 
+B) Explique en que consiste la arquitectura de microservicios en 
+aplicaciones web RESTful API en la plataforma de desarrollo determinada 
+(Express/JavaScript). ................................ ................................ .........................  9 
+C) Creación de la API RESTful: AppRESTeEducation ................................ ..... 14 
+C.1 Estructura del Proyecto ................................ ................................ ............ 14 
+C.2 Archivo Principal: index.js ................................ ................................ ......... 16 
+C.3 Archivo de Aplicación: app.js ................................ ................................ ..... 17 
+C.4 Dependencias del Proyecto ................................ ................................ ...... 18 
+D) Clase Modelo: Catálogo de Institutos ................................ .........................  20 
+D.1 Esquema del Modelo ................................ ................................ ................ 20 
+D.2 Estructura de Datos del Documento ................................ ..........................  20 
+E) Configuración de Conexión a la Base de Datos NoSQL .............................  22 
+E.1 Archivo de Configuración: config.js ................................ ............................  22 
+E.2 Archivo de Conexión: database.config.js ................................ ................... 22 
+F) Servicios: Catálogo de Institutos ................................ ................................  25 
+F.1 Servicio GET: Listar todos los Institutos ................................ ..................... 25 
+F.2 Servicio GET: Obtener Instituto por ID ................................ ....................... 25 
+F.3 Servicio POST: Agregar nuevo Instituto ................................ ..................... 26 
+F.4 Servicio PUT: Actualizar Instituto existente ................................ ................. 26 
+F.5 Servicio DELETE: Eliminar Instituto ................................ ...........................  27 
+F.6 Servicios Adicionales: Subdocumentos ................................ ...................... 27 
+G) Controladores: Catálogo de Institutos ................................ ....................... 29 
+Palabras clave:   
+Contenido del documento  
+Sabado, 18 de abril de 2026 
+ 
+Página 3 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+G.1 Middleware de Respuestas: resp.handler.js ................................ .............. 29 
+G.2 Controlador GET: Listar todos los Institutos ................................ ............... 30 
+G.3 Controlador GET: Obtener Instituto por ID ................................ ................. 31 
+G.4 Controlador POST: Crear nuevo Instituto ................................ .................. 31 
+G.5 Controlador PUT: Actualizar Instituto ................................ .........................  32 
+G.6 Controlador DELETE:  Eliminar Instituto ................................ ................... 33 
+H) Ruteo: Catálogo de Institutos ................................ ................................ ..... 34 
+H.1 Rutas de Institutos:  institutos.routes.js ................................ ..................... 34 
+H.2 Índice de Rutas — routes/index.js ................................ .............................  34 
+H.3 Tabla de Endpoints de la API ................................ ................................ .... 35 
+I) Configuración Final de Index y App Principal Descripción de la Actividad: 
+Terminar de configurar el "Index" y "App" principal para la ejecución y despliegue 
+de la Aplicación RESTful API. ................................ ................................ ............. 36 
+I.1 Flujo Completo de la Aplicación ................................ ................................ .. 36 
+I.2 Ejecución del Proyecto ................................ ................................ ............... 37 
+I.3 Prueba de los Endpoints con REST Client ................................ .................. 37 
+Video documentación: ................................ ................................ ........................ 41 
+Glosario ................................ ................................ ................................ ............ 44 
+Referencias................................ ................................ ................................ ....... 45 
+ 
+  
+Palabras clave:   
+Servidor, API, lenguaje, control, formulario  
+Sabado, 18 de abril de 2026 
+ 
+Página 4 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Servidor, API, leng uaje, control, formul ario 
+Introducción 
+Tema 4. Programación del lado del servidor. 
+Competencias especifica(s): 
+Utiliza una herramienta para administrar versiones de código de manera local y   
+distribuida.   
+Subtemas: 
+4.1 Introducción al lenguaje. 
+4.2 Estructuras de Control. 
+4.3 Tratamiento de Formularios. 
+4.4 Manejo de objetos del servidor 
+4.5 Creación de clases. 
+4.6 Acceso a datos. 
+T4-Actividad 2. Desarrollo de la estructura base de una Aplicación RESTful API con 
+arquitectura de microservicios para el proyecto integrador siguiendo una API (GET, 
+POST, PUT y DELETE) demo. 
+Descripción de la actividad 
+A) Cuadro comparativo de Lenguajes de desarrollo de RESTful tomando en cuanta 
+Express/JavaScript . El resto de los leguajes son de elección libre, se puede sugerir 
+(Larabel , NetCore/C#, GraphQL). 
+B) Explique en que consiste la arquitectura de microservicios en aplicaciones web 
+RESTful API en la plataforma de desarrollo determinada (Express/JavaScript). 
+C) Crear en Express la aplicación RESTful API llamada "AppRESTeEducation" con una 
+estructura de microservicios. 
+D) Crear y configurar las clases modelo de la API demo de "Catalogo de Institutos". 
+Palabras clave:   
+RESTful API, GET, POST, PUT y DELETE.  
+Sabado, 18 de abril de 2026 
+ 
+Página 5 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+E) Crear o complementar la configuracion de las conexiones a la base de datos NoSQL en 
+las variables de entorno. 
+F) Crear "Servicio" para método (operación) GET, POST, PUT y DELETE del "Catalogo de 
+Institutos". 
+G) Crear "Controlador" para método (operación) GET, POST, PUT y DELETE del 
+"Catalogo de Institutos". 
+H) Crear el "Ruteo" para método (operación) GET, POST, PUT y DELETE del "Catalogo 
+de Institutos". 
+I) Terminar de configurar el "Index" y "App" principal para la ejecución y despliegue de la 
+Aplicacion RESTful API. 
+RESTful API, GET , POST, PUT y DEL ET E. 
+Contenido 
+El presente manual documenta el desarrollo de la estructura base de una Aplicación 
+RESTful API con arquitectura de microservicios, denominada AppRESTeEducation, 
+aplicada sobre el catálogo de Institutos. Esta actividad corresponde a la T4-Actividad 2 del 
+curso, en la cual se construye de forma incremental y ordenada una API que soporta las 
+cuatro operaciones fundamentales del protocolo HTTP: GET, POST, PUT y DELETE. 
+La arquitectura RESTful (Representational State Transfer) es un estilo de diseño de 
+software ampliamente adoptado en el desarrollo de servicios web modernos. Permite la 
+comunicación entre sistemas heterogéneos a través del protocolo HTTP utilizando 
+recursos identificados por URLs, y emplea verbos estándar para definir las acciones sobre 
+dichos recursos. 
+El objetivo general es construir una API RESTful funcional con arquitectura de 
+microservicios sobre Node.js/Express.js conectada a una base de datos NoSQL 
+(MongoDB), que permita gestionar el Catálogo de Institutos a través de las operaciones 
+CRUD completas. 
+ 
+This document presents the development of a RESTful API with a microservices 
+architecture using Node.js/Express and MongoDB. It focuses on implementing CRUD 
+operations for an Institutes catalog. It also introduces REST principles and a comparison of 
+technologies for API development. 
+Palabras clave:   
+RESTful, Express/JavaScript  
+Sabado, 18 de abril de 2026 
+ 
+Página 6 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+ 
+A) Cuadro comparativo de Lenguajes de desarrollo de 
+RESTful tomando en cuenta Express/JavaScript 
+RESTful, Express /JavaScri pt 
+El desarrollo de RESTful APIs ha evolucionado significativamente en la última década. 
+Hoy existen múltiples plataformas y lenguajes que permiten construir servicios web 
+robustos, escalables y mantenibles. A continuación, se presenta un análisis comparativo 
+exhaustivo de las tecnologías más utilizadas en la industria, considerando criterios 
+técnicos, de productividad y de adopción empresarial. 
+ 
+Criterio EXPRESS / 
+JAVASCRIPT 
+LARAVEL / 
+PHP 
+.NET CORE / 
+C# 
+GRAPHQL 
+Tipo de 
+lenguaje 
+Dinámico, 
+interpretado 
+Dinámico, 
+interpretado 
+Fuertemente 
+tipado, 
+compilado 
+Lenguaje de 
+consulta (query 
+language) 
+
+Palabras clave:   
+Plataforma, Node.js, php, paradigma  
+Sabado, 18 de abril de 2026 
+ 
+Página 7 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Runtime / 
+Plataforma 
+Plataforma, Node.js, php, paradigm a 
+Node.js (V8 
+engine) 
+PHP 8.x + 
+Apache/Nginx 
+.NET 8 SDK 
+(CLR) 
+Implementación 
+en cualquier 
+runtime 
+Paradigma 
+principal 
+Asíncrono, 
+orientado a 
+eventos, no 
+bloqueante 
+MVC, ORM 
+Eloquent 
+OOP , 
+fuertemente 
+tipado, LINQ 
+Declarativo, 
+orientado a 
+esquemas 
+(Schema-first) 
+Rendimiento 
+(req/seg) 
+30k–50k rps 
+(Muy alto) 
+5k–15k rps 
+(Moderado) 
+40k–80k rps 
+(Muy alto) 
+Depende del 
+servidor 
+subyacente 
+Curva de 
+aprendizaje 
+Ecosistema JS 
+familiar 
+(Baja) 
+Muy 
+documentado 
+(Baja-media) 
+Tipado estricto 
+(Media alta) 
+Requiere 
+entender 
+esquemas y 
+resolvers 
+(Media) 
+Gestión de 
+dependencias 
+npm / yarn / 
+pnpm 
+Composer NuGet Varía según 
+lenguaje base 
+ORM / ODM 
+integrado 
+Mongoose 
+(MongoDB), 
+Sequelize 
+(SQL) 
+Eloquent ORM 
+(incluido) 
+Entity 
+Framework 
+Core 
+No tiene, se 
+conecta con 
+cualquier 
+fuente de datos 
+Tipo de 
+peticiones API 
+REST (HTTP 
+verbs) 
+REST (HTTP 
+verbs) 
+REST + gRPC 
++ SOAP 
+Un único 
+endpoint POST 
+(/graphql) 
+Manejo de 
+errores 
+Middleware de 
+errores 
+personalizado 
+Exception 
+Handlers + 
+HTTP 
+responses 
+Middleware + 
+ProblemDetails 
+RFC 7807 
+Errores dentro 
+del payload 
+JSON (errors[]) 
+Autenticación Passport.js, 
+jsonwebtoken 
+(JWT) 
+  
+  
+Sanctum, 
+Passport, JWT 
+ASP.NET 
+Identity, OAuth 
+2.0, JWT 
+Bearer 
+Se delega al 
+servidor base 
+(JWT, OAuth) 
+Soporte de 
+microservicios 
+Ideal para 
+microservicios 
+ligeros 
+(Excelente) 
+Más orientado 
+a monolitos 
+(Bueno) 
+Con Dapr y 
+.NET Aspire 
+(Excelente) 
+Con Federation 
+para múltiples 
+servicios 
+(Bueno) 
+Comunidad y 
+ecosistema 
++1M paquetes 
+npm 
+(Muy grande) 
+Muy maduro en 
+PHP 
+(Grande) 
+Respaldo 
+Microsoft 
+(Grande) 
+Fuerte en front-
+end moderno 
+(Creciente) 
+Palabras clave:   
+API, Hosting, JS, microservicios  
+Sabado, 18 de abril de 2026 
+ 
+Página 8 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Documentación 
+API 
+Swagger 
+(swagger-
+jsdoc), 
+OpenAPI 
+L5-Swagger, 
+Scribe 
+Swashbuckle 
+(incluido), 
+NSwag 
+Introspección 
+nativa del 
+esquema 
+(GraphiQL, 
+Playground) 
+Deploy y 
+hosting 
+Vercel, 
+Railway, AWS 
+Lambda, 
+Docker 
+Shared 
+hosting, Forge, 
+Envoyer 
+Azure App 
+Service, IIS, 
+Docker, AWS 
+ECS 
+Cualquier 
+plataforma del 
+servidor base 
+Uso ideal APIs en tiempo 
+real, 
+microservicios, 
+aplicaciones 
+con alto I/O 
+Aplicaciones 
+web completas 
+(SaaS, CMS, 
+dashboards) 
+Aplicaciones 
+empresariales, 
+bancarias, 
+sistemas 
+críticos 
+APIs con 
+múltiples 
+clientes con 
+necesidades de 
+datos distintas 
+Licencia MIT (Express) MIT (Laravel) MIT (.NET) MIT (spec 
+pública) 
+  
+API, Hosting, JS, micros ervicios  
+Express/JavaScript destaca por su bajo overhead, ecosistema npm masivo y modelo de 
+I/O no bloqueante, lo que lo hace ideal para microservicios. Laravel sobresale en 
+productividad para aplicaciones completas. .NET Core es la elección corporativa por su 
+tipado y rendimiento. GraphQL es complementario, no un reemplazo de REST, y funciona 
+mejor como capa de acceso a datos para frontends complejos. 
+This comparison highlights that Express is fast and ideal for microservices, Laravel 
+focuses on productivity, and .NET Core offers strong performance for enterprise systems. 
+GraphQL is not a replacement for REST but a flexible alternative for handling complex 
+data queries. 
+Palabras clave:   
+RESTful API, HTTP/HTTPS, monolítica, microservicios  
+Sabado, 18 de abril de 2026 
+ 
+Página 9 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+B) Explique en que consiste la arquitectura de 
+microservicios en aplicaciones web RESTful API en la 
+plataforma de desarrollo determinada 
+(Express/JavaScript). 
+RESTful API, HTTP/HTTPS, m onolítica, micros ervicios  
+La arquitectura de microservicios es un estilo de diseño de software en el que una 
+aplicación se construye como un conjunto de servicios pequeños, independientes y 
+débilmente acoplados, cada uno responsable de una funcionalidad de negocio específica. 
+Cada servicio se puede desarrollar, desplegar, escalar y actualizar de forma 
+completamente autónoma, comunicándose con otros servicios a través de interfaces bien 
+definidas, generalmente APIs RESTful sobre HTTP/HTTPS o mediante mensajería 
+asíncrona (como MQTT o RabbitMQ). 
+Este enfoque contrasta directamente con la arquitectura monolítica tradicional, donde toda 
+la lógica de la aplicación reside en un único proceso desplegable. Con los microservicios, 
+la aplicación se convierte en un ecosistema distribuido donde cada componente puede 
+elegir su propio stack tecnológico, base de datos y ciclo de lanzamiento. 
+
+Palabras clave:   
+Microservicios, fallos, API, framework  
+Sabado, 18 de abril de 2026 
+ 
+Página 10 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Principios clave de los microservicios 
+Micros ervicios, fallos, API, framew ork 
+• Single Responsibility Principle (SRP): Cada microservicio tiene una sola razón 
+para cambiar y cumple una única función de negocio (ej. gestión de usuarios, 
+catálogo de productos, facturación). 
+• Descubrimiento de servicios: Los servicios deben poder localizarse entre sí 
+dinámicamente mediante registros de servicios (Consul, Eureka, o DNS en 
+Kubernetes). 
+• Resiliencia y tolerancia a fallos: Un fallo en un servicio no debe colapsar toda la 
+aplicación. Se implementan patrones como Circuit Breaker, Retry y Bulkhead. 
+• Independencia de base de datos: Cada microservicio idealmente gestiona su 
+propia base de datos, evitando dependencias directas de esquema con otros 
+servicios. 
+• Comunicación a través de API: La única forma legítima de comunicación entre 
+servicios es mediante sus interfaces públicas (REST, gRPC, eventos). 
+• Automatización del despliegue: CI/CD (Integración y Despliegue Continuo) es 
+fundamental; cada servicio tiene su propio pipeline independiente. 
+ 
+Microservicios en Express/Node.js 
+Node.js es especialmente adecuado para la arquitectura de microservicios por varias 
+razones técnicas fundamentales: 
+• Modelo de I/O no bloqueante: El Event Loop de Node.js permite manejar miles de 
+conexiones concurrentes sin crear hilos adicionales, lo que reduce drásticamente 
+la memoria y la latencia en comunicación inter-servicios. 
+• Arranque ultrarrápido: Un proceso Node.js inicia en milisegundos, comparado con 
+segundos para JVM o .NET. Esto es crítico en entornos containerizados 
+(Docker/Kubernetes) donde los servicios se escalan horizontalmente. 
+• Módulos ligeros: Express.js como framework minimalista permite construir 
+servicios con footprint mínimo, sin incluir funcionalidades innecesarias. 
+• Mismo lenguaje front/back: JavaScript en cliente y servidor permite compartir 
+código de validación, DTOs y lógica de negocio simple entre capas. 
+Palabras clave:   
+Ecosistema, MVC, HTTP  
+Sabado, 18 de abril de 2026 
+ 
+Página 11 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+• Ecosistema npm: Paquetes como axios (comunicación HTTP), amqplib 
+(RabbitMQ), socket.io (tiempo real) facilitan integrar los microservicios. 
+ 
+Microservices architecture divides an application into small, independent services that 
+communicate through APIs, allowing better scalability and fault isolation. In 
+Express/Node.js, it is highly efficient due to its non-blocking I/O model, fast startup, 
+lightweight framework, and strong ecosystem, making it ideal for building scalable 
+distributed systems. 
+ 
+Ecosistema, MVC, HTTP  
+Patrón MVC + Service Layer en Express 
+Para estructurar correctamente un microservicio RESTful en Express, se utiliza una 
+variante del patrón MVC enriquecida con una capa de servicio: 
+• Model (Modelo): Define el esquema de datos con Mongoose (MongoDB). 
+Representa la entidad de negocio y sus reglas de validación a nivel de base de 
+datos. 
+• Service (Servicio): Contiene la lógica de negocio pura. No depende del framework 
+HTTP. Es reutilizable y testeable de forma unitaria. Aquí se colocan las 
+operaciones CRUD, cálculos y transformaciones. 
+
+Palabras clave:   
+Arquitectura monolítica y microservicios, Ruteo, Base de datos  
+Sabado, 18 de abril de 2026 
+ 
+Página 12 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+• Controller (Controlador): Recibe las peticiones HTTP, delega en el Service, y 
+formatea la respuesta HTTP. Es el único componente que conoce objetos req y res 
+de Express. 
+• Router (Enrutador): Mapea las rutas HTTP (paths + métodos) a los controladores 
+correspondientes. Define el contrato público de la API. 
+Arquitectura m onolítica y micros ervicios, R uteo, Bas e de datos  
+Comparativo monolitos y microservicios. 
+Característica Arquitectura Monolítica Arquitectura de 
+Microservicios 
+Estructura Una sola aplicación que integra 
+todos los módulos 
+Múltiples servicios 
+independientes 
+Componentes Auth, Usuarios, Catálogo, Pedidos 
+y Pagos en un solo sistema 
+Cada funcionalidad es 
+un servicio (Auth, 
+Institutos, Cursos, 
+Docentes) 
+Comunicación Cliente se comunica directamente 
+con el monolito 
+Cliente se comunica a 
+través de un API 
+Gateway 
+API Gateway No existe Actúa como enrutador 
+central 
+Despliegue Se despliega toda la aplicación 
+completa 
+Cada servicio se 
+despliega de forma 
+independiente 
+Escalabilidad Limitada, se escala toda la 
+aplicación 
+Alta, se pueden escalar 
+servicios específicos 
+Base de Datos Una sola base de datos con un 
+esquema único 
+Cada servicio tiene su 
+propia base de datos 
+Tecnologías Generalmente una sola tecnología Puede usar diferentes 
+tecnologías por servicio 
+Mantenimiento Más difícil conforme crece el 
+sistema 
+Más fácil, servicios 
+desacoplados 
+Complejidad inicial Baja, más sencillo de implementar Alta, requiere mayor 
+diseño y gestión 
+Palabras clave:   
+Kubernetes, MVC, Microservicios  
+Sabado, 18 de abril de 2026 
+ 
+Página 13 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Dependencia Alta dependencia entre módulos Baja dependencia 
+(servicios desacoplados) 
+Rendimiento Puede verse afectado si una parte 
+falla 
+Mejor aislamiento de 
+fallos 
+  
+En una aplicación Express con microservicios, cada servicio puede ejecutarse en su 
+propio proceso Node.js en puertos distintos, o como contenedores Docker individuales 
+orquestados por Docker Compose o Kubernetes. Esto permite escalar únicamente el 
+servicio de mayor demanda sin afectar los demás. 
+Kubernetes, MV C, Micr oservicios  
+The MVC + Service Layer pattern in Express separates concerns by dividing the 
+application into models (data), services (business logic), controllers (request handling), 
+and routers (API routes). This improves the maintainability and scalability of microservices. 
+Compared to monolithic architecture, microservices offer independent deployment, better 
+scalability, and fault isolation, although they introduce higher initial complexity. 
+ 
+  
+
+Palabras clave:   
+Proyecto, estructura, API, Capas  
+Sabado, 18 de abril de 2026 
+ 
+Página 14 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+C) Creación de la API RESTful: AppRESTeEducation 
+Se creó la aplicación API RESTful “AppRESTeEducation” utilizando Node.js con 
+Express.js. La estructura del proyecto sigue el patrón de microservicios con separación de 
+responsabilidades en capas bien definidas: modelos, servicios, controladores y rutas. 
+Proyecto, estructura, API, Capas  
+C.1 Estructura del Proyecto 
+La estructura de directorios del proyecto se conforma de la siguiente manera: 
+api_res_invertions/ 
+├── src/ 
+│   ├── index.js                         ← Punto de entrada principal 
+│   ├── app.js                           ← Configuración de Express 
+│   ├── .babelrc                         ← Configuración de Babel 
+│   ├── config/ 
+│   │   ├── config.js                    ← Variables de entorno 
+│   │   └── database.config.js           ← Conexión a MongoDB 
+│   ├── middlewares/ 
+│   │   └── resp.handler.js              ← Manejador de respuestas OK/FAIL 
+│   └── api/v1/ 
+│       ├── models/ 
+│       │   └── Institutos.js            ← Modelo Mongoose 
+│       ├── services/ 
+│       │   └── institutos.service.js    ← Lógica de negocio 
+│       ├── controllers/ 
+│       │   └── institutos.controller.js ← Controladores HTTP 
+│       └── routes/ 
+│           ├── index.js                 ← Índice de rutas 
+│           └── institutos.routes.js     ← Rutas del catálogo 
+├── dist/                                ← Código compilado por Babel 
+├── request/ 
+│   └── institutos.http                  ← Pruebas REST Client 
+└── package.json 
+Palabras clave:   
+Microservicio, Base de datos, API  
+Sabado, 18 de abril de 2026 
+ 
+Página 15 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+  
+The RESTful API AppRESTeEducation was built using Node.js and Express following a 
+microservices-based structure with clear separation of layers: models, services, 
+controllers, and routes. The project is organized into directories that handle configuration, 
+database connection, middleware, and API logic, ensuring a modular and scalable 
+architecture. 
+ 
+Micros ervicio, Bas e de datos, API  
+
+Palabras clave:   
+Index, app, servicios  
+Sabado, 18 de abril de 2026 
+ 
+Página 16 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+C.2 Archivo Principal: index.js 
+Index, app, servici os  
+El archivo index.js  es el punto de entrada de la aplicación. Importa la instancia de 
+Express configurada en app.js y levanta el servidor en el puerto definido en la 
+configuración: 
+ 
+
+Palabras clave:   
+App, express, base de datos  
+Sabado, 18 de abril de 2026 
+ 
+Página 17 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+C.3 Archivo de Aplicación: app.js 
+App, ex press, base de datos  
+El archivo app.js configura todos los middlewares de Express, la conexión a la base de 
+datos y el enrutamiento principal: 
+ 
+
+Palabras clave:   
+Express, mongodb, dependencias  
+Sabado, 18 de abril de 2026 
+ 
+Página 18 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+The index.js file acts as the entry point of the application, loading the configured Express 
+app and starting the server on the defined port. The app.js file sets up middleware, 
+database connection, and main routing, organizing the core configuration of the API. 
+ 
+C.4 Dependencias del Proyecto 
+Express, m ong odb, dependencias  
+El archivo package.json define las dependencias principales y los scripts de ejecución: 
+Dependencia Versión Propósito 
+express ^5.2.1 Framework web RESTful 
+mongoose ^9.3.2 ODM para MongoDB 
+mongodb ^7.1.0 Driver de MongoDB 
+@hapi/boom ^10.0.1 Manejo estandarizado de errores 
+dotenv ^17.3.1 Variables de entorno 
+morgan ^1.10.1 Logger HTTP 
+cors ^2.8.6 Control de acceso de origen cruzado 
+
+Palabras clave:   
+Express, mongodb, dependencias  
+Sabado, 18 de abril de 2026 
+ 
+Página 19 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+swagger-jsdoc ^6.2.8 Generación de docs Swagger 
+@babel/runtime ^7.29.2 Runtime de Babel para async/await 
+  
+Palabras clave:   
+Esquema, clase, estructura  
+Sabado, 18 de abril de 2026 
+ 
+Página 20 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+D) Clase Modelo: Catálogo de Institutos 
+La clase modelo define la estructura del documento MongoDB mediante un esquema 
+Mongoose. El modelo se mapea a la colección cat_institutos en la base de datos. 
+D.1 Esquema del Modelo 
+Esquem a, cl ase, estructura 
+El archivo Institutos.js define el schema y modelo de Mongoose: 
+ 
+D.2 Estructura de Datos del Documento 
+A continuación, se muestra la estructura JSON que representa un documento del 
+Catálogo de Institutos: 
+ 
+
+Palabras clave:   
+Esquema, clase, estructura  
+Sabado, 18 de abril de 2026 
+ 
+Página 21 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+The package.json file defines key dependencies such as Express, Mongoose, and tools 
+for logging, security, and documentation. The Institutos model uses Mongoose to define 
+the structure of MongoDB documents, mapping the data to the cat_institutos collection. 
+ 
+ 
+  
+
+Palabras clave:   
+NoSQL, config, variables  
+Sabado, 18 de abril de 2026 
+ 
+Página 22 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+E) Configuración de Conexión a la Base de Datos NoSQL 
+La conexión a MongoDB Atlas se configura a través de variables de entorno para 
+garantizar la seguridad de las credenciales. Se utilizan dos archivos: config.js para 
+centralizar la configuración y database.config.js para establecer la conexión. 
+NoSQL, config , variabl es  
+E.1 Archivo de Configuración: config.js 
+Centraliza todas las variables de entorno del proyecto con valores por defecto: 
+ 
+Un dato importante para agregar es que en un entorno de producción se debe crear un 
+archivo “.env” en la raíz del proyecto y agregar ese archivo al “.gitignore” para no exponer 
+las credenciales en el repositorio. 
+E.2 Archivo de Conexión: database.config.js 
+Establece la conexión asíncrona a MongoDB Atlas utilizando Mongoose: 
+ 
+
+Palabras clave:   
+Configuración, try, env  
+Sabado, 18 de abril de 2026 
+ 
+Página 23 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Config uraci ón, try, env  
+The data structure defines how each institute document is stored in JSON format within 
+MongoDB. The database connection is configured using environment variables through 
+config.js and database.config.js, ensuring secure access. In production, a .env file should 
+be used and added to .gitignore to protect sensitive credentials. 
+ 
+ 
+
+Palabras clave:   
+Configuración, try, env  
+Sabado, 18 de abril de 2026 
+ 
+Página 24 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+
+Palabras clave:   
+Modelo, get, id  
+Sabado, 18 de abril de 2026 
+ 
+Página 25 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+F) Servicios: Catálogo de Institutos 
+La capa de servicios contiene la lógica de acceso a datos, es la única capa que interactúa 
+directamente con el modelo Mongoose. Todos los métodos son asíncronos y manejan 
+errores a través de @hapi/boom. 
+Model o, get, id 
+F.1 Servicio GET: Listar todos los Institutos 
+El método “getInstitutosList” obtiene todos los registros de la colección cat_institutos: 
+ 
+F.2 Servicio GET: Obtener Instituto por ID 
+El método “getInstitutoItem” busca un instituto por su clave OK (clave primaria) o BK 
+(clave alternativa), según el parámetro keyType: 
+ 
+
+Palabras clave:   
+Post, save, put  
+Sabado, 18 de abril de 2026 
+ 
+Página 26 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+The database.config.js file establishes an asynchronous connection to MongoDB Atlas 
+using Mongoose. The service layer handles all data access logic, interacting directly with 
+the model and using async methods with standardized error handling. The GET service 
+retrieves all records from the cat_institutos collection. 
+ 
+Post, save, put  
+F.3 Servicio POST: Agregar nuevo Instituto 
+El método “postInstitutos” crea un nuevo documento en la colección. Se instancia el 
+modelo con los datos recibidos y se guarda con el método save(): 
+ 
+F.4 Servicio PUT: Actualizar Instituto existente 
+El método “putInstitutoItem” busca el documento por IdInstitutoOK y aplica los cambios 
+utilizando findOneAndUpdate con la opción new:true para retornar el documento 
+actualizado: 
+
+Palabras clave:   
+Delete, find, servicios  
+Sabado, 18 de abril de 2026 
+ 
+Página 27 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+F.5 Servicio DELETE: Eliminar Instituto 
+Del ete, find, servici os  
+El método deleteInstitutoItem elimina el documento que coincida con el IdInstitutoOK 
+recibido usando findOneAndDelete: 
+ 
+F.6 Servicios Adicionales: Subdocumentos 
+Adicionalmente se implementaron dos servicios para manejo de subdocumentos (arreglos 
+de objetos) dentro de los documentos del catálogo: 
+• pushObjToSubdocument(id, objToAdd, fieldName): Agrega un elemento a un 
+arreglo dentro del documento usando el operador $push de MongoDB. 
+ 
+
+Palabras clave:   
+Delete, find, servicios  
+Sabado, 18 de abril de 2026 
+ 
+Página 28 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+• updateObjInSubdocument(id, objToUpdate, fieldName): Actualiza un arreglo 
+completo dentro del documento usando el operador $set de MongoDB. 
+ 
+ 
+The service layer includes CRUD operations: GET retrieves institutes by ID or key type, POST 
+creates new records, PUT updates existing ones, and DELETE removes documents. All 
+methods interact with MongoDB through Mongoose and handle operations asynchronously. 
+ 
+ 
+  
+
+Palabras clave:   
+Controlador, middleware, retorno  
+Sabado, 18 de abril de 2026 
+ 
+Página 29 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+G) Controladores: Catálogo de Institutos 
+Controlador, mi ddleware, retor no  
+La capa de controladores actúa como intermediaria entre las rutas HTTP y la capa de 
+servicios. Recibe los parámetros de la petición (req), llama al servicio correspondiente, 
+valida la respuesta y devuelve el resultado (res) con el código HTTP. 
+Los controladores importan las funciones de respuesta estandarizada OK y FAIL del 
+middleware “resp.handler.js”, garantizando un formato uniforme en todas las respuestas. 
+G.1 Middleware de Respuestas: resp.handler.js 
+Este helper centraliza el formato de todas las respuestas de la API: 
+ 
+ 
+  
+
+Palabras clave:   
+Get, estatus, subdocumentos  
+Sabado, 18 de abril de 2026 
+ 
+Página 30 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+G.2 Controlador GET: Listar todos los Institutos 
+Get, estatus , subdocumentos  
+Obtiene la lista completa de institutos y responde con status 200 OK o 404 si no hay 
+registros: 
+ 
+ 
+Additional services handle subdocuments by adding or updating elements within arrays 
+using MongoDB operators like $push and $set. The controller layer connects HTTP 
+requests with the service layer, processes inputs, and returns standardized responses 
+using middleware for consistent API output. 
+
+Palabras clave:   
+Get, id, retorno  
+Sabado, 18 de abril de 2026 
+ 
+Página 31 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+G.3 Controlador GET: Obtener Instituto por ID 
+Get, id, retorno 
+Extrae el parámetro :id de la ruta y el keyType del query string (por defecto 'OK'). Retorna 
+404 si no se encuentra el registro solicitado: 
+ 
+G.4 Controlador POST: Crear nuevo Instituto 
+Recibe el JSON del nuevo instituto en req.body. Retorna status 201 si la creación fue 
+exitosa, 400 si falló, o 409 si ya existe el registro, lo que provocaría un error de clave 
+duplicada código 11000 de MongoDB: 
+
+Palabras clave:   
+Put, actualizar, documento  
+Sabado, 18 de abril de 2026 
+ 
+Página 32 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+ 
+G.5 Controlador PUT: Actualizar Instituto 
+Put, actuali zar, documento 
+Extrae el :id de los parámetros de ruta y el cuerpo de la petición (req.body). Retorna el 
+documento actualizado con status 200, o lanza un error 400 si no se encontró el registro: 
+ 
+
+Palabras clave:   
+Delete, status, post  
+Sabado, 18 de abril de 2026 
+ 
+Página 33 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+The response middleware standardizes all API outputs. Controllers handle HTTP requests: 
+GET retrieves all or specific institutes, while POST creates new records, returning 
+appropriate status codes like 200, 201, 400, 404, or 409 depending on the result.  
+ 
+ 
+G.6 Controlador DELETE:  Eliminar Instituto 
+Del ete, status , post 
+Elimina el instituto identificado por el :id de la ruta. Retorna el documento eliminado con 
+status 200 y formato OK, o lanza un 404 si no existía el registro: 
+ 
+
+Palabras clave:   
+Ruteo, API, PUT, index  
+Sabado, 18 de abril de 2026 
+ 
+Página 34 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+H) Ruteo: Catálogo de Institutos 
+Ruteo, API, PUT, index  
+La capa de ruteo define los endpoints de la API y asocia cada ruta HTTP con su 
+controlador correspondiente. Se utiliza el Router de Express para modularizar las rutas. 
+Ruteo,  
+H.1 Rutas de Institutos:  institutos.routes.js 
+El archivo institutos.routes.js define todas las rutas del catálogo: 
+ 
+ 
+H.2 Índice de Rutas — routes/index.js 
+El archivo index.js registra todas las rutas en la aplicación Express bajo el prefijo base 
+definido en la variable de entorno API_URL (/api/v1): 
+
+Palabras clave:   
+Endpoints, API, CRUD  
+Sabado, 18 de abril de 2026 
+ 
+Página 35 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+H.3 Tabla de Endpoints de la API 
+Endpoi nts, API, CR UD 
+Método URL Endpoint Status Éxito Descripción 
+GET /api/v1/institutos 200 OK Lista todos los institutos 
+GET /api/v1/institutos/:id 200 OK Obtiene instituto por OK 
+o BK 
+POST /api/v1/institutos 201 Created Crea un nuevo instituto 
+PUT /api/v1/institutos/:id 200 OK Actualiza instituto por ID 
+DELETE /api/v1/institutos/:id 200 OK Elimina instituto por ID 
+ 
+The routing layer defines all API endpoints for institutes and registers them under the base 
+path /api/v1. It supports standard CRUD operations: GET (list and retrieve), POST 
+(create), PUT (update), and DELETE (remove), each returning appropriate success status 
+codes. 
+
+Palabras clave:   
+Index, app, routeo  
+Sabado, 18 de abril de 2026 
+ 
+Página 36 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+I) Configuración Final de Index y App Principal 
+Descripción de la Actividad: Terminar de configurar el "Index" y "App" principal para la 
+ejecución y despliegue de la Aplicación RESTful API. 
+La integración final del proyecto se consolida en app.js (que configura todos los 
+middlewares y registra las rutas) y en index.js (que levanta el servidor HTTP). A 
+continuación se documenta el flujo completo de la aplicación. 
+Index, app, routeo 
+I.1 Flujo Completo de la Aplicación 
+• index.js importa app.js y levanta el servidor en el puerto configurado. 
+• app.js configura CORS, Morgan (logging), parseo de JSON y URL encoded. 
+• app.js importa la base de datos mediante database.config.js (conexión asíncrona a 
+MongoDB Atlas). 
+• app.js registra el router principal llamando routeAPI(app). 
+• El router principal (/api/v1) registra el subrouter de institutos (/institutos). 
+• Cada petición HTTP es procesada: Ruta → Controlador → Servicio → Modelo → 
+MongoDB. 
+
+Palabras clave:   
+Endpoints, Cliente, json  
+Sabado, 18 de abril de 2026 
+ 
+Página 37 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+I.2 Ejecución del Proyecto 
+Scripts disponibles en package.json: 
+// Modo desarrollo (con hot-reload mediante nodemon + babel-node) 
+npm run dev 
+ 
+// Compilar a CommonJS en la carpeta dist/ 
+npm run build 
+ 
+// Ejecutar en producción (desde dist/) 
+npm start 
+ 
+I.3 Prueba de los Endpoints con REST Client 
+Endpoi nts, Cliente, json 
+Se utilizó el archivo institutos.http para probar todos los endpoints directamente desde VS 
+Code con la extensión REST Client: 
+ 
+
+Palabras clave:   
+Endpoints, Cliente, json  
+Sabado, 18 de abril de 2026 
+ 
+Página 38 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+ 
+ 
+The final setup connects app.js (middleware, routes, and database) with index.js (server 
+startup). The request flow goes from route = controller = service = model = MongoDB. The 
+project includes scripts for development, build, and production, and endpoints can be 
+tested using REST Client. 
+ 
+ 
+ 
+ 
+
+Palabras clave:   
+Pruebas, get, lista, id  
+Sabado, 18 de abril de 2026 
+ 
+Página 39 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Ejecución del GET: lista de institutos 
+Pruebas, get, lista, id 
+ 
+ 
+Ejecución del GET: por ID con keyType = OK 
+ 
+ 
+
+Palabras clave:   
+Get, id, post  
+Sabado, 18 de abril de 2026 
+ 
+Página 40 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Ejecución del GET: por ID con keyType=BK 
+ 
+Get, id, post 
+Ejecución del POST: creación exitosa (status 201 Created) 
+ 
+ 
+ 
+ 
+
+Palabras clave:   
+Estatus, put, delete  
+Sabado, 18 de abril de 2026 
+ 
+Página 41 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Ejecución del PUT: actualización exitosa (status 200 OK) 
+Estatus, put, delete 
+ 
+Ejecución del DELETE: eliminación exitosa (status 200 OK) 
+ 
+Video documentación: 
+https://onedrive.live.com/?qt=allmyphotos&photosData=%2Fshare%2FC81385EF413
+283C3%21s5827841d11a941f68501f42c1215a7b2%3Fithint%3Dvideo%26e%3DDMk
+epa%26migratedtospo%3Dtrue&cid=C81385EF413283C3&id=C81385EF413283C3%
+21s5827841d11a941f68501f42c1215a7b2&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvY
+
+Palabras clave:   
+Estatus, put, delete  
+Sabado, 18 de abril de 2026 
+ 
+Página 42 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+y9DODEzODVFRjQxMzI4M0MzL0lRQWRoQ2RZcVJIMlFZVUI5Q3dTRmFleUFYRl9aQnV
+5X2lNNHdiWWZCNU1zUG5RP2U9RE1rZXBh&v=photos 
+Palabras clave:   
+API RESTful, get, post, put, delete  
+Sabado, 18 de abril de 2026 
+ 
+Página 43 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Conclusión 
+API RESTful, get, post, put, del ete 
+En esta actividad se logró construir exitosamente la estructura base de una API RESTful 
+con arquitectura de microservicios para el proyecto AppRESTeEducation, aplicada sobre 
+el Catálogo de Institutos. 
+La separación en capas (Modelo → Servicio → Controlador → Ruta) demostró ser 
+fundamental para mantener el código organizado, reutilizable y fácil de mantener. Cada 
+capa tiene una responsabilidad única y bien definida, lo cual es una práctica esencial en el 
+desarrollo de software moderno. 
+Las cuatro operaciones CRUD (GET, POST, PUT, DELETE) fueron implementadas 
+correctamente, con manejo adecuado de errores mediante @hapi/boom y respuestas 
+estandarizadas a través del middleware resp.handler.js con los formatos OK y FAIL. 
+La integración con MongoDB Atlas a través de Mongoose simplificó enormemente el 
+acceso a la base de datos NoSQL, permitiendo definir esquemas tipados y utilizar 
+métodos de alto nivel como find(), findOne(), findOneAndUpdate() y findOneAndDelete(). 
+This activity implemented a RESTful API using a microservices architecture for the 
+AppRESTeEducation project. A layered structure (Model, Service, Controller, Route) 
+improved organization and maintainability. CRUD operations were implemented with error 
+handling using @hapi/boom and standardized responses. MongoDB Atlas with Mongoose 
+enabled efficient database access through schema-based models. 
+ 
+
+Palabras clave:   
+API, Microservicio, MogoDB, babel  
+Sabado, 18 de abril de 2026 
+ 
+Página 44 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Glosario 
+API, Micros ervicio, MogoDB, babel  
+Término Definición 
+API (Application 
+Programming Interface) 
+Interfaz de Programación de Aplicaciones. Conjunto de definiciones y protocolos 
+que permite la comunicación entre distintas aplicaciones de software. 
+REST (Representational 
+State Transfer) 
+Estilo de arquitectura de software que define un conjunto de restricciones para la 
+creación de servicios web basados en HTTP con recursos identificados por URLs. 
+Microservicio Patrón de arquitectura donde una aplicación se divide en servicios pequeños, 
+independientes y desplegables de forma autónoma. 
+Middleware Software que actúa como capa intermediaria entre diferentes componentes de una 
+aplicación, procesando peticiones y respuestas. 
+Mongoose ODM (Object Document Mapper) para MongoDB en Node.js que permite definir 
+esquemas tipados y utilizar un API de alto nivel para acceder a la base de datos. 
+MongoDB Sistema de gestión de bases de datos NoSQL orientado a documentos. Almacena 
+datos en formato BSON (similar a JSON). 
+CRUD Acrónimo de las cuatro operaciones básicas de persistencia: Create (POST), Read 
+(GET), Update (PUT/PATCH), Delete (DELETE). 
+Endpoint URL específica de una API que representa un recurso o una operación disponible 
+para ser consumida por clientes externos. 
+JSON (JavaScript Object 
+Notation) 
+Formato ligero de intercambio de datos, fácil de leer y escribir para humanos, y fácil 
+de parsear y generar para máquinas. 
+Babel Compilador de JavaScript que transforma código ES6+ (con módulos import/export) 
+a CommonJS compatible con Node.js. 
+ 
+  
+Palabras clave:   
+API, Microservicio, MogoDB, babel  
+Sabado, 18 de abril de 2026 
+ 
+Página 45 de 45 
+ 
+   
+Programación web Dr. Francisco Ibarra Carlos ISC 
+ 
+Instituto Tecnologico de Tepic                                                                          Unidad 2 
+ 
+Referencias 
+Express.js. (2024). Express - Node.js web application framework 
+documentation.  
+https://expressjs.com/ 
+Fowler, M. (2014). Microservices – a definition of this new architectural term. 
+https://martinfowler.com/articles/microservices.html 
+IBM Cloud Education. (2023). Microservices architecture. 
+https://www.ibm.com/cloud/learn/microservices 
+Microsoft. (2024). Microservices architecture documentation. 
+https://learn.microsoft.com/en-us/dotnet/architecture/microservices/ 
+MongoDB, Inc. (2024). MongoDB Manual.  
+https://www.mongodb.com/docs/ 
+Mongoose. (2024). Mongoose documentation.  
+https://mongoosejs.com/docs/ 
+Node.js Foundation. (2024). Node.js documentation. 
+https://nodejs.org/en/docs 
+OpenJS Foundation. (2024). npm documentation. 
+https://docs.npmjs.com/ 
+OpenAPI Initiative. (2024). OpenAPI Specification.  
+https://www.openapis.org/ 
+  
+ 
